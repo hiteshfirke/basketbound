@@ -1,0 +1,91 @@
+item,platform,listed_product,listed_pack,listed_price,grams,source,date
+Rice,Blinkit,Whole Farm Premium Parmal Rice,1 kg,61,1000,site,2026-10-24
+Rice,Zepto,Daily Good Parmal Raw Rice,1 kg,69,1000,site,2026-10-24
+Rice,Instamart,Supreme Harvest HMT Kolam Raw Rice,1 kg,79,1000,site,2026-10-24
+Wheat atta,Blinkit,Aashirvaad M.P. Chakki Atta,2 kg,95,2000,site,2026-10-24
+Wheat atta,Zepto,Fortune Chakki Fresh Atta,1 kg,49,1000,site,2026-10-24
+Wheat atta,Instamart,"Aashirvaad 0% Maida, 100 % M.P. Chakki Atta",2 kg,103,2000,site,2026-10-24
+Chana dal,Blinkit,Rajdhani Chana Dal,2 kg,160,2000,site,2026-10-24
+Chana dal,Zepto,BestValue Chana Dal Regular,500 g,47,500,site,2026-10-24
+Chana dal,Instamart,Supreme Harvest Chana Dal,1 kg x 2,262,2000,site,2026-10-24
+Toor dal,Blinkit,Tata Sampann Unpolished Toor Dal,2 kg,324,2000,site,2026-10-24
+Toor dal,Zepto,BestValue Toor Dal Bold,1 kg,117,1000,site,2026-10-24
+Toor dal,Instamart,Basic Toor Dal,1 kg x 2,300,2000,site,2026-10-24
+Moong dal,Blinkit,Basic Moong Dal (Dhuli),1 kg,129,1000,site,2026-10-24
+Moong dal,Zepto,BestValue Moong Dal,500 g,61,500,site,2026-10-24
+Moong dal,Instamart,Kitchen Gems Moong Dal,1 kg,137,1000,site,2026-10-24
+Masoor dal,Blinkit,Whole Farm Grocery Masoor Dal,1 kg,114,1000,site,2026-10-24
+Masoor dal,Zepto,Daily Good Unpolished Masoor Dal,1 kg,119,1000,site,2026-10-24
+Masoor dal,Instamart,Fortune Unpolished Masoor Malka Big (no plain split masoor listed),500 g,59,500,site,2026-10-24
+Bajra,Blinkit,Whole Farm Premium Bajra/Pearl Millets,1 kg,69,1000,site,2026-10-24
+Bajra,Zepto,Daily Good Bajra - Pearl Millets,500 g,35,500,site,2026-10-24
+Bajra,Instamart,Supreme Harvest Bajra Whole,500 g,39,500,site,2026-10-24
+Jowar,Blinkit,Whole Farm Premium Whole Jowar/Sorghum Millets Grains,1 kg,74,1000,site,2026-10-24
+Jowar,Zepto,Daily Good Jowar | Sorghum,1 kg,82,1000,site,2026-10-24
+Jowar,Instamart,Supreme Harvest Jowar Whole,500 g,47,500,site,2026-10-24
+Ragi,Blinkit,Whole Farm Premium Whole Ragi/Finger Millet Grains,1 kg,92,1000,site,2026-10-24
+Ragi,Zepto,Daily Good Ragi / Finger Millet,1 kg,85,1000,site,2026-10-24
+Ragi,Instamart,Supreme Harvest Ragi Atta,500 g x 2,82,1000,site,2026-10-24
+Milk,Blinkit,Amul Taaza Toned Milk,1 ltr,59,1000,site,2026-10-24
+Milk,Zepto,Gokul Satvik Toned Cow Fresh Milk (pouch),1 L,60,1000,site,2026-10-24
+Milk,Instamart,Amul Taaza Milk,1 ltr,59,1000,site,2026-10-24
+Eggs,Blinkit,Everyday White Eggs,12 pcs,113,600,site,2026-10-24
+Eggs,Zepto,Fresh White Eggs,12 pcs,105,600,site,2026-10-24
+Eggs,Instamart,Yolkers Classic Eggs,6 pcs,50,300,site,2026-10-24
+Banana,Blinkit,Banana (Keli),3 pcs,29,250,site,2026-10-24
+Banana,Zepto,Bloom Banana Robusta,4 pcs,33,333,site,2026-10-24
+Banana,Instamart,Yelakki Banana (Elaichi Keli; no robusta listed),7 pcs,69,583,site,2026-10-24
+Potato,Blinkit,Potato (Batata),1 kg,28,1000,site,2026-10-24
+Potato,Zepto,Potato,900 g - 1 kg,28,950,site,2026-10-24
+Potato,Instamart,Potato (Batate),1 kg,29,1000,site,2026-10-24
+Onion,Blinkit,Onion (Kanda),1 kg,62,1000,site,2026-10-24
+Onion,Zepto,Onion,900 g - 1 kg,59,950,site,2026-10-24
+Onion,Instamart,Onion (Kanda),1 kg,62,1000,site,2026-10-24
+Tomato,Blinkit,Hybrid Tomato,500 g,17,500,site,2026-10-24
+Tomato,Zepto,Tomato Hybrid,500 g,17,500,site,2026-10-24
+Tomato,Instamart,Hybrid Tomato (Tamatar),500 g,18,500,site,2026-10-24
+Rajma,Blinkit,Basic Rajma (Desi),1 kg,130,1000,site,2026-10-24
+Rajma,Zepto,Daily Good Unpolished Rajma Sharmili,500 g,69,500,site,2026-10-24
+Rajma,Instamart,Supreme Harvest Rajma Chitra,500 g,84,500,site,2026-10-24
+Soya bean,Blinkit,Whole Farm Premium Pulses Soyabean,500 g,75,500,site,2026-10-24
+Soya bean,Zepto,Daily Good Soyabean,500 g,75,500,site,2026-10-24
+Soya bean,Instamart,No whole soyabean listed (only soya chunks),200 g,,200,unavailable,2026-10-24
+Peanuts,Blinkit,Gulab Raw Peanut (Singdana),500 g,100,500,site,2026-10-24
+Peanuts,Zepto,BestValue Peanut,500 g,79,500,site,2026-10-24
+Peanuts,Instamart,Supreme Harvest Groundnut (Raw Peanut),500 g,114,500,site,2026-10-24
+Sesame seeds,Blinkit,Whole Farm Premium Unpolished Sesame Seeds,100 g,31,100,site,2026-10-24
+Sesame seeds,Zepto,Nutraj Classic Safed Til (White Sesame Seeds Natural),200 g,57,200,site,2026-10-24
+Sesame seeds,Instamart,Maya Whole Spice White Til/Sesame Seeds,100 g,28,100,site,2026-10-24
+Poha,Blinkit,Whole Farm Premium Fiber Rich Thick Poha,500 g,39,500,site,2026-10-24
+Poha,Zepto,Daily Good Medium Poha,1 kg,79,1000,site,2026-10-24
+Poha,Instamart,Fortune Thick Poha,500 g,46,500,site,2026-10-24
+Paneer,Blinkit,Amul Fresh Malai Paneer,200 g,95,200,site,2026-10-24
+Paneer,Zepto,Country Delight 40g Protein Taaza Paneer,200 g,71,200,site,2026-10-24
+Paneer,Instamart,Amul Fresh Paneer,200 g,85,200,site,2026-10-24
+Apple,Blinkit,Daily Apple,500 g,99,500,site,2026-10-24
+Apple,Zepto,Apple Kashmir,4 pcs,105,750,site,2026-10-24
+Apple,Instamart,Daily Apple (Safarchand),6 pcs,223,1125,site,2026-10-24
+Orange,Blinkit,Valencia Orange (Lahan Santri),550 g,146,550,site,2026-10-24
+Orange,Zepto,Orange Nagpur,500 g (4 - 5 pcs),50,500,site,2026-10-24
+Orange,Instamart,Nagpur Orange (Santri),500 g,45,500,site,2026-10-24
+Guava,Blinkit,Thai Guava (Peru),400 g,77,400,site,2026-10-24
+Guava,Zepto,Guava Indian,500 g,67,500,site,2026-10-24
+Guava,Instamart,Guava Indian (Peru),500 g,79,500,site,2026-10-24
+Amla,Blinkit,Amla (Aavla),250 g,64,250,site,2026-10-24
+Amla,Zepto,Gooseberry (Amla) - out of stock with no price shown,250 g,,250,unavailable,2026-10-24
+Amla,Instamart,No fresh amla listed (only amla powder),250 g,,250,unavailable,2026-10-24
+Spinach,Blinkit,Spinach (Palak),200 g,35,200,site,2026-10-24
+Spinach,Zepto,Spinach (Palak) - Cleaned without roots,250 g,45,250,site,2026-10-24
+Spinach,Instamart,Spinach (Palak),1 bunch,41,200,site,2026-10-24
+Amaranth leaves,Blinkit,Red Amaranthus Leaves (Lal Math) - out of stock,250 g,,250,unavailable,2026-10-24
+Amaranth leaves,Zepto,Amaranth Red Leaves,250 g,17,250,site,2026-10-24
+Amaranth leaves,Instamart,Green Amaranthus (Hirwi Bhaji),1 bunch,9,150,site,2026-10-24
+Carrot,Blinkit,Ooty Carrot (Ooty Gajar),500 g,50,500,site,2026-10-24
+Carrot,Zepto,Carrot Ooty,500 g,48,500,site,2026-10-24
+Carrot,Instamart,Carrot (Gajar) - sold out at collection time,500 g x 2,70,1000,site,2026-10-24
+Cabbage,Blinkit,Cabbage (Kobi),400 g,18,400,site,2026-10-24
+Cabbage,Zepto,Cabbage,1 pc,18,800,site,2026-10-24
+Cabbage,Instamart,Cabbage (Patta Gobi),1 pc,17,800,site,2026-10-24
+Cauliflower,Blinkit,Cauliflower,400 g,32,400,site,2026-10-24
+Cauliflower,Zepto,Cauliflower,1 pc (400 - 600 g),32,500,site,2026-10-24
+Cauliflower,Instamart,Cauliflower (Fulkobi),1 pc,33,450,site,2026-10-24

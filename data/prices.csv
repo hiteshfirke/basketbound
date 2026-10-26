@@ -1,0 +1,31 @@
+name,unit,grams,price,max_qty,ifct_code,source,date
+Rice,1 kg,1000,47,10,A015,DoCA all-India avg,2026-10-21
+Wheat atta,1 kg,1000,38,10,A019,DoCA all-India avg,2026-10-21
+Chana dal,1 kg,1000,92,3,B001,DoCA all-India avg,2026-10-21
+Toor dal,1 kg,1000,131,3,B021,DoCA all-India avg,2026-10-21
+Moong dal,1 kg,1000,113,3,B010,DoCA all-India avg,2026-10-21
+Masoor dal,1 kg,1000,90,3,B013,DoCA all-India avg,2026-10-21
+Bajra,1 kg,1000,38,3,A003,DoCA all-India avg,2026-10-21
+Jowar,1 kg,1000,45,3,A005,DoCA all-India avg,2026-10-21
+Ragi,1 kg,1000,56,3,A010,DoCA all-India avg,2026-10-21
+Milk,1 L,1000,61,30,L002,DoCA all-India avg,2026-10-21
+Eggs,12 pcs,600,84,5,M001,DoCA all-India avg,2026-10-21
+Banana,12 pcs,1000,49,4,E012,DoCA all-India avg,2026-10-21
+Potato,1 kg,1000,23,6,F006,DoCA all-India avg,2026-10-21
+Onion,1 kg,1000,52,5,G017,DoCA all-India avg,2026-10-21
+Tomato,1 kg,1000,40,6,D076,DoCA all-India avg,2026-10-21
+Rajma,500 g,500,104,4,B020,JioMart Mumbai,2026-10-22
+Soya bean,200 g,200,34,8,B025,JioMart Mumbai,2026-10-22
+Peanuts,500 g,500,110,4,H012,JioMart Mumbai,2026-10-22
+Sesame seeds,200 g,200,62,2,H011,JioMart Mumbai,2026-10-22
+Poha,1 kg,1000,77,3,A011,JioMart Mumbai,2026-10-22
+Paneer,200 g,200,95,8,L003,JioMart Mumbai,2026-10-22
+Apple,4 pcs (~750 g),750,129,4,E001,JioMart Mumbai,2026-10-22
+Orange,6 pcs (~825 g),825,95,4,E047,JioMart Mumbai,2026-10-22
+Guava,2 pcs (~625 g),625,109,4,E028,JioMart Mumbai,2026-10-22
+Amla,250 g,250,42,4,E021,JioMart Mumbai,2026-10-22
+Spinach,1 bunch (~200 g),200,25,12,C033,JioMart Mumbai,2026-10-22
+Amaranth leaves,1 bunch (~150 g),150,22,8,C002,JioMart Mumbai,2026-10-22
+Carrot,500 g,500,45,8,F002,JioMart Mumbai,2026-10-22
+Cabbage,1 pc (~800 g),800,21,4,C015,JioMart Mumbai,2026-10-22
+Cauliflower,1 pc (~450 g),450,33,6,D036,JioMart Mumbai,2026-10-22
