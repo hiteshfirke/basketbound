@@ -27,3 +27,8 @@ How to write one slide page (read before every story):
 - Wrote pages/02.json (hero_big_number): title, left text with 3 bullets, white card with 80pt green "₹1,991" + caption, green-tint question strip, footer.
 - Files: presentation/pages/02.json
 - Learnings: hero_big_number works as text left (x 64 w 608) + hero card right (x 736 w 480). Compound Bash commands need approval; use Read and single commands.
+
+## 2026-12-01 - S03
+- Wrote pages/03.json (left_text_right_image): left symbol list (x_i, c_i, q_i, n_ik, B, m_k) + green-tint strip (knapsack + score), right white card with the integer program in Menlo 18pt, footer.
+- Files: presentation/pages/03.json, presentation/progress.txt
+- Learnings: a bare "100" (as in "% of RDA ÷ 100") fails the figure check because facts.md only lists "100%"; reword. Left text w 528 + card x 624 w 592 fits ~38 Menlo 18pt characters per line.

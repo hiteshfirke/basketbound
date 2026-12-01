@@ -1,0 +1,39 @@
+{
+  "title": "The problem, precisely",
+  "type": "content",
+  "layout": "left_text_right_image",
+  "background": "#F5F6F8",
+  "elements": [
+    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
+      "paragraphs": [ { "runs": [ { "text": "The problem, precisely", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 64, "y": 152, "w": 528, "h": 288,
+      "paragraphs": [
+        { "spaceAfterPt": 8, "runs": [ { "text": "x_i", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   packs of food i to buy", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "c_i", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   price of one pack", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "q_i", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   monthly limit on packs", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "n_ik", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "  amount of nutrient k in one pack", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "B", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "     monthly budget", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "m_k", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   monthly minimum of nutrient k", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 464, "w": 528, "h": 168, "fill": "#E7F5EC", "valign": "middle",
+      "paragraphs": [
+        { "spaceAfterPt": 12, "runs": [ { "text": "A bounded knapsack plus covering constraints.", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Score v_i of a pack: the sum of its % of RDA, each as a fraction. Weights let the user favour a nutrient.", "sizePt": 16, "color": "#111827", "font": "Inter" } ] }
+      ] },
+    { "type": "shape", "shape": "roundRect", "x": 624, "y": 152, "w": 592, "h": 480, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 664, "y": 184, "w": 528, "h": 32,
+      "paragraphs": [ { "runs": [ { "text": "The integer program", "sizePt": 16, "bold": true, "color": "#4B5563", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 664, "y": 240, "w": 528, "h": 352,
+      "paragraphs": [
+        { "spaceAfterPt": 8, "runs": [ { "text": "maximise", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" } ] },
+        { "spaceAfterPt": 24, "runs": [ { "text": "  Σ v_i x_i", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "subject to", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "  Σ c_i x_i ≤ B", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "  Σ n_ik x_i ≥ m_k    for each k", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "  0 ≤ x_i ≤ q_i", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
+        { "runs": [ { "text": "  x_i integer", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] }
+      ] },
+    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
+      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
+  ]
+}
