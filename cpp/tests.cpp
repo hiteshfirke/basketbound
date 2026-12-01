@@ -154,6 +154,42 @@ static void meet_in_the_middle_refuses_large_inputs() {
     CHECK(threw);
 }
 
+static void integer_program_node_limit() {
+    std::mt19937 rng(3);
+    auto items = random_items(rng, 8);
+    Stats full;
+    double best = score_of(items, integer_program(items, 200, Mins{}, &full));
+    CHECK(full.complete && full.nodes > 1);
+    // One node only solves the root LP, which is fractional here, so the search is cut short.
+    Stats one;
+    integer_program(items, 200, Mins{}, &one, 1);
+    CHECK(one.nodes == 1 && !one.complete);
+    // A partial run may return an incumbent: it must be a valid basket, never better than the optimum.
+    Stats partial;
+    auto qty = integer_program(items, 200, Mins{}, &partial, full.nodes / 2);
+    CHECK(!partial.complete);
+    if (qty) {
+        auto t = totals(items, *qty);
+        CHECK(t.cost <= 200 && t.score <= best + 1e-9);
+    }
+}
+
+static void meet_in_the_middle_refuses_large_constrained_scan() {
+    // Each half has 11^5 = 161,051 baskets (under the per-half limit), but checking minimums
+    // would compare about 2.6e10 pairs, so it must refuse instead of running for hours.
+    std::vector<Item> items(10);
+    for (auto& it : items) it.price = 1, it.max_qty = 10, it.nutrients[0] = 1;
+    Mins mins{};
+    mins[0] = 1;
+    bool threw = false;
+    try {
+        meet_in_the_middle(items, 1000, mins);
+    } catch (const std::length_error&) {
+        threw = true;
+    }
+    CHECK(threw);
+}
+
 static void simplex_known_answer() {
     // max 3x + 2y  s.t.  x + y <= 4,  x + 3y >= 6,  0 <= x <= 3,  y >= 0  ->  x = 3, y = 1, value 11.
     LinearProgram lp{{3, 2}, {{1, 1}, {1, 3}}, {4, 6}, {'<', '>'}, {0, 0}, {3, INFINITY}};
@@ -242,6 +278,70 @@ static void split_reports_items_no_app_sells() {
     CHECK(plan.cut.size() == 1 && plan.cut[0] == "source -> A");
 }
 
+// The cheapest items leave Y under its free-delivery threshold; buying A on Y instead costs
+// Rs 12 more in items but saves the Rs 30 fee, so the true best total is 112, not 130.
+static void split_crosses_free_delivery_threshold() {
+    std::vector<Want> basket{{"A", 1, {50, 62}}, {"C", 1, {-1, 40}}, {"D", 1, {10, -1}}};
+    auto plan = best_split(basket, {app("X", 0, 0, 0, 0), app("Y", 30, 100, 0, 0)});
+    CHECK(plan.found && plan.supplied == 3 && plan.total == 112 && plan.fees == 0);
+    CHECK(plan.plan["Y"]["A"] == 1 && plan.subtotal["Y"] == 102);
+}
+
+// With random fees, free-delivery thresholds, minimum orders and caps, the split equals the
+// brute-force best over every assignment: most units, then the lowest items + delivery total.
+static void fee_aware_split_matches_brute_force() {
+    for (int seed = 0; seed < 60; ++seed) {
+        std::mt19937 rng(100 + seed);
+        auto num = [&](int lo, int hi) { return std::uniform_int_distribution<int>(lo, hi)(rng); };
+        std::vector<Platform> apps;
+        for (int p = 0; p < 3; ++p)
+            apps.push_back(app("app", num(0, 40), num(0, 1) ? num(20, 150) : 0, num(0, 2) ? 0 : num(10, 60), num(0, 3)));
+        for (int p = 0; p < 3; ++p) apps[p].name = "app" + std::to_string(p);
+        std::vector<Want> basket;
+        for (int w = 0; w < 3; ++w) {
+            Want x{"item" + std::to_string(w), num(1, 3), {}};
+            for (int p = 0; p < 3; ++p) x.price.push_back(num(0, 4) == 0 ? -1 : num(5, 60));
+            basket.push_back(x);
+        }
+
+        int best_units = -1;
+        long best_total = 0;
+        std::vector<std::vector<int>> take(3, std::vector<int>(3, 0));
+        std::function<void(int, int)> go = [&](int w, int p) {
+            if (w == 3) {
+                int units = 0;
+                long total = 0;
+                for (int q = 0; q < 3; ++q) {
+                    long sub = 0;
+                    int got = 0;
+                    for (int i = 0; i < 3; ++i) sub += static_cast<long>(take[i][q]) * basket[i].price[q], got += take[i][q];
+                    if (!got) continue;
+                    if (sub < apps[q].min_order) return;  // this app would refuse the order
+                    total += sub + (apps[q].free_above > 0 && sub >= apps[q].free_above ? 0 : apps[q].delivery_fee);
+                }
+                for (auto& row : take)
+                    for (int k : row) units += k;
+                if (units > best_units || (units == best_units && total < best_total)) best_units = units, best_total = total;
+                return;
+            }
+            if (p == 3) return go(w + 1, 0);
+            int left = basket[w].units;
+            for (int q = 0; q < p; ++q) left -= take[w][q];
+            int cap = basket[w].price[p] < 0 ? 0 : (apps[p].max_per_item > 0 ? apps[p].max_per_item : left);
+            for (int k = 0; k <= std::min(cap, left); ++k) take[w][p] = k, go(w, p + 1);
+            take[w][p] = 0;
+        };
+        go(0, 0);
+
+        auto plan = best_split(basket, apps);
+        if (best_units <= 0) {
+            CHECK(!plan.found || plan.supplied == 0);
+            continue;
+        }
+        CHECK(plan.found && plan.proven && plan.supplied == best_units && plan.total == best_total);
+    }
+}
+
 // Units I and II: our sorts and search agree with the standard library.
 static void building_blocks_match_standard_library() {
     std::mt19937 rng(5);
@@ -317,7 +417,8 @@ static void subset_sum_reduction_matches_brute_force() {
 static void dataset_loads() {
     auto items = load_items(BASKETBOUND_DATA "/items.csv", {1, 1, 1, 1, 1, 1});
     CHECK(items.size() == 30);
-    auto apps = load_platforms(BASKETBOUND_DATA, items);  // empty until the app price files exist
+    auto apps = load_platforms(BASKETBOUND_DATA, items);
+    CHECK(apps.platforms.size() == 3 && apps.price.size() == items.size());  // 30 items x 3 apps
     for (auto& row : apps.price) CHECK(row.size() == apps.platforms.size());
     // Full catalogue at Rs 3,000 with every nutrient at 100% RDA: B&B and the IP agree.
     auto mins = monthly_minimums({100, 100, 100, 100, 100, 100});
@@ -333,11 +434,15 @@ int main() {
     infeasible_minimums_return_nothing();
     branch_and_bound_node_limit();
     meet_in_the_middle_refuses_large_inputs();
+    integer_program_node_limit();
+    meet_in_the_middle_refuses_large_constrained_scan();
     simplex_known_answer();
     min_cost_split_matches_brute_force();
     quotes_apply_fees_min_order_and_limits();
     split_weighs_prices_against_fees();
     split_reports_items_no_app_sells();
+    split_crosses_free_delivery_threshold();
+    fee_aware_split_matches_brute_force();
     building_blocks_match_standard_library();
     fractional_knapsack_bounds_whole_baskets();
     subset_sum_reduction_matches_brute_force();

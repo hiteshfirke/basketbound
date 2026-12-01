@@ -28,10 +28,14 @@ api-test: $(BUILD)/server
 data: $(BUILD)/build_items
 	./$(BUILD)/build_items $(DATA)
 
+# Checks the data files against each other and that items.csv matches what build_items makes now.
+data-check: $(BUILD)/build_items
+	python3 ../tests/data_check.py $(DATA) --build-items $(BUILD)/build_items
+
 run: $(BUILD)/server
 	./$(BUILD)/server
 
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all test api-test data run clean
+.PHONY: all test api-test data data-check run clean

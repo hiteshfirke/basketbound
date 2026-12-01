@@ -19,6 +19,9 @@ constexpr int K = 6;  // number of tracked nutrients
 constexpr int DAYS = 30;
 constexpr long MITM_LIMIT = 200'000;      // max quantity combinations per half
 constexpr long BNB_NODE_LIMIT = 20'000'000;  // branch and bound stops proving optimality here
+constexpr long IP_NODE_LIMIT = 200'000;      // the integer program stops proving optimality here
+constexpr long SPLIT_NODE_LIMIT = 100'000;   // per app subset, in the fee-aware split
+constexpr double MITM_PAIR_LIMIT = 1e9;      // max left x right pairs scanned when there are minimums
 
 using Nutrients = std::array<double, K>;
 using Qty = std::vector<int>;
@@ -73,7 +76,8 @@ Qty greedy(const std::vector<Item>& items, int budget);
 // Unit III, dynamic programming: bounded knapsack with binary splitting. Ignores mins.
 Qty dynamic_programming(const std::vector<Item>& items, int budget);
 
-// Unit II, meet in the middle. Throws std::length_error when a half is too large.
+// Unit II, meet in the middle. Throws std::length_error when a half is too large, or when the
+// nutrient-minimum scan would compare more than MITM_PAIR_LIMIT pairs.
 std::optional<Qty> meet_in_the_middle(const std::vector<Item>& items, int budget, const Mins& mins);
 
 // Unit IV, backtracking: branch and bound with fractional-knapsack bounds.
@@ -81,8 +85,10 @@ std::optional<Qty> branch_and_bound(const std::vector<Item>& items, int budget, 
                                     Stats* stats = nullptr, long node_limit = BNB_NODE_LIMIT);
 
 // Unit VI, integer linear programming: LP relaxation (simplex) inside branch and bound.
+// Stops after node_limit nodes (stats->complete = false); the best basket found so far is then
+// returned but is not proven optimal.
 std::optional<Qty> integer_program(const std::vector<Item>& items, int budget, const Mins& mins,
-                                   Stats* stats = nullptr);
+                                   Stats* stats = nullptr, long node_limit = IP_NODE_LIMIT);
 
 // Unit VI, NP-hardness: decides subset sum by reducing it to BasketBound. Returns the
 // indices of numbers that sum exactly to target, or nothing if no subset does.
@@ -169,13 +175,15 @@ struct SplitPlan {
     std::vector<Shortfall> missing;  // units no allowed app can supply
     std::vector<std::string> cut;    // min-cut edges, "from -> to"
     int subsets_tried = 0;
+    bool proven = true;  // false if a subset's integer program hit SPLIT_NODE_LIMIT
 };
 
-// Unit II + Unit V: tries every non-empty subset of apps (recursive enumeration); for each,
-// a min-cost max-flow (source -> item -> app -> sink, cost = price, successive shortest paths
-// by Bellman-Ford) buys as many units as possible at the lowest item cost; delivery fees are
-// then added (waived above free_above) and subsets with an order under min_order dropped.
-// Keeps the subset that buys the most units, then the lowest total.
+// Unit II + Unit V + Unit VI: tries every non-empty subset of apps (recursive enumeration) as
+// the exact set of apps that get an order. For each, a small integer program (our simplex inside
+// branch and bound) first buys as many units as possible, then pays the least for items plus
+// delivery, with a 0/1 flag per app for clearing its free-delivery threshold and its minimum
+// order enforced. Keeps the subset that buys the most units, then the lowest total. The min cut
+// of a min-cost max-flow over the chosen apps names the units no assignment can supply.
 SplitPlan best_split(const std::vector<Want>& basket, const std::vector<Platform>& platforms);
 
 }  // namespace bb

@@ -281,6 +281,13 @@ std::optional<Qty> meet_in_the_middle(const std::vector<Item>& items, int budget
         }
     } else {
         // O(|L| * |R|) scan for the nutrient floors; fine for ~10 items.
+        double pairs = static_cast<double>(left.size()) * static_cast<double>(right.size());
+        if (pairs > MITM_PAIR_LIMIT) {
+            std::ostringstream msg;
+            msg.precision(3);
+            msg << pairs << " basket pairs to check against the minimums (limit " << MITM_PAIR_LIMIT << ")";
+            throw std::length_error(msg.str());
+        }
         for (auto& l : left) {
             for (auto& r : right) {
                 if (l.cost + r.cost > budget) break;
@@ -514,7 +521,7 @@ LpResult solve_lp(const LinearProgram& lp) {
 // Solve the LP relaxation; if some x_i is fractional, branch into x_i <= floor and
 // x_i >= ceil. The LP value bounds every basket below a node, so weak nodes are cut.
 std::optional<Qty> integer_program(const std::vector<Item>& items, int budget, const Mins& mins,
-                                   Stats* stats) {
+                                   Stats* stats, long node_limit) {
     const int n = static_cast<int>(items.size());
     LinearProgram lp;
     lp.lo.assign(n, 0.0);
@@ -539,8 +546,13 @@ std::optional<Qty> integer_program(const std::vector<Item>& items, int budget, c
     double best = -INF;
     std::optional<Qty> best_qty;
     long nodes = 0;
+    bool stopped = false;
     std::function<void(std::vector<double>&, std::vector<double>&)> node = [&](std::vector<double>& lo,
                                                                                std::vector<double>& hi) {
+        if (nodes >= node_limit) {
+            stopped = true;
+            return;
+        }
         ++nodes;
         LinearProgram sub = lp;
         sub.lo = lo;
@@ -574,7 +586,7 @@ std::optional<Qty> integer_program(const std::vector<Item>& items, int budget, c
 
     if (stats) {
         stats->nodes = nodes;
-        stats->complete = true;
+        stats->complete = !stopped;
     }
     return best_qty;
 }
@@ -777,77 +789,182 @@ struct FlowGraph {
 
 }  // namespace
 
+namespace {
+
+// Branch and bound over solve_lp for a small integer program: every variable must end whole.
+// Maximises lp.c; the objective is a whole number at every whole point, so a node whose LP value
+// cannot reach best + 1 is cut. Returns the best whole solution, or feasible = false.
+LpResult solve_whole(const LinearProgram& lp, long node_limit, bool& complete) {
+    LpResult best;
+    best.value = -INF;
+    long nodes = 0;
+    std::function<void(std::vector<double>&, std::vector<double>&)> node = [&](std::vector<double>& lo,
+                                                                               std::vector<double>& hi) {
+        if (nodes >= node_limit) {
+            complete = false;
+            return;
+        }
+        ++nodes;
+        LinearProgram sub = lp;
+        sub.lo = lo;
+        sub.hi = hi;
+        LpResult r = solve_lp(sub);
+        if (!r.feasible || std::floor(r.value + 1e-6) <= best.value) return;
+        int branch = -1;
+        double most = 1e-6;
+        for (size_t j = 0; j < r.x.size(); ++j) {
+            double frac = std::fabs(r.x[j] - std::round(r.x[j]));
+            if (frac > most) most = frac, branch = static_cast<int>(j);
+        }
+        if (branch < 0) {
+            for (auto& v : r.x) v = std::round(v);
+            r.value = std::round(r.value);
+            best = r;
+            return;
+        }
+        double down = std::floor(r.x[branch]), up = down + 1;
+        double old_lo = lo[branch], old_hi = hi[branch];
+        lo[branch] = up;
+        node(lo, hi);
+        lo[branch] = old_lo;
+        hi[branch] = down;
+        node(lo, hi);
+        hi[branch] = old_hi;
+    };
+    complete = true;
+    auto lo = lp.lo, hi = lp.hi;
+    node(lo, hi);
+    return best;
+}
+
+}  // namespace
+
 SplitPlan best_split(const std::vector<Want>& basket, const std::vector<Platform>& platforms) {
     const int W = static_cast<int>(basket.size()), P = static_cast<int>(platforms.size());
-    const int src = 0, sink = W + P + 1;
-    auto item_node = [](int w) { return 1 + w; };
-    auto app_node = [W](int p) { return 1 + W + p; };
     int wanted = 0;
     for (auto& w : basket) wanted += w.units;
 
     SplitPlan best;
     best.wanted = wanted;
+    if (wanted == 0) {
+        best.found = true;
+        return best;
+    }
     int tried = 0;
-    // Every non-empty subset of apps, by recursive enumeration of 0/1 choices (Unit II).
+    std::vector<int> best_pick;
+    // Every non-empty subset of apps, by recursive enumeration of 0/1 choices (Unit II). A subset
+    // is the exact set of apps that get an order, so each must receive at least one unit.
     enumerate_choices(
         std::vector<int>(P, 1), [](const std::vector<int>&) { return true; },
         [&](const std::vector<int>& pick) {
-            bool any = false;
-            for (int on : pick) any = any || on;
-            if (!any) return;
+            std::vector<int> apps;
+            for (int p = 0; p < P; ++p)
+                if (pick[p]) apps.push_back(p);
+            if (apps.empty()) return;
             ++tried;
 
-            FlowGraph fg(W + P + 2);
-            std::vector<std::vector<int>> edge(W, std::vector<int>(P, -1));
-            for (int w = 0; w < W; ++w) {
-                fg.add(src, item_node(w), basket[w].units, 0);
-                for (int p = 0; p < P; ++p)
-                    if (pick[p] && basket[w].price[p] >= 0)
-                        edge[w][p] = fg.add(item_node(w), app_node(p), unit_cap(platforms[p], basket[w].units), basket[w].price[p]);
+            // Variables: y = units of item w bought on app p, then one 0/1 "free delivery" flag per
+            // app whose fee is waived above a threshold. Fixed charges like this break the flow
+            // model, so the subset is solved as a small integer program instead.
+            struct Var { int w, p; };
+            std::vector<Var> ys;
+            for (int w = 0; w < W; ++w)
+                for (int p : apps)
+                    if (basket[w].price[p] >= 0 && unit_cap(platforms[p], basket[w].units) > 0) ys.push_back({w, p});
+            std::vector<int> free_flag(P, -1);
+            int n = static_cast<int>(ys.size());
+            for (int p : apps)
+                if (platforms[p].free_above > 0 && platforms[p].delivery_fee > 0) free_flag[p] = n++;
+
+            LinearProgram lp;
+            lp.lo.assign(n, 0.0);
+            lp.hi.assign(n, 1.0);
+            for (size_t v = 0; v < ys.size(); ++v) lp.hi[v] = unit_cap(platforms[ys[v].p], basket[ys[v].w].units);
+            auto row = [&](char sense, double rhs, const std::function<double(int)>& coef) {
+                std::vector<double> a(n, 0.0);
+                for (int v = 0; v < n; ++v) a[v] = coef(v);
+                lp.a.push_back(a), lp.b.push_back(rhs), lp.sense.push_back(sense);
+            };
+            auto is_y = [&](int v) { return v < static_cast<int>(ys.size()); };
+            for (int w = 0; w < W; ++w)  // never more than wanted
+                row('<', basket[w].units, [&](int v) { return is_y(v) && ys[v].w == w ? 1.0 : 0.0; });
+            for (int p : apps) {
+                auto units_here = [&](int v) { return is_y(v) && ys[v].p == p ? 1.0 : 0.0; };
+                auto cost_here = [&](int v) { return is_y(v) && ys[v].p == p ? double(basket[ys[v].w].price[p]) : 0.0; };
+                row('>', 1, units_here);  // this app is in the subset, so it gets an order
+                if (platforms[p].min_order > 0) row('>', platforms[p].min_order, cost_here);
+                if (free_flag[p] >= 0)  // free delivery only once the subtotal reaches the threshold
+                    row('>', 0, [&](int v) { return v == free_flag[p] ? -double(platforms[p].free_above) : cost_here(v); });
             }
-            for (int p = 0; p < P; ++p)
-                if (pick[p]) fg.add(app_node(p), sink, wanted, 0);
-            auto [flow, cost] = fg.min_cost_max_flow(src, sink);
+
+            // Phase 1: the most units this subset can buy.
+            bool done1 = true, done2 = true;
+            lp.c.assign(n, 0.0);
+            for (size_t v = 0; v < ys.size(); ++v) lp.c[v] = 1;
+            LpResult units = solve_whole(lp, SPLIT_NODE_LIMIT, done1);
+            if (!units.feasible) return;
+            int supplied = static_cast<int>(units.value);
+            if (best.found && supplied < best.supplied) return;
+
+            // Phase 2: keep that many units and pay the least for items plus delivery.
+            row('>', supplied, [&](int v) { return is_y(v) ? 1.0 : 0.0; });
+            for (int v = 0; v < n; ++v) lp.c[v] = 0;
+            for (size_t v = 0; v < ys.size(); ++v) lp.c[v] = -basket[ys[v].w].price[ys[v].p];
+            for (int p : apps)
+                if (free_flag[p] >= 0) lp.c[free_flag[p]] = platforms[p].delivery_fee;
+            LpResult cheapest = solve_whole(lp, SPLIT_NODE_LIMIT, done2);
+            if (!cheapest.feasible) return;
 
             SplitPlan cand;
             cand.wanted = wanted;
-            cand.supplied = flow;
-            cand.items_cost = cost;
+            cand.supplied = supplied;
             std::vector<int> got(W, 0);
-            for (int w = 0; w < W; ++w)
-                for (int p = 0; p < P; ++p) {
-                    if (edge[w][p] < 0) continue;
-                    int units = fg.flow_on(item_node(w), edge[w][p]);
-                    if (units <= 0) continue;
-                    got[w] += units;
-                    cand.plan[platforms[p].name][basket[w].item] = units;
-                    cand.subtotal[platforms[p].name] += static_cast<long>(units) * basket[w].price[p];
-                }
-            for (int p = 0; p < P; ++p) {
-                auto sub = cand.subtotal.find(platforms[p].name);
-                if (sub == cand.subtotal.end()) continue;
-                if (sub->second < platforms[p].min_order) return;  // this app would refuse the order
+            for (size_t v = 0; v < ys.size(); ++v) {
+                int k = static_cast<int>(cheapest.x[v]);
+                if (k <= 0) continue;
+                auto [w, p] = ys[v];
+                got[w] += k;
+                cand.plan[platforms[p].name][basket[w].item] = k;
+                cand.subtotal[platforms[p].name] += static_cast<long>(k) * basket[w].price[p];
+                cand.items_cost += static_cast<long>(k) * basket[w].price[p];
+            }
+            for (int p : apps) {
                 cand.used.push_back(p);
-                cand.fees += delivery_fee(platforms[p], sub->second);
+                cand.fees += delivery_fee(platforms[p], cand.subtotal[platforms[p].name]);
             }
             cand.total = cand.items_cost + cand.fees;
-            if (best.found && (cand.supplied < best.supplied || (cand.supplied == best.supplied && cand.total >= best.total))) return;
-
+            cand.proven = done1 && done2;
+            if (best.found && supplied == best.supplied && cand.total >= best.total) return;
             for (int w = 0; w < W; ++w)
                 if (got[w] < basket[w].units) cand.missing.push_back({basket[w].item, basket[w].units - got[w]});
-            // Max-flow min-cut: edges leaving the set still reachable from the source.
-            std::vector<std::string> names{"source"};
-            for (auto& w : basket) names.push_back(w.item);
-            for (auto& p : platforms) names.push_back(p.name);
-            names.push_back("sink");
-            auto reach = fg.reachable(src);
-            for (int u = 0; u < static_cast<int>(fg.g.size()); ++u)
-                for (auto& e : fg.g[u])
-                    if (e.forward && reach[u] && !reach[e.to]) cand.cut.push_back(names[u] + " -> " + names[e.to]);
             cand.found = true;
             best = std::move(cand);
+            best_pick = pick;
         });
     best.subsets_tried = tried;
+    if (!best.found) return best;
+
+    // Unit V: max-flow min-cut over the chosen apps names what no assignment can supply.
+    // A min-cost max-flow (successive shortest paths by Bellman-Ford) on the same network.
+    const int src = 0, sink = W + P + 1;
+    FlowGraph fg(W + P + 2);
+    for (int w = 0; w < W; ++w) {
+        fg.add(src, 1 + w, basket[w].units, 0);
+        for (int p = 0; p < P; ++p)
+            if (best_pick[p] && basket[w].price[p] >= 0)
+                fg.add(1 + w, 1 + W + p, unit_cap(platforms[p], basket[w].units), basket[w].price[p]);
+    }
+    for (int p = 0; p < P; ++p)
+        if (best_pick[p]) fg.add(1 + W + p, sink, wanted, 0);
+    fg.min_cost_max_flow(src, sink);
+    std::vector<std::string> names{"source"};
+    for (auto& w : basket) names.push_back(w.item);
+    for (auto& p : platforms) names.push_back(p.name);
+    names.push_back("sink");
+    auto reach = fg.reachable(src);
+    for (int u = 0; u < static_cast<int>(fg.g.size()); ++u)
+        for (auto& e : fg.g[u])
+            if (e.forward && reach[u] && !reach[e.to]) best.cut.push_back(names[u] + " -> " + names[e.to]);
     return best;
 }
 

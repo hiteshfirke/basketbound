@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <fstream>
 #include <map>
+#include <set>
 #include <string>
 
 #include "basketbound.hpp"
@@ -43,6 +44,9 @@ std::string fmt(double x, int places) {
 
 int main(int argc, char** argv) {
     std::string dir = argc > 1 ? argv[1] : "../data";
+    // Write to a temporary file and replace items.csv only once every row has been built,
+    // so a bad row never leaves a half-written items.csv behind.
+    const std::string target = dir + "/items.csv", temp = target + ".tmp";
     try {
         // IFCT headers look like "Protein; protcnt": key every row by the short code after "; ".
         std::map<std::string, std::map<std::string, std::string>> ifct;
@@ -52,13 +56,19 @@ int main(int argc, char** argv) {
             ifct[by_code.at("code")] = std::move(by_code);
         }
 
-        std::ofstream out(dir + "/items.csv");
+        std::ofstream out(temp);
         out << "name,unit,price,max_qty,protein_g,fibre_g,iron_mg,calcium_mg,vit_a_ug,vit_c_mg\n";
         int count = 0;
+        std::set<std::string> names;
         for (auto& p : bb::read_csv(dir + "/prices.csv")) {
+            const std::string& name = p.at("name");
+            if (!names.insert(name).second) throw std::runtime_error("item " + name + " appears twice in prices.csv");
             auto food = ifct.find(p.at("ifct_code"));
-            if (food == ifct.end()) throw std::runtime_error("unknown IFCT code " + p.at("ifct_code"));
-            double scale = std::stod(p.at("grams")) / 100;
+            if (food == ifct.end()) throw std::runtime_error("unknown IFCT code " + p.at("ifct_code") + " for " + name);
+            double grams = std::stod(p.at("grams"));
+            if (grams <= 0 || std::stoi(p.at("price")) <= 0 || std::stoi(p.at("max_qty")) < 0)
+                throw std::runtime_error(name + ": grams and price must be positive and max_qty not negative");
+            double scale = grams / 100;
             std::map<std::string, std::string> cell;
             for (auto& [col, src] : COLUMNS) cell[col] = fmt(number(food->second, src.first) * src.second * scale, 2);
             double vit_a_ug = (number(food->second, "retol") + number(food->second, "cartb") / BETA_CAROTENE_PER_RETINOL) * 1e6;
@@ -69,8 +79,11 @@ int main(int argc, char** argv) {
             out << '\n';
             ++count;
         }
-        std::printf("wrote %d items to %s/items.csv\n", count, dir.c_str());
+        out.close();
+        if (!out || std::rename(temp.c_str(), target.c_str()) != 0) throw std::runtime_error("could not write " + target);
+        std::printf("wrote %d items to %s\n", count, target.c_str());
     } catch (const std::exception& e) {
+        std::remove(temp.c_str());
         std::fprintf(stderr, "build_items: %s\n", e.what());
         return 1;
     }

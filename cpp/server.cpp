@@ -202,7 +202,7 @@ json compare_apps(const Catalogue& cat, const std::vector<Item>& items, const st
     json split = {{"found", s.found}, {"apps", used}, {"plan", s.plan}, {"subtotal", s.subtotal},
                   {"items_cost", s.items_cost}, {"fees", s.fees}, {"total", s.total}, {"supplied", s.supplied},
                   {"wanted", s.wanted}, {"missing", shortfall_json(s.missing)}, {"cut", s.cut},
-                  {"subsets_tried", s.subsets_tried}};
+                  {"subsets_tried", s.subsets_tried}, {"proven", s.proven}};
     if (cheapest && s.found && s.supplied == s.wanted) split["saving"] = cheapest->total - s.total;
 
     json app_list = json::array();
@@ -290,7 +290,8 @@ json solve(const Catalogue& cat, const json& body) {
                 if ((*qty)[i]) q[items[i].name] = (*qty)[i];
             r["qty"] = q;
         }
-        if (std::string(run.id) == "ip") exact = qty;
+        // Only a finished search is the exact reference; a node-limited incumbent is shown in its row only.
+        if (std::string(run.id) == "ip" && stats.complete) exact = qty;
         results.push_back(r);
     }
 

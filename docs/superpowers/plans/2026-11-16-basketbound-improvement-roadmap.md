@@ -114,12 +114,12 @@ The current app split is exact for item prices and flat delivery fees only after
 - Add the same completion accounting to the integer program; a partial ILP result must be reported as `limit` and must not populate the exact reference basket.
 - Keep meet-in-the-middle's existing `skipped` behavior, but add a guard for the constrained pairwise scan so a request cannot create an unbounded practical workload.
 
-- [ ] Add an explicit integer-program node limit and propagate `Stats::complete` through the server response.
-- [ ] Stop the ILP cleanly at the limit, retain the best incumbent only for display, and mark it non-proven in JSON and the UI.
-- [ ] Add a constrained-MITM pair-work limit and make the existing length-error-to-`skipped` path include the reason.
-- [ ] Add tests for an ILP limit, a partial incumbent, and a constrained MITM refusal.
-- [ ] Update the browser copy so only `status: "ok"` is called “proved optimal.”
-- [ ] Run the new limit tests and `make -C cpp test`; expected result: full completion still matches the previous reference answers.
+- [x] Add an explicit integer-program node limit and propagate `Stats::complete` through the server response.
+- [x] Stop the ILP cleanly at the limit, retain the best incumbent only for display, and mark it non-proven in JSON and the UI.
+- [x] Add a constrained-MITM pair-work limit and make the existing length-error-to-`skipped` path include the reason.
+- [x] Add tests for an ILP limit, a partial incumbent, and a constrained MITM refusal.
+- [x] Update the browser copy so only `status: "ok"` is called “proved optimal.”
+- [x] Run the new limit tests and `make -C cpp test`; expected result: full completion still matches the previous reference answers.
 
 ### Task 3: Replace the fee-blind app split with an exact fixed-charge model
 
@@ -138,12 +138,12 @@ The current app split is exact for item prices and flat delivery fees only after
 
 The exact model should use integer item-to-app quantities `y[i,p]`, an activation flag per app, and a free-delivery flag per active app. For each app, enforce its subtotal from `y[i,p]`, its minimum order when active, and either the below-threshold fee state or the threshold-cleared zero-fee state. Solve first for maximum supplied units, then constrain that unit count and minimize item cost plus fees. Reuse the existing LP relaxation/branch-and-bound machinery or a narrowly specialized integer model; do not add a third-party optimizer.
 
-- [ ] Add the smallest exact model interface needed for integer quantities, binary activation, and binary free-delivery state.
-- [ ] Preserve the current flow/min-cut information for unavailable or cap-blocked units in the returned `SplitPlan`.
-- [ ] Add a regression case where the cheapest item assignment leaves an app below its threshold but a slightly dearer assignment crosses the threshold and wins overall.
-- [ ] Retain existing tests for app fees, min orders, caps, unavailable items, and subset enumeration.
-- [ ] Update the UI only where needed to explain threshold-aware totals; keep the current cards and price matrix.
-- [ ] Run all split tests, `make -C cpp test`, and the API smoke test; expected result: old fee cases remain unchanged and the new threshold case chooses the lower true total.
+- [x] Add the smallest exact model interface needed for integer quantities, binary activation, and binary free-delivery state.
+- [x] Preserve the current flow/min-cut information for unavailable or cap-blocked units in the returned `SplitPlan`.
+- [x] Add a regression case where the cheapest item assignment leaves an app below its threshold but a slightly dearer assignment crosses the threshold and wins overall.
+- [x] Retain existing tests for app fees, min orders, caps, unavailable items, and subset enumeration.
+- [x] Update the UI only where needed to explain threshold-aware totals; keep the current cards and price matrix.
+- [x] Run all split tests, `make -C cpp test`, and the API smoke test; expected result: old fee cases remain unchanged and the new threshold case chooses the lower true total.
 
 ### Task 4: Validate and reproduce the data pipeline
 
@@ -158,11 +158,11 @@ The exact model should use integer item-to-app quantities `y[i,p]`, an activatio
 - Keep `prices.csv` as the editable source and `items.csv` as generated output.
 - Keep current platform price semantics: prices are converted to the catalogue pack size and unavailable rows remain unavailable.
 
-- [ ] Validate required headers, positive pack grams/prices, non-negative limits, unique item names, valid IFCT codes, and exact item-name coverage across generated files.
-- [ ] Validate that every platform row references a known item/platform and that each item/platform pair appears exactly once.
-- [ ] Make the generator write a temporary output and replace `items.csv` only after a complete successful generation, so a bad IFCT row cannot leave a partial file.
-- [ ] Add a `data-check` Make target and make `dataset_loads` assert the generated row counts and platform matrix dimensions.
-- [ ] Run the check against the real data and against a temporary malformed fixture; expected result: the real data passes and malformed references fail with a useful message.
+- [x] Validate required headers, positive pack grams/prices, non-negative limits, unique item names, valid IFCT codes, and exact item-name coverage across generated files.
+- [x] Validate that every platform row references a known item/platform and that each item/platform pair appears exactly once.
+- [x] Make the generator write a temporary output and replace `items.csv` only after a complete successful generation, so a bad IFCT row cannot leave a partial file.
+- [x] Add a `data-check` Make target and make `dataset_loads` assert the generated row counts and platform matrix dimensions.
+- [x] Run the check against the real data and against a temporary malformed fixture; expected result: the real data passes and malformed references fail with a useful message.
 
 ### Task 5: Improve browser request state without changing the workflow
 
@@ -175,11 +175,11 @@ The exact model should use integer item-to-app quantities `y[i,p]`, an activatio
 - Keep the existing local-storage key and seven step IDs.
 - Keep the current automatic initial solve and app-toggle repricing behavior.
 
-- [ ] Add one request helper that sets JSON headers, parses JSON errors consistently, and applies an `AbortController` timeout to solve, benchmark, and subset-sum requests.
-- [ ] Ensure a failed refresh leaves the previous result visibly stale rather than presenting it as current.
-- [ ] Disable or label controls during active work and expose useful `aria-busy`/live status without blocking navigation to the syllabus and performance steps.
-- [ ] Render an explicit partial/non-proven state when Task 2 returns `status: "limit"`.
-- [ ] Run `node --check web/app.js`, the API smoke test, and a manual browser pass through all seven steps at desktop and narrow widths.
+- [x] Add one request helper that sets JSON headers, parses JSON errors consistently, and applies an `AbortController` timeout to solve, benchmark, and subset-sum requests.
+- [x] Ensure a failed refresh leaves the previous result visibly stale rather than presenting it as current.
+- [x] Disable or label controls during active work and expose useful `aria-busy`/live status without blocking navigation to the syllabus and performance steps.
+- [x] Render an explicit partial/non-proven state when Task 2 returns `status: "limit"`.
+- [x] Run `node --check web/app.js`, the API smoke test, and a manual browser pass through all seven steps at desktop and narrow widths.
 
 ### Task 6: Reconcile documentation and add a maintenance handoff
 
@@ -188,11 +188,11 @@ The exact model should use integer item-to-app quantities `y[i,p]`, an activatio
 - Modify: `PROJECT_GUIDE.md:1-526`
 - Create: `docs/architecture.md` only if the guide becomes too long to hold the operational contract clearly
 
-- [ ] Resolve the existing leading `q` in `PROJECT_GUIDE.md` without discarding the user’s intended documentation change.
-- [ ] Document the actual API validation rules, result-status semantics, solver safety limits, exact fee-aware split behavior, and data-check commands.
-- [ ] Keep the algorithm explanations aligned with the implementation and clearly label intentionally unconstrained Greedy/DP results.
-- [ ] Add a short “change data safely” section covering `prices.csv`, `make data`, `data-check`, and provenance updates.
-- [ ] Verify every command in the docs from a fresh build directory and run the complete validation envelope.
+- [x] Resolve the existing leading `q` in `PROJECT_GUIDE.md` without discarding the user’s intended documentation change.
+- [x] Document the actual API validation rules, result-status semantics, solver safety limits, exact fee-aware split behavior, and data-check commands.
+- [x] Keep the algorithm explanations aligned with the implementation and clearly label intentionally unconstrained Greedy/DP results.
+- [x] Add a short “change data safely” section covering `prices.csv`, `make data`, `data-check`, and provenance updates.
+- [x] Verify every command in the docs from a fresh build directory and run the complete validation envelope.
 
 ## Execution Order and Gates
 
