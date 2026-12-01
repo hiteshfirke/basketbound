@@ -340,7 +340,21 @@ source ──(units wanted)──▶ item ──(cap = app's per-item limit, cos
 
 and solved by successive shortest augmenting paths found with **Bellman-Ford** (it copes with the negative costs on reverse edges). By the max-flow min-cut theorem, the vertices still reachable from the source in the final residual graph (found by BFS) form a cut whose capacity equals the flow. Items left on the source's side are the units *no* assignment can supply. At ₹5,000 the basket needs 12 bunches of spinach but each app allows 10 per order, so no single app can deliver it, while the split buys all 105 units.
 
-### 5.10 Summary
+### 5.10 Essentials first, then extras (Units III and VI)
+
+The single optimised basket maximises the total score, so with spare money it piles up whatever is cheapest per % of RDA (at ₹2,000, vitamin C reaches 311%). The **Essentials + extras** view on the Basket screen splits the money differently:
+
+1. **Basket 1 · Essentials** (`essentials_basket`): the cheapest basket that meets every minimum. It is a **min-cost covering integer program**: minimise Σ cᵢ·xᵢ subject to Σ nᵢₖ·xᵢ ≥ mₖ for each nutrient, 0 ≤ xᵢ ≤ qᵢ and Σ cᵢ·xᵢ ≤ B. It is solved with the same simplex inside branch and bound; prices are whole rupees, so a branch is cut unless its LP bound can save at least ₹1. Several baskets may share the least cost C\*, so the existing integer program then picks the most nutritious one with budget C\*.
+2. **Basket 2 · Extras** (`extras_basket`): the money left, B − C\*, buys the most nutrition by a **second priority the user picks** (Balanced, More protein, Iron & calcium, Vitamins). This is the bounded knapsack again, solved by the **DP** of section 5.3, with each food's limit reduced by what Basket 1 already took. It ignores the minimums, which Basket 1 has already met.
+
+At ₹2,000, Basket 1 costs ₹1,415 and brings every nutrient to at least 100%; Basket 2 spends ₹583 of the ₹585 left, for ₹1,998 in total.
+
+The app shows a second basket only when it adds something:
+- **The budget is just enough for the targets** (₹1,415–₹1,420 here): the money left buys nothing more within the monthly limits, so there is **one basket**, with a line saying why.
+- **Money is left after every target is met:** both baskets appear. Each card lists what that basket alone contributes, as a % of each target: Basket 1 reaches the targets, and Basket 2 shows what it adds on top. Each nutrient bar shows both parts.
+- **No targets are set:** there is nothing for Basket 1 to reach, so the whole budget goes into one basket by the chosen priority. Splitting the decision into two steps can only lose nutrition compared with choosing everything at once (the single optimum scores 8.3% more at ₹2,000, falling to 0.8% at ₹5,000). The app shows that difference rather than hiding it. The test `essentials_then_extras_match_brute_force` checks both steps against exhaustive search.
+
+### 5.11 Summary
 
 | Algorithm | Unit | Handles minimums? | Optimal? | Time |
 | --- | --- | --- | --- | --- |
@@ -351,6 +365,7 @@ and solved by successive shortest augmenting paths found with **Bellman-Ford** (
 | Integer program (simplex + B&B) | VI | Yes | Yes (reference) | Exponential worst case, few nodes in practice |
 | App quotes | I–II | — | Exact per app | Θ(n · P) plus merge sort of P quotes |
 | Best split across apps (subsets + integer program, min cut by min-cost max-flow) | II, V, VI | — | Exact, including fees, free-delivery amounts and minimum orders | 2^P subsets × a small integer program each |
+| Essentials (min-cost covering IP) + extras (DP on the leftover) | VI, III | Yes (Basket 1 meets them) | Each step is exact; together they can score below the single optimum | IP worst case exponential; DP Θ(B · Σ log qᵢ) |
 | Subset-sum reduction | VI | — | Decides subset sum exactly | Θ(n · T) |
 
 ---
@@ -367,11 +382,11 @@ and solved by successive shortest augmenting paths found with **Bellman-Ford** (
 | II | Randomized quicksort | Sorting half-baskets by cost |
 | II | Recursive enumeration of combinations | Listing quantity choices in meet in the middle, and every subset of apps for the best split |
 | II | Divide and conquer | Meet in the middle |
-| III | Dynamic programming (knapsack, coin change) | Bounded-knapsack table with reconstruction |
+| III | Dynamic programming (knapsack, coin change) | Bounded-knapsack table with reconstruction; the extras basket on the leftover money |
 | IV | Fractional knapsack, greedy correctness proof | Greedy basket and the bound inside branch and bound |
 | IV | Backtracking, subset sum | Branch and bound |
 | V | Ford-Fulkerson (min-cost variant), max-flow min-cut, bipartite matching | Units routed from items to apps; the min cut names the units no app can supply |
-| VI | Modelling with ILP | The integer program, and the fee-aware best split across apps |
+| VI | Modelling with ILP | The integer program, the min-cost essentials basket, and the fee-aware best split across apps |
 | VI | Reductions, NP-hardness, class NP | Subset sum ≤p BasketBound; Θ(n) certificate check |
 
 ---
@@ -394,7 +409,8 @@ Request:
   "min_pct": [100, 100, 100, 100, 100, 100],
   "weights": [1, 1, 1, 1, 1, 1],
   "items":  [{ "enabled": true, "price": 47, "max_qty": 10 }, …one per catalogue item],
-  "platforms": [{ "enabled": true }, …one per app]
+  "platforms": [{ "enabled": true }, …one per app],
+  "extras_weights": [3, 1, 1, 1, 1, 1]
 }
 ```
 
@@ -435,7 +451,16 @@ Response (shortened):
 | `infeasible` | No basket within the budget meets every minimum |
 | `skipped` | Meet in the middle refused: more than 200,000 combinations in one half, or more than 10⁹ pairs to check against the minimums. `note` gives the count |
 
-`basket` and `platforms` come from the integer program's answer and are `null` when no basket meets the minimums, or when the integer program stopped at its node limit (only a proven optimum becomes the reference basket). `split.proven` is `false` only if the fee-aware split itself hit its node limit. `platforms` is also `null` if the app price files are missing, and holds an `error` message if every app is switched off.
+`basket` and `platforms` come from the integer program's answer and are `null` when no basket meets the minimums, or when the integer program stopped at its node limit (only a proven optimum becomes the reference basket). `split.proven` is `false` only if the fee-aware split itself hit its node limit.
+
+`two_baskets` holds the essentials-first plan:
+- `status` is `ok`, `limit` or `infeasible`.
+- When it is `ok`, there are also `essentials`, `extras` and `combined` (each with `qty`, `cost`, `score`, `rda_pct`, `nutrients` and `mins_met`), `extras_budget` (the money left after Basket 1), `leftover` (unspent after both), and `platforms` (the combined basket priced on the apps, in the same shape as above).
+- `extras_weights` (optional, 6 numbers from 0 to 100) sets Basket 2's priority; it defaults to `weights`.
+
+Two optional fields make the shopper screens fast:
+- `"algorithms": "exact"` runs only the integer program, in about 50 ms. The default, `"all"`, also runs greedy, DP, meet in the middle and branch and bound; at ₹1,415–₹2,000 branch and bound alone takes 2–4 s. The response echoes the field as `algorithms`.
+- `"extras_only": true` returns just `{ "two_baskets": … }`. The app uses it when only Basket 2's priority changed. `platforms` is also `null` if the app price files are missing, and holds an `error` message if every app is switched off.
 
 ### `GET /api/benchmark`
 
@@ -454,7 +479,8 @@ Every request is validated before any algorithm runs. Bad input gets HTTP 400 wi
 | request body | a JSON object, at most 1 MB |
 | budget | a whole number, 1 – 50,000 (2000.5 is rejected, not rounded) |
 | min_pct | 6 numbers, 0 – 1,000 (decimals allowed) |
-| weights | 6 numbers, 0 – 100 (decimals allowed) |
+| weights, extras_weights | 6 numbers each, 0 – 100 (decimals allowed); extras_weights is optional |
+| algorithms / extras_only | `"all"` or `"exact"` / `true` or `false`; both optional |
 | items | absent, or one entry per catalogue item, in order |
 | item price / max_qty | whole numbers, 1 – 100,000 / 0 – 100 |
 | item / platform `enabled` | `true` or `false` (absent means `true`) |
@@ -494,6 +520,14 @@ The flow borrows patterns from apps people already know: Eat This Much (a few qu
    - Product tiles with quantity and line cost. Opening a tile shows that food's share of each nutrient.
    - A **Monthly nutrition** card: amount bought, target and % per nutrient, with a bar that turns green when met. Tapping a nutrient shows the three foods that supply most of it.
    - If no basket meets the targets, the screen says so and offers fixes: raise the budget by ₹500, lower the targets to 90%, include all foods, or open Customise.
+   - A switch at the top changes between **One basket** (the default) and **Essentials + extras** (section 5.10):
+     - Basket 1 is the cheapest way to every target.
+     - Basket 2 spends the leftover on a priority chosen right there.
+     - Each nutrient bar shows Basket 1's part in dark green and Basket 2's in light green, against a 100% line.
+     - The view says how much more nutrition the single optimised basket gives.
+     - Where to buy prices whichever view is showing.
+     - Basket 2 appears only when money is left after every target is met; each basket lists what it contributes on its own (section 5.10).
+   - The shopper screens ask the server for the integer program alone, so Build takes about 50 ms. The Algorithm lab runs all five algorithms when you open Compare algorithms.
 3. **Where to buy**:
    - **Best split** tab: the exact cheapest way to buy the basket across the apps, delivery included, with a per-app breakdown and a shopping list you can tick off and copy. It compares against the cheapest single app only when one app has everything.
    - **Single app** tab: the ride-style cards for each app.
@@ -543,6 +577,7 @@ Screenshots of every screen, on a laptop and on a phone (including the out-of-da
 | `split_weighs_prices_against_fees` | Splitting wins when fees are small and loses when each extra app adds a large fee; all 3 app combinations are tried; quotes are sorted cheapest first |
 | `split_reports_items_no_app_sells` | An item no app sells is reported missing, and the min cut is exactly the saturated edge |
 | `split_crosses_free_delivery_threshold` | A slightly dearer item that clears a free-delivery amount wins (₹112 instead of ₹130) |
+| `essentials_then_extras_match_brute_force` | On 40 random instances, Basket 1 has the least cost that meets the minimums (and the best score at that cost), and Basket 2 equals the brute-force best on the leftover within the remaining limits |
 | `fee_aware_split_matches_brute_force` | On 60 random instances with random fees, free-delivery amounts, minimum orders and per-item limits, the split equals an exhaustive search over every assignment |
 | `building_blocks_match_standard_library` | Merge sort (including stability), randomized quicksort and binary search agree with the C++ library |
 | `fractional_knapsack_bounds_whole_baskets` | The fractional value is never below any whole-unit basket |
@@ -551,7 +586,7 @@ Screenshots of every screen, on a laptop and on a phone (including the out-of-da
 
 Two more checks run outside `tests.cpp`:
 
-- `make api-test` runs `tests/api_smoke.py`. It starts the server on a free port and checks the catalogue, a normal solve, 11 kinds of bad input (each must get a 400 with a message), impossible minimums (a 200 with no basket), and the subset-sum endpoint.
+- `make api-test` runs `tests/api_smoke.py`. It starts the server on a free port and checks the catalogue, a normal solve, 13 kinds of bad input (each must get a 400 with a message), impossible minimums (a 200 with no basket), and the subset-sum endpoint.
 - `make data-check` runs `tests/data_check.py` on `data/` (see "Changing data safely" in section 4).
 
 ---

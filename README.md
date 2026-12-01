@@ -13,7 +13,7 @@ make run
 
 Open http://localhost:8080. **Plan groceries** walks a shopper through three screens:
 1. **Plan:** a budget, a nutrition priority and the foods to include.
-2. **Basket:** the optimal basket, with the nutrients it covers.
+2. **Basket:** the optimal basket, with the nutrients it covers. Or switch to **Essentials + extras**: the cheapest basket that meets every target, then a second basket from the money left, on a priority you choose.
 3. **Where to buy:** the cheapest split across Blinkit, Zepto and Instamart, with a shopping list.
 
 **Algorithm lab** holds the DAA side: the five algorithms compared, running-time charts, and the syllabus map with the live subset-sum reduction.

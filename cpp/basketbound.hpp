@@ -90,6 +90,15 @@ std::optional<Qty> branch_and_bound(const std::vector<Item>& items, int budget, 
 std::optional<Qty> integer_program(const std::vector<Item>& items, int budget, const Mins& mins,
                                    Stats* stats = nullptr, long node_limit = IP_NODE_LIMIT);
 
+// Essentials first: the cheapest basket that meets every minimum (the most nutritious one at that
+// cost), or nothing if no basket within budget does. stats->complete is false if a node limit hit.
+std::optional<Qty> essentials_basket(const std::vector<Item>& items, int budget, const Mins& mins,
+                                     Stats* stats = nullptr);
+
+// Then extras: the leftover money buys the most nutrition by `weights` (item scores are recomputed),
+// within each item's limit minus `used`. Ignores minimums, which the essentials already meet.
+Qty extras_basket(const std::vector<Item>& items, int leftover, const Qty& used, const Nutrients& weights);
+
 // Unit VI, NP-hardness: decides subset sum by reducing it to BasketBound. Returns the
 // indices of numbers that sum exactly to target, or nothing if no subset does.
 std::optional<std::vector<int>> subset_sum_via_basket(const std::vector<int>& numbers, int target);

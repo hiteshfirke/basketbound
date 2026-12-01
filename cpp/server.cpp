@@ -215,6 +215,15 @@ json solve(const Catalogue& cat, const json& body) {
     int budget = whole(body, "budget", 1, 50000);
     Nutrients pct = six_numbers(body, "min_pct", 0, 1000, 0);
     Nutrients weights = six_numbers(body, "weights", 0, 100, 1);
+    // Priority for the extras basket; defaults to the main priority.
+    Nutrients extras_weights = body.contains("extras_weights") ? six_numbers(body, "extras_weights", 0, 100, 1) : weights;
+    // "algorithms": "exact" runs only the integer program (fast, for the shopper screens);
+    // "all" (the default) also runs the four other algorithms for the Algorithm lab.
+    std::string algorithms = body.value("algorithms", std::string("all"));
+    if (algorithms != "all" && algorithms != "exact") throw std::invalid_argument("algorithms must be \"all\" or \"exact\"");
+    // "extras_only": true recomputes just the essentials + extras plan (a new extras priority).
+    if (body.contains("extras_only") && !body["extras_only"].is_boolean()) throw std::invalid_argument("extras_only must be true or false");
+    const bool extras_only = body.value("extras_only", false);
     Mins mins = monthly_minimums(pct);
 
     // Apply the user's edits to the catalogue and keep only the enabled items.
@@ -261,9 +270,41 @@ json solve(const Catalogue& cat, const json& body) {
         {"ip", "Integer program (LP + B&B)", "Unit VI", [&](Stats& s) { return integer_program(items, budget, mins, &s); }},
     };
 
+    // Essentials first (cheapest basket meeting every minimum), then extras from what is left.
+    json two = {{"status", "infeasible"}};
+    {
+        Stats es;
+        auto essentials = essentials_basket(items, budget, mins, &es);
+        if (essentials && es.complete) {
+            int spent = totals(items, *essentials).cost;
+            Qty extras = extras_basket(items, budget - spent, *essentials, extras_weights);
+            Qty combined(items.size());
+            for (size_t i = 0; i < items.size(); ++i) combined[i] = (*essentials)[i] + extras[i];
+            auto part = [&](const Qty& q) {
+                auto t = totals(items, q);
+                json names = json::object();
+                for (size_t i = 0; i < items.size(); ++i)
+                    if (q[i]) names[items[i].name] = q[i];
+                json pct = json::object();
+                for (int k = 0; k < K; ++k) pct[NUTRIENT_KEYS[k]] = 100 * t.nutrients[k] / (RDA[k] * DAYS);
+                return json{{"qty", names}, {"cost", t.cost}, {"score", t.score}, {"rda_pct", pct},
+                            {"nutrients", nutrients_json(t.nutrients)}, {"mins_met", meets(t.nutrients, mins)}};
+            };
+            json e = part(*essentials), x = part(extras), c = part(combined);
+            two = {{"status", "ok"}, {"essentials", e}, {"extras", x}, {"combined", c},
+                   {"extras_budget", budget - spent}, {"leftover", budget - c["cost"].get<int>()},
+                   {"platforms", compare_apps(cat, items, catalogue_index, combined, apps)}};
+        } else if (essentials || !es.complete) {
+            two = {{"status", "limit"}};
+        }
+    }
+
+    if (extras_only) return {{"two_baskets", two}};
+
     json results = json::array();
     std::optional<Qty> exact;
     for (auto& run : runs) {
+        if (algorithms == "exact" && std::string(run.id) != "ip") continue;
         Stats stats;
         json r = {{"id", run.id}, {"name", run.name}, {"unit", run.unit}};
         auto start = std::chrono::steady_clock::now();
@@ -297,7 +338,8 @@ json solve(const Catalogue& cat, const json& body) {
 
     // Unit IV: the fractional knapsack value bounds every whole-unit basket (ignoring minimums).
     json out = {{"budget", budget}, {"mins", nutrients_json(mins)}, {"results", results},
-                {"fractional_bound", fractional_knapsack(items, budget).value}};
+                {"fractional_bound", fractional_knapsack(items, budget).value}, {"two_baskets", two},
+                {"algorithms", algorithms}};
     if (!exact) {
         out["basket"] = nullptr;
         return out;

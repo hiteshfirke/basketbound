@@ -58,6 +58,7 @@ def run(base):
     check("default solve runs all five algorithms",
           [r["id"] for r in out["results"]] == ["greedy", "dp", "mitm", "bnb", "ip"])
     check("default solve returns a basket within budget", out["basket"] is not None and out["basket"]["cost"] <= 2000)
+    out_full_cost = [None]
     check("default solve prices the basket on 3 apps", len(out["platforms"]["quotes"]) == 3)
 
     # Whole numbers must stay whole: these used to be truncated silently.
@@ -74,10 +75,26 @@ def run(base):
     rejected(base, "body that is not an object", "/api/solve", [2000])
     rejected(base, "body that is not JSON", "/api/solve", "{budget:")
 
+    status, _, out = call(base, "/api/solve", {"budget": 2000, "min_pct": [100] * 6, "extras_weights": [3, 1, 1, 1, 1, 1]})
+    out_full_cost[0] = out["basket"]["cost"]
+    two = out["two_baskets"]
+    check("two baskets: essentials meet every target and the total stays in budget",
+          status == 200 and two["status"] == "ok" and two["essentials"]["mins_met"]
+          and two["combined"]["cost"] <= 2000 and two["leftover"] >= 0)
+    rejected(base, "extras_weights with 5 numbers", "/api/solve", {"budget": 2000, "extras_weights": [1] * 5})
+    rejected(base, "algorithms other than all/exact", "/api/solve", {"budget": 2000, "algorithms": "some"})
+
+    status, _, fast = call(base, "/api/solve", {"budget": 2000, "min_pct": [100] * 6, "algorithms": "exact"})
+    check("algorithms=exact runs only the integer program, same basket",
+          status == 200 and [r["id"] for r in fast["results"]] == ["ip"] and fast["basket"]["cost"] == out_full_cost[0])
+    status, _, only = call(base, "/api/solve", {"budget": 2000, "min_pct": [100] * 6, "extras_only": True, "extras_weights": [1, 1, 1, 1, 2, 2]})
+    check("extras_only returns just the two-basket plan", status == 200 and list(only) == ["two_baskets"] and only["two_baskets"]["status"] == "ok")
+
     status, _, out = call(base, "/api/solve", {"budget": 100, "min_pct": [100] * 6})
     ip = next(r for r in out["results"] if r["id"] == "ip")
     check("impossible minimums give no basket, not an error",
-          status == 200 and out["basket"] is None and ip["status"] == "infeasible")
+          status == 200 and out["basket"] is None and ip["status"] == "infeasible"
+          and out["two_baskets"]["status"] == "infeasible")
 
     status, ctype, out = call(base, "/api/subset-sum", {"numbers": [3, 34, 4, 12, 5, 2], "target": 9})
     check("subset sum finds a subset adding to 9",

@@ -3,6 +3,7 @@
 const state = {
   catalogue: null, result: null, body: null, running: false, stale: false, error: null, goAfter: null,
   bench: null, basketFrom: "ip", selected: "ip", goal: "balanced", appsOn: [], whereTab: "best", openNutrient: null,
+  view: "one", extrasGoal: "balanced",  // basket view: one optimised basket, or essentials + extras
 };
 const STORAGE_KEY = "basketbound:inputs:v2";  // v2: apps replaced stores; "goal" added later, optional
 const $ = (sel) => document.querySelector(sel);
@@ -14,10 +15,10 @@ const plural = (n, word) => `${n.toLocaleString("en-IN")} ${word}${n === 1 ? "" 
 
 // Nutrition priorities. They set the optimiser's weights (what it favours), not guaranteed amounts.
 const GOAL_PRESETS = [
-  { id: "balanced", name: "Balanced", icon: "⚖️", desc: "Equal priority for all six nutrients.", weights: {} },
-  { id: "protein", name: "More protein", icon: "💪", desc: "Prioritises protein.", weights: { protein_g: 3 } },
-  { id: "iron-calcium", name: "Iron & calcium", icon: "🦴", desc: "Prioritises iron and calcium.", weights: { iron_mg: 2, calcium_mg: 2 } },
-  { id: "vitamins", name: "Vitamins", icon: "🍊", desc: "Prioritises vitamins A and C.", weights: { vit_a_ug: 2, vit_c_mg: 2 } },
+  { id: "balanced", name: "Balanced", icon: "⚖️", desc: "Equal priority for all six nutrients.", spend: "a balanced mix", weights: {} },
+  { id: "protein", name: "More protein", icon: "💪", desc: "Prioritises protein.", spend: "more protein", weights: { protein_g: 3 } },
+  { id: "iron-calcium", name: "Iron & calcium", icon: "🦴", desc: "Prioritises iron and calcium.", spend: "more iron and calcium", weights: { iron_mg: 2, calcium_mg: 2 } },
+  { id: "vitamins", name: "Vitamins", icon: "🍊", desc: "Prioritises vitamins A and C.", spend: "more vitamins A and C", weights: { vit_a_ug: 2, vit_c_mg: 2 } },
 ];
 
 // Decorative only: every item is also named in text.
@@ -104,6 +105,7 @@ const SYLLABUS = [
     uses: [
       ["Knapsack / coin change table", "Best score for every budget from ₹0 to B, bundles of 1, 2, 4… units"],
       ["Reconstruction", "Walks the choice table backwards to recover the basket"],
+      ["Bounded knapsack on the leftover", "Basket 2 (extras): the money left after the essentials, within each food's remaining monthly limit"],
     ],
   },
   {
@@ -128,7 +130,7 @@ const SYLLABUS = [
     unit: "Unit VI",
     name: "NP-completeness",
     uses: [
-      ["Modelling with ILP", "The integer program below, solved by simplex + branch and bound; a second one prices the best split across apps with exact delivery fees"],
+      ["Modelling with ILP", "The integer program below, solved by simplex + branch and bound; a min-cost covering version finds Basket 1 (the cheapest way to every target); another prices the best split across apps with exact delivery fees"],
       ["Polynomial-time reduction", "Subset sum ≤p BasketBound, so BasketBound is NP-hard (try it below)"],
       ["Class NP", "A proposed basket is verified in Θ(n): add up its cost and nutrients"],
     ],
@@ -170,6 +172,7 @@ function route({ focus = true } = {}) {
       else a.removeAttribute("aria-current");
     });
     if (sub === "performance") loadBenchmark();
+    if (sub === "compare") ensureFull();
   }
   document.title = `${TITLES[h]} · BasketBound`;
   if (focus) {
@@ -389,6 +392,7 @@ function requestBody() {
     weights: state.catalogue.nutrients.map((_, k) => num("#w-" + k)),
     items: state.catalogue.items.map((_, i) => ({ enabled: $("#use-" + i).checked, price: num("#price-" + i), max_qty: num("#max-" + i) })),
     platforms: state.catalogue.platforms.map((_, i) => ({ enabled: state.appsOn[i] !== false })),
+    extras_weights: presetWeights(GOAL_PRESETS.find((g) => g.id === state.extrasGoal) || GOAL_PRESETS[0]),
   };
 }
 
@@ -410,7 +414,7 @@ function applyInputs(b) {
 // Every older property is kept; "goal" is added, and saved inputs without it still load.
 function saveInputs() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...requestBody(), goal: state.goal }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...requestBody(), goal: state.goal, view: state.view, extrasGoal: state.extrasGoal }));
   } catch {}
 }
 
@@ -422,6 +426,8 @@ function restoreInputs() {
       applyInputs(saved);
       const detected = detectGoal(saved.weights);
       state.goal = saved.goal && (saved.goal === detected || saved.goal === "custom") ? saved.goal : detected;
+      state.view = saved.view === "two" ? "two" : "one";
+      if (GOAL_PRESETS.some((g) => g.id === saved.extrasGoal)) state.extrasGoal = saved.extrasGoal;
     }
   } catch {}
 }
@@ -436,6 +442,7 @@ function resetInputs() {
     platforms: cat.platforms.map(() => ({ enabled: true })),
   });
   state.goal = "balanced";
+  state.extrasGoal = "balanced";
   renderGoalCards();
   markStale();
 }
@@ -447,7 +454,11 @@ function resetInputs() {
 let solveSeq = 0;
 let solveCtl = null;
 
-async function run({ goTo = null, quiet = false } = {}) {
+// The shopper screens need only the integer program (about 50 ms); the Algorithm lab also runs the
+// other four algorithms, which take seconds at tight budgets, so it asks for them when opened.
+// `extrasOnly` recomputes just the essentials + extras plan after a new extras priority.
+async function run({ goTo = null, quiet = false, extrasOnly = false } = {}) {
+  if (extrasOnly && (!state.result || state.stale || state.error)) extrasOnly = false;
   const seq = ++solveSeq;
   if (solveCtl) solveCtl.abort();
   const ctl = (solveCtl = new AbortController());
@@ -458,18 +469,22 @@ async function run({ goTo = null, quiet = false } = {}) {
   if (!quiet) setStatus("Building your basket…");
   if (!state.result) renderBasket();
   const body = requestBody();
+  const full = location.hash.startsWith("#lab");
+  const sent = extrasOnly ? { ...body, extras_only: true } : { ...body, algorithms: full ? "all" : "exact" };
+  if (full && !quiet) setStatus("Running all five algorithms…");
   try {
-    const data = await api("/api/solve", { body, timeoutMs: 120000, signal: ctl.signal });
+    let data = await api("/api/solve", { body: sent, timeoutMs: 120000, signal: ctl.signal });
     if (seq !== solveSeq) return;
+    if (extrasOnly) data = { ...state.result, two_baskets: data.two_baskets };
     state.result = data;
     state.body = body;
     // An input changed while this request was running: the answer is for the older inputs.
     state.stale = JSON.stringify(body) !== JSON.stringify(requestBody());
     if (!data.results.some((r) => r.id === state.basketFrom && r.qty)) state.basketFrom = "ip";
-    state.openNutrient = null;
+    if (!extrasOnly) state.openNutrient = null;
     renderCompare(data);
     renderStaleUI();
-    if (!quiet) setStatus(statusMessage(data));
+    if (!quiet) setStatus(extrasOnly ? "Basket 2 updated." : statusMessage(data));
     const target = goTo || state.goAfter;
     state.goAfter = null;
     if (target) go(target);
@@ -485,6 +500,7 @@ async function run({ goTo = null, quiet = false } = {}) {
       state.running = false;
       $("#run").innerHTML = 'Build my basket <span aria-hidden="true">→</span>';
       $("#main").removeAttribute("aria-busy");
+      ensureFull();
     }
   }
 }
@@ -516,31 +532,47 @@ function statusMessage(data) {
   return "No basket meets every target with these settings.";
 }
 
+// Bill lines for a {food: packs} map, using the prices sent with this solve.
+function linesFrom(qtyMap) {
+  return state.catalogue.items
+    .map((it, i) => ({ name: it.name, unit: it.unit, icon: iconFor(it.name), qty: qtyMap[it.name] || 0, price: state.body.items[i].price, nutrients: it.nutrients }))
+    .filter((l) => l.qty > 0)
+    .map((l) => ({ ...l, total: l.qty * l.price }));
+}
+
+// Nutrient coverage of a basket made of `parts` (lists of lines), keeping each part's amount so
+// the bars can show what each part adds. Targets are the monthly minimums, or the RDA if none.
+function coverage(data, parts) {
+  const cat = state.catalogue;
+  return cat.nutrients.map((n) => {
+    const amounts = parts.map((lines) => lines.reduce((s, l) => s + l.qty * l.nutrients[n.key], 0));
+    const amount = amounts.reduce((a, b) => a + b, 0);
+    const min = data.mins[n.key] || 0;
+    const target = min > 0 ? min : n.rda * cat.days;
+    const byFood = {};
+    parts.flat().forEach((l) => (byFood[l.name] = (byFood[l.name] || 0) + l.qty * l.nutrients[n.key]));
+    const top = Object.entries(byFood)
+      .filter(([, a]) => a > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([name, a]) => ({ name, share: amount > 0 ? (100 * a) / amount : 0 }));
+    return {
+      key: n.key, label: n.label, unit: n.unit, amount, target, hasMin: min > 0,
+      pct: (100 * amount) / target, parts: amounts.map((a) => (100 * a) / target), partAmounts: amounts,
+      met: min <= 0 || amount + 1e-6 >= min, top,
+    };
+  });
+}
+
 function buildBasketView(data) {
-  const cat = state.catalogue, body = state.body;
   const ip = data.results.find((r) => r.id === "ip");
   let status = resultStatus(data);
   const other = state.basketFrom !== "ip" ? data.results.find((r) => r.id === state.basketFrom && r.qty) : null;
   if (other) status = "algorithm";
   const r = other || ((status === "optimal" || status === "best-found") && ip.qty ? ip : null);
   if (!r) return { status, budget: data.budget };
-
-  const lines = cat.items
-    .map((it, i) => ({ name: it.name, unit: it.unit, icon: iconFor(it.name), qty: r.qty[it.name] || 0, price: body.items[i].price, nutrients: it.nutrients }))
-    .filter((l) => l.qty > 0)
-    .map((l) => ({ ...l, total: l.qty * l.price }));
-  const nutrients = cat.nutrients.map((n) => {
-    const amount = lines.reduce((s, l) => s + l.qty * l.nutrients[n.key], 0);
-    const min = data.mins[n.key] || 0;
-    const target = min > 0 ? min : n.rda * cat.days;
-    const top = lines
-      .map((l) => ({ name: l.name, amount: l.qty * l.nutrients[n.key] }))
-      .filter((x) => x.amount > 0)
-      .sort((a, b) => b.amount - a.amount)
-      .slice(0, 3)
-      .map((x) => ({ ...x, share: amount > 0 ? (100 * x.amount) / amount : 0 }));
-    return { key: n.key, label: n.label, unit: n.unit, amount, target, hasMin: min > 0, pct: (100 * amount) / target, met: min <= 0 || amount + 1e-6 >= min, top };
-  });
+  const lines = linesFrom(r.qty);
+  const nutrients = coverage(data, [lines]);
   const required = nutrients.filter((n) => n.hasMin);
   return {
     status, r, lines, nutrients, budget: data.budget,
@@ -549,6 +581,31 @@ function buildBasketView(data) {
     required: required.length,
     met: required.filter((n) => n.met).length,
   };
+}
+
+// Essentials first, then extras: both parts and their combined coverage.
+function buildTwoView(data) {
+  const two = data.two_baskets;
+  const essentials = linesFrom(two.essentials.qty), extras = linesFrom(two.extras.qty);
+  const nutrients = coverage(data, [essentials, extras]);
+  const required = nutrients.filter((n) => n.hasMin);
+  const sum = (lines, f) => lines.reduce((s, l) => s + f(l), 0);
+  return {
+    two, essentials, extras, nutrients, budget: data.budget,
+    eCost: sum(essentials, (l) => l.total), xCost: sum(extras, (l) => l.total),
+    cost: sum(essentials, (l) => l.total) + sum(extras, (l) => l.total),
+    units: sum(essentials, (l) => l.qty) + sum(extras, (l) => l.qty),
+    required: required.length,
+    met: required.filter((n) => n.met).length,
+    optScore: data.basket ? data.basket.score : null,
+  };
+}
+
+// Which basket Where to buy prices: the one shown on the Basket screen.
+function activePricing(data) {
+  const two = data.two_baskets;
+  if (state.view === "two" && two && two.status === "ok") return { p: two.platforms, label: "your essentials + extras basket" };
+  return data.basket ? { p: data.platforms, label: "your optimised basket" } : null;
 }
 
 // Delivery fee an app charges on an order of this size (waived at or above its free-delivery amount).
@@ -570,6 +627,85 @@ function staleBannerHTML() {
   return "";
 }
 
+function metLineHTML(v) {
+  if (!v.required) return `<p class="met-line">No nutrient targets set</p>`;
+  return v.met === v.required
+    ? `<p class="met-line all">✓ All ${v.required} targets met</p>`
+    : `<p class="met-line some">${v.met} of ${v.required} targets met</p>`;
+}
+
+// `part` picks which basket's totals the shares are of (null: the whole basket); `also` maps
+// foods to the packs already in Basket 1, so Basket 2 can say "on top of".
+function tilesHTML(lines, nutrients, part = null, also = {}) {
+  return lines
+    .map((l) => {
+      const shares = nutrients
+        .map((n) => {
+          const amount = part === null ? n.amount : n.partAmounts[part];
+          const share = l.qty * l.nutrients[n.key];
+          return amount > 0 && share > 0 ? `<li><span>${esc(n.label)}</span><b>${Math.round((100 * share) / amount)}%</b></li>` : "";
+        })
+        .join("");
+      const pack = also[l.name] ? `${esc(l.unit)} · on top of ${also[l.name]} in Basket 1` : esc(l.unit);
+      return `<details class="tile">
+        <summary>
+          <span class="icon" aria-hidden="true">${l.icon}</span>
+          <span class="name">${esc(l.name)}</span>
+          <span class="pack">${pack}</span>
+          <span class="line"><span class="qty">× ${l.qty}</span><b>${rupees(l.total)}</b></span>
+        </summary>
+        <div class="tile-more">${rupees(l.price)} per pack. Share of this basket's nutrients:<ul>${shares || "<li>None of the tracked nutrients</li>"}</ul></div>
+      </details>`;
+    })
+    .join("");
+}
+
+// One row per nutrient: a bar against the target, split into one segment per basket part. All bars
+// share one scale (at least 150%, at most 400%) with a mark at 100%, so amounts above target show.
+function rowsHTML(nutrients) {
+  const scale = Math.min(400, Math.max(150, ...nutrients.map((n) => n.pct)));
+  const at = (pct) => (100 * pct) / scale;
+  return nutrients
+    .map((n) => {
+      const open = state.openNutrient === n.key;
+      const label = n.hasMin ? "target" : "RDA (no target set)";
+      const contrib = open
+        ? `<div class="contrib" id="contrib-${n.key}"><b>Where ${esc(lowerFirst(n.label))} comes from</b><ol>${n.top
+            .map((t) => `<li>${esc(t.name)}: ${Math.round(t.share)}%</li>`)
+            .join("") || "<li>No food in this basket supplies it</li>"}</ol></div>`
+        : "";
+      let left = 0;
+      const segments = n.parts
+        .map((p, i) => {
+          const w = Math.max(0, Math.min(100 - left, at(p)));
+          const seg = `<i class="${i ? "x" : ""}" style="left:${left}%;width:${w}%"></i>`;
+          left += w;
+          return seg;
+        })
+        .join("");
+      return `<li class="nutri-row">
+        <button type="button" data-nutrient="${n.key}" aria-expanded="${open}" aria-controls="contrib-${n.key}">
+          <span class="n-name">${esc(n.label)}</span>
+          <span class="n-pct">${Math.round(n.pct)}%</span>
+          <span class="meter ${n.met ? "met" : ""}" role="meter" aria-valuemin="0" aria-valuemax="${Math.round(scale)}" aria-valuenow="${Math.round(n.pct)}" aria-label="${esc(n.label)}: ${Math.round(n.pct)}% of ${label}">${segments}<b style="left:${at(100)}%"></b></span>
+          ${n.parts.length > 1 ? `<span class="n-split"><span><i class="sw e"></i>Basket 1 ${Math.round(n.parts[0])}%</span><span><i class="sw x"></i>Basket 2 +${Math.round(n.parts[1])}%</span></span>` : ""}
+          <span class="n-amt">${fmtAmount(n.amount, n.unit)} of ${fmtAmount(n.target, n.unit)} ${label} · <span class="n-state ${n.met ? "met" : "short"}">${n.hasMin ? (n.met ? "Met ✓" : "Below target") : ""}</span></span>
+        </button>
+        ${contrib}
+      </li>`;
+    })
+    .join("");
+}
+
+function viewSwitchHTML() {
+  const tab = (id, text) => `<button type="button" role="tab" aria-selected="${state.view === id}" data-view="${id}">${text}</button>`;
+  return `<div class="tabs view-switch" role="tablist" aria-label="Basket view">${tab("one", "One basket")}${tab("two", "Essentials + extras")}</div>`;
+}
+
+function whereButtonHTML(canPrice) {
+  return `<a class="btn primary" href="#where-to-buy" ${canPrice ? "" : 'aria-disabled="true" tabindex="-1"'}>Where to buy <span aria-hidden="true">→</span></a>`;
+}
+
 function renderBasket() {
   const el = $("#basket-view");
   if (!state.catalogue) return;
@@ -584,9 +720,11 @@ function renderBasket() {
     return;
   }
 
-  const v = buildBasketView(state.result);
+  const data = state.result;
+  const v = buildBasketView(data);
   const banner = staleBannerHTML();
   el.classList.toggle("is-stale", state.stale);
+  const fresh = !state.stale && !state.error;
 
   if (!v.lines) {
     const b = state.body;
@@ -608,6 +746,101 @@ function renderBasket() {
     return;
   }
 
+  const prev = state.stale ? '<span class="prev-label">Previous result</span>' : "";
+  const showSwitch = v.status !== "algorithm";
+
+  // Essentials first, then extras. Basket 2 appears only when money is left after every target is
+  // met and something more fits; with no targets set there is nothing for Basket 1 to reach.
+  if (showSwitch && state.view === "two") {
+    const two = data.two_baskets;
+    if (!two || two.status !== "ok") {
+      el.innerHTML = `${banner}${viewSwitchHTML()}<div class="card empty"><div class="big-icon" aria-hidden="true">🔎</div><h2>Essentials + extras isn't available here</h2><p>The search for the cheapest basket that meets every target stopped at its safety limit. The single optimised basket is still available.</p><button type="button" class="btn" data-view="one">Show the optimised basket</button></div>`;
+      return;
+    }
+    const t = buildTwoView(data);
+    const goal = GOAL_PRESETS.find((g) => g.id === state.extrasGoal) || GOAL_PRESETS[0];
+    const noTargets = t.required === 0;
+    const hasExtras = t.extras.length > 0;
+    let compare = "";
+    if (t.optScore && hasExtras && !noTargets) {
+      const more = (100 * (t.optScore - t.two.combined.score)) / t.two.combined.score;
+      compare = more > 0.05
+        ? ` The single optimised basket gives ${more.toFixed(1)}% more nutrition overall, because it chooses everything at once.`
+        : " It matches the single optimised basket's nutrition.";
+    }
+    const chips = GOAL_PRESETS.map(
+      (g) => `<button type="button" class="chip" data-extras-goal="${g.id}" aria-pressed="${g.id === goal.id}"><span aria-hidden="true">${g.icon}</span>${esc(g.name)}</button>`
+    ).join("");
+    // What one basket contributes on its own, as % of each target.
+    const strip = (part, plus) =>
+      `<ul class="hit-strip" aria-label="Nutrition from this basket">${t.nutrients
+        .filter((n) => n.parts[part] >= 0.5)
+        .map((n) => `<li><span>${esc(n.label)}</span><b>${plus ? "+" : ""}${Math.round(n.parts[part])}%</b></li>`)
+        .join("")}</ul>`;
+    const essentialsQty = Object.fromEntries(t.essentials.map((l) => [l.name, l.qty]));
+
+    let why, cards, badge;
+    if (noTargets) {
+      badge = `<span class="badge off">No targets set</span>`;
+      why = `No nutrient targets are set, so there is nothing for Basket 1 to reach. The whole budget goes on ${goal.spend}, in one basket.`;
+      cards = `<div class="card">
+          <div class="card-head"><h2>Your basket</h2><span class="hint">${rupees(t.xCost)} of ${rupees(t.budget)}</span></div>
+          <p class="hint">Spend it on:</p><div class="chips" role="group" aria-label="Priority">${chips}</div>
+          ${strip(1, false)}
+          <div class="tiles">${tilesHTML(t.extras, t.nutrients, 1)}</div>
+        </div>`;
+    } else {
+      badge = `<span class="badge ok">✓ Cheapest way to every target</span>`;
+      const basket1 = `<div class="card">
+          <div class="card-head"><h2>${hasExtras ? "Basket 1 · Essentials" : "Your basket · Essentials"}</h2><span class="hint">Every target reached for ${rupees(t.eCost)}</span></div>
+          <p class="hint">What this basket alone reaches (% of each target):</p>
+          ${strip(0, false)}
+          <div class="tiles">${tilesHTML(t.essentials, t.nutrients, 0)}</div>
+        </div>`;
+      if (hasExtras) {
+        why = `Basket 1 reaches every target for ${rupees(t.eCost)}, the least it can cost. Basket 2 spends the ${rupees(t.two.extras_budget)} left on ${goal.spend}.${compare}`;
+        cards = `${basket1}<div class="card">
+            <div class="card-head"><h2>Basket 2 · Extras</h2><span class="hint">${rupees(t.xCost)} of the ${rupees(t.two.extras_budget)} left</span></div>
+            <p class="hint">Spend the leftover on:</p>
+            <div class="chips" role="group" aria-label="Priority for the extras">${chips}</div>
+            <p class="hint">What this basket adds on top of Basket 1 (% of each target):</p>
+            ${strip(1, true)}
+            <div class="tiles">${tilesHTML(t.extras, t.nutrients, 1, essentialsQty)}</div>
+          </div>`;
+      } else {
+        const left = t.budget - t.eCost;
+        why = left > 0
+          ? `Reaching every target takes ${rupees(t.eCost)} of your ${rupees(t.budget)}. The ${rupees(left)} left can't buy any more food within the monthly limits, so there is just one basket.`
+          : `Reaching every target takes your whole budget of ${rupees(t.budget)}, so there is just one basket.`;
+        cards = basket1;
+      }
+    }
+    const canPrice = t.two.platforms && fresh;
+    el.innerHTML = `${banner}${viewSwitchHTML()}
+      <div class="result-head">
+        <div>
+          <p class="eyebrow">${prev}Essentials + extras ${badge}</p>
+          <p class="total">${rupees(t.cost)} <small>of ${rupees(t.budget)} · items only</small></p>
+          <p class="why">${esc(why)}</p>
+        </div>
+        ${metLineHTML(t)}
+      </div>
+      <div class="basket-layout">
+        <div>${cards}</div>
+        <div class="card nutri-card">
+          <h2>Monthly nutrition</h2>
+          <p class="hint">The 30-day amount against your target (the dark line is 100%). Tap a nutrient to see which foods supply it.</p>
+          ${hasExtras && !noTargets ? `<p class="hint legend-two"><span class="sw e"></span>Basket 1, essentials<span class="sw x"></span>Basket 2, extras</p>` : ""}
+          <ul class="nutri-rows">${rowsHTML(hasExtras && !noTargets ? t.nutrients : coverage(data, [noTargets ? t.extras : t.essentials]))}</ul>
+        </div>
+      </div>
+      <div class="sticky-bar">
+        <div class="sum"><b>${rupees(t.cost)} · ${plural(t.units, "pack")}</b><span>${hasExtras && !noTargets ? "Both baskets, reference prices" : "Reference prices"}</span></div>
+        ${whereButtonHTML(canPrice)}
+      </div>`;
+    return;
+  }
+
   const badge = {
     optimal: `<span class="badge ok">✓ Optimal</span>`,
     "best-found": `<span class="badge warn">Best found · not proven optimal</span>`,
@@ -618,77 +851,30 @@ function renderBasket() {
     "best-found": "The search stopped at its safety limit before it could prove this is the best basket. It is a valid basket that fits your budget and targets.",
     algorithm: `This is the ${v.r.name} algorithm's basket from the Algorithm lab${v.r.pct_of_exact !== undefined ? `, scoring ${v.r.pct_of_exact.toFixed(1)}% of the optimum` : ""}.`,
   }[v.status];
-  const metLine = !v.required
-    ? `<p class="met-line">No nutrient targets set</p>`
-    : v.met === v.required
-      ? `<p class="met-line all">✓ All ${v.required} targets met</p>`
-      : `<p class="met-line some">${v.met} of ${v.required} targets met</p>`;
-
-  const tiles = v.lines
-    .map((l) => {
-      const shares = v.nutrients
-        .map((n) => {
-          const part = l.qty * l.nutrients[n.key];
-          return n.amount > 0 && part > 0 ? `<li><span>${esc(n.label)}</span><b>${Math.round((100 * part) / n.amount)}%</b></li>` : "";
-        })
-        .join("");
-      return `<details class="tile">
-        <summary>
-          <span class="icon" aria-hidden="true">${l.icon}</span>
-          <span class="name">${esc(l.name)}</span>
-          <span class="pack">${esc(l.unit)}</span>
-          <span class="line"><span class="qty">× ${l.qty}</span><b>${rupees(l.total)}</b></span>
-        </summary>
-        <div class="tile-more">${rupees(l.price)} per pack. Share of this basket's nutrients:<ul>${shares || "<li>None of the tracked nutrients</li>"}</ul></div>
-      </details>`;
-    })
-    .join("");
-
-  const rows = v.nutrients
-    .map((n) => {
-      const open = state.openNutrient === n.key;
-      const label = n.hasMin ? "target" : "RDA (no target set)";
-      const contrib = open
-        ? `<div class="contrib" id="contrib-${n.key}"><b>Where ${esc(lowerFirst(n.label))} comes from</b><ol>${n.top
-            .map((t) => `<li>${esc(t.name)}: ${Math.round(t.share)}%</li>`)
-            .join("") || "<li>No food in this basket supplies it</li>"}</ol></div>`
-        : "";
-      return `<li class="nutri-row">
-        <button type="button" data-nutrient="${n.key}" aria-expanded="${open}" aria-controls="contrib-${n.key}">
-          <span class="n-name">${esc(n.label)}</span>
-          <span class="n-pct">${Math.round(n.pct)}%</span>
-          <span class="meter ${n.met ? "met" : ""}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(n.pct))}" aria-label="${esc(n.label)}: ${Math.round(n.pct)}% of ${label}"><i style="width:${Math.min(100, n.pct)}%"></i></span>
-          <span class="n-amt">${fmtAmount(n.amount, n.unit)} of ${fmtAmount(n.target, n.unit)} ${label} · <span class="n-state ${n.met ? "met" : "short"}">${n.hasMin ? (n.met ? "Met ✓" : "Below target") : ""}</span></span>
-        </button>
-        ${contrib}
-      </li>`;
-    })
-    .join("");
-
-  const canPrice = v.status === "optimal" && state.result.platforms && !state.stale && !state.error;
+  const canPrice = v.status === "optimal" && data.platforms && fresh;
   const next =
     v.status === "algorithm"
       ? `<button type="button" class="btn primary" data-basket="ip">Back to the optimal basket</button>`
-      : `<a class="btn primary" href="#where-to-buy" ${canPrice ? "" : 'aria-disabled="true" tabindex="-1"'}>Where to buy <span aria-hidden="true">→</span></a>`;
+      : whereButtonHTML(canPrice);
 
-  el.innerHTML = `${banner}
+  el.innerHTML = `${banner}${showSwitch ? viewSwitchHTML() : ""}
     <div class="result-head">
       <div>
-        <p class="eyebrow">${state.stale ? '<span class="prev-label">Previous result</span>' : ""}Your basket ${badge}</p>
+        <p class="eyebrow">${prev}Your basket ${badge}</p>
         <p class="total">${rupees(v.cost)} <small>of ${rupees(v.budget)} · items only</small></p>
         <p class="why">${esc(why)}</p>
       </div>
-      ${metLine}
+      ${metLineHTML(v)}
     </div>
     <div class="basket-layout">
       <div class="card">
         <div class="card-head"><h2>${plural(v.lines.length, "food")}, ${plural(v.units, "pack")}</h2><span class="hint">Tap a food for details</span></div>
-        <div class="tiles">${tiles}</div>
+        <div class="tiles">${tilesHTML(v.lines, v.nutrients)}</div>
       </div>
       <div class="card nutri-card">
         <h2>Monthly nutrition</h2>
-        <p class="hint">This basket's 30-day amount against your target. Tap a nutrient to see which foods supply it.</p>
-        <ul class="nutri-rows">${rows}</ul>
+        <p class="hint">This basket's 30-day amount against your target (the dark line is 100%). Tap a nutrient to see which foods supply it.</p>
+        <ul class="nutri-rows">${rowsHTML(v.nutrients)}</ul>
       </div>
     </div>
     <div class="sticky-bar">
@@ -710,7 +896,8 @@ function renderWhere() {
     return;
   }
   const status = resultStatus(data);
-  if (status !== "optimal") {
+  const pricing = activePricing(data);
+  if (!pricing) {
     el.innerHTML =
       staleBannerHTML() +
       (status === "best-found"
@@ -718,7 +905,7 @@ function renderWhere() {
         : empty("🧺", "There's no basket to price yet", "No basket meets every target with these settings.", `<a class="btn primary" href="#basket">See suggestions</a>`));
     return;
   }
-  const p = data.platforms;
+  const p = pricing.p;
   if (!p) {
     el.innerHTML = empty("🛍️", "App prices aren't loaded", "Add data/platforms.csv and data/platform_prices.csv, then restart the server.", "");
     return;
@@ -727,7 +914,7 @@ function renderWhere() {
   const toggles = `<div class="app-toggles" role="group" aria-label="Compare these apps"><span class="hint">Compare these apps:</span>${state.catalogue.platforms
     .map((x, i) => `<label><input type="checkbox" data-app="${i}" ${state.appsOn[i] !== false ? "checked" : ""}> ${esc(x.name)}</label>`)
     .join("")}<span class="hint">Your basket stays the same; only the prices change.</span></div>`;
-  const intro = `<p class="lead">Prices collected from Blinkit, Zepto and Instamart for Mumbai in October 2026. Your budget covered items at reference prices; app prices differ, and delivery is added when an order is under the app's free-delivery amount.</p>`;
+  const intro = `<p class="lead">Pricing ${pricing.label}. Prices collected from Blinkit, Zepto and Instamart for Mumbai in October 2026. Your budget covered items at reference prices; app prices differ, and delivery is added when an order is under the app's free-delivery amount.</p>`;
 
   if (p.error) {
     el.innerHTML = staleBannerHTML() + intro + toggles + `<div class="card"><p>${esc(p.error)}</p></div>`;
@@ -856,7 +1043,7 @@ function renderWhere() {
 }
 
 async function copyShoppingList() {
-  const split = state.result.platforms.split;
+  const split = activePricing(state.result).p.split;
   const text = [
     `BasketBound shopping list: ${rupees(split.total)} (items ${rupees(split.items_cost)} + delivery ${rupees(split.fees)})`,
     ...split.apps.map((name) => {
@@ -896,7 +1083,20 @@ function applyFix(kind) {
 }
 
 // --- Algorithm lab: compare -------------------------------------------------------------------
+// On the Algorithm lab's compare section, fetch all five algorithms if the current result has
+// only the integer program (the shopper screens ask for that alone, because it is fast).
+function ensureFull() {
+  if (location.hash === "#lab/compare" && state.result && state.result.algorithms !== "all" && !state.running && !state.stale && !state.error)
+    run({ quiet: true });
+}
+
 function renderCompare(data) {
+  if (data.algorithms !== "all") {
+    $("#compare-rows").innerHTML = "";
+    $("#algo-detail").innerHTML = `<p class="hint">Details appear here once the comparison has run.</p>`;
+    $("#compare-lead").textContent = "Running all five algorithms for your current inputs… Branch and bound can take a few seconds at tight budgets.";
+    return;
+  }
   const exact = data.results.find((r) => r.id === "ip");
   if (!data.results.some((r) => r.id === state.selected)) state.selected = "ip";
   $("#compare-rows").innerHTML = data.results
@@ -1211,6 +1411,17 @@ async function init() {
       $("#tab-" + d.whereTab).focus();
     }
     if (d.fix) applyFix(d.fix);
+    if (d.view) {
+      state.view = d.view;
+      saveInputs();
+      renderBasket();
+      renderWhere();
+    }
+    if (d.extrasGoal) {
+      state.extrasGoal = d.extrasGoal;
+      saveInputs();
+      run({ extrasOnly: true });  // only Basket 2 changes; Basket 1 stays the cheapest way to every target
+    }
     if (d.basket) {
       state.basketFrom = d.basket;
       renderBasket();

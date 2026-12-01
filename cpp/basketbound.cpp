@@ -968,4 +968,56 @@ SplitPlan best_split(const std::vector<Want>& basket, const std::vector<Platform
     return best;
 }
 
+// --- Essentials first, then extras ----------------------------------------------------------
+
+// Unit VI: a min-cost covering integer program. First the least money that reaches every
+// nutrient minimum (prices are whole rupees, so the objective is a whole number), then the
+// existing integer program picks the most nutritious basket at exactly that cost.
+std::optional<Qty> essentials_basket(const std::vector<Item>& items, int budget, const Mins& mins, Stats* stats) {
+    const int n = static_cast<int>(items.size());
+    LinearProgram lp;
+    lp.lo.assign(n, 0.0);
+    for (auto& it : items) {
+        lp.c.push_back(-it.price);  // maximise -cost = minimise cost
+        lp.hi.push_back(it.max_qty);
+    }
+    std::vector<double> cost_row;
+    for (auto& it : items) cost_row.push_back(static_cast<double>(it.price) / std::max(budget, 1));
+    lp.a.push_back(cost_row);
+    lp.b.push_back(budget > 0 ? 1.0 : 0.0);
+    lp.sense.push_back('<');
+    for (int k : constrained(mins)) {
+        std::vector<double> row;
+        for (auto& it : items) row.push_back(it.nutrients[k] / mins[k]);
+        lp.a.push_back(row);
+        lp.b.push_back(1.0);
+        lp.sense.push_back('>');
+    }
+    bool cheapest_done = true;
+    LpResult cheapest = solve_whole(lp, IP_NODE_LIMIT, cheapest_done);
+    if (!cheapest.feasible) {
+        if (stats) stats->complete = cheapest_done;
+        return std::nullopt;
+    }
+    int min_cost = static_cast<int>(std::lround(-cheapest.value));
+    Stats best;
+    auto qty = integer_program(items, min_cost, mins, &best);
+    if (stats) {
+        stats->nodes = best.nodes;
+        stats->complete = cheapest_done && best.complete;
+    }
+    return qty;
+}
+
+// Unit III: the money left after the essentials buys the most nutrition by `weights`, within
+// each item's monthly limit minus what the essentials already took (bounded-knapsack DP).
+Qty extras_basket(const std::vector<Item>& items, int leftover, const Qty& used, const Nutrients& weights) {
+    std::vector<Item> rest = items;
+    for (size_t i = 0; i < rest.size(); ++i) {
+        rest[i].max_qty = std::max(0, rest[i].max_qty - used[i]);
+        rest[i].value = item_value(rest[i].nutrients, weights);
+    }
+    return dynamic_programming(rest, std::max(leftover, 0));
+}
+
 }  // namespace bb

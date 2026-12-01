@@ -190,6 +190,53 @@ static void meet_in_the_middle_refuses_large_constrained_scan() {
     CHECK(threw);
 }
 
+// Essentials: the cheapest basket meeting every minimum, and the most nutritious at that cost.
+// Extras: the leftover money, within the limits the essentials left, matches the brute-force best.
+static void essentials_then_extras_match_brute_force() {
+    for (int seed = 0; seed < 40; ++seed) {
+        std::mt19937 rng(500 + seed);
+        auto items = random_items(rng, 6);
+        int budget = std::uniform_int_distribution<int>(60, 250)(rng);
+        Mins mins{};
+        mins[0] = 40, mins[2] = seed % 2 ? 50 : 0, mins[5] = 30;
+
+        // Brute force: least cost meeting the minimums, then the best score at that cost.
+        long min_cost = -1;
+        double best_at_min = 0;
+        Qty q(items.size(), 0);
+        std::function<void(size_t)> go = [&](size_t i) {
+            if (i == items.size()) {
+                auto t = totals(items, q);
+                if (t.cost > budget || !meets(t.nutrients, mins)) return;
+                if (min_cost < 0 || t.cost < min_cost) min_cost = t.cost, best_at_min = t.score;
+                else if (t.cost == min_cost && t.score > best_at_min) best_at_min = t.score;
+                return;
+            }
+            for (int k = 0; k <= items[i].max_qty; ++k) q[i] = k, go(i + 1);
+            q[i] = 0;
+        };
+        go(0);
+
+        Stats stats;
+        auto essentials = essentials_basket(items, budget, mins, &stats);
+        CHECK(stats.complete);
+        CHECK(essentials.has_value() == (min_cost >= 0));
+        if (!essentials) continue;
+        auto e = totals(items, *essentials);
+        CHECK(e.cost == min_cost && near(e.score, best_at_min) && meets(e.nutrients, mins));
+
+        // Extras with a different priority must equal brute force over what is left.
+        Nutrients w{3, 1, 1, 1, 1, 1};
+        int left = budget - static_cast<int>(e.cost);
+        Qty extras = extras_basket(items, left, *essentials, w);
+        std::vector<Item> rest = items;
+        for (size_t i = 0; i < rest.size(); ++i) rest[i].max_qty -= (*essentials)[i], rest[i].value = item_value(rest[i].nutrients, w);
+        auto x = totals(rest, extras);
+        CHECK(x.cost <= left && near(x.score, brute_force(rest, left, Mins{})));
+        for (size_t i = 0; i < items.size(); ++i) CHECK((*essentials)[i] + extras[i] <= items[i].max_qty);
+    }
+}
+
 static void simplex_known_answer() {
     // max 3x + 2y  s.t.  x + y <= 4,  x + 3y >= 6,  0 <= x <= 3,  y >= 0  ->  x = 3, y = 1, value 11.
     LinearProgram lp{{3, 2}, {{1, 1}, {1, 3}}, {4, 6}, {'<', '>'}, {0, 0}, {3, INFINITY}};
@@ -436,6 +483,7 @@ int main() {
     meet_in_the_middle_refuses_large_inputs();
     integer_program_node_limit();
     meet_in_the_middle_refuses_large_constrained_scan();
+    essentials_then_extras_match_brute_force();
     simplex_known_answer();
     min_cost_split_matches_brute_force();
     quotes_apply_fees_min_order_and_limits();
