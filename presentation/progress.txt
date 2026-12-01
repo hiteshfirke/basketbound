@@ -63,3 +63,8 @@ How to write one slide page (read before every story):
 - Wrote pages/08.json (left_text_right_image): left solver card (simplex, LP branch and bound, 1,951 nodes, 16 ms) and green-tint NP-hardness card, right lab-syllabus.jpg screenshot in white card with caption, footer. Checked with a rendered preview.
 - Files: presentation/pages/08.json, presentation/progress.txt
 - Learnings: screenshot card fits as w 592 at x 624, y 170, h 420; image 544 x 340 at x 648, y 194; centred caption at y 546.
+
+## 2026-12-01 - S09
+- Wrote pages/09.json (chart_with_insight): title, left white card with lab-compare.jpg (720 x 450) and caption, right green-tint insight card (₹1,991 hero, score, binding targets, greedy/DP, node counts, ₹5,000), footer. Checked with a rendered preview.
+- Files: presentation/pages/09.json, presentation/progress.txt
+- Learnings: chart_with_insight fits as card x 64 w 768, y 144 h 512 (image 720 x 450 at x 88, y 163) plus insight card x 856 w 360; 56pt hero + five 16pt items fill the 312 px text box.
