@@ -1,0 +1,201 @@
+{
+  "branchName": "deck/slides",
+  "userStories": [
+    {
+      "id": "S01",
+      "page": "01",
+      "title": "Slide 1: BasketBound: Constrained Basket Optimization",
+      "description": "Write presentation/pages/01.json, the spec for slide 1, from outline entry 1 (presentation/outline.json pages[0]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/01.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 1,
+      "passes": false
+    },
+    {
+      "id": "S02",
+      "page": "02",
+      "title": "Slide 2: ₹2,000 a month: what should a household buy?",
+      "description": "Write presentation/pages/02.json, the spec for slide 2, from outline entry 2 (presentation/outline.json pages[1]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/02.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 2,
+      "passes": false
+    },
+    {
+      "id": "S03",
+      "page": "03",
+      "title": "Slide 3: The problem, precisely",
+      "description": "Write presentation/pages/03.json, the spec for slide 3, from outline entry 3 (presentation/outline.json pages[2]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/03.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 3,
+      "passes": false
+    },
+    {
+      "id": "S04",
+      "page": "04",
+      "title": "Slide 4: Real data, not toy numbers",
+      "description": "Write presentation/pages/04.json, the spec for slide 4, from outline entry 4 (presentation/outline.json pages[3]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/04.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 4,
+      "passes": false
+    },
+    {
+      "id": "S05",
+      "page": "05",
+      "title": "Slide 5: All six DAA units, each doing real work",
+      "description": "Write presentation/pages/05.json, the spec for slide 5, from outline entry 5 (presentation/outline.json pages[4]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/05.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 5,
+      "passes": false
+    },
+    {
+      "id": "S06",
+      "page": "06",
+      "title": "Slide 6: Fast baselines: greedy and dynamic programming",
+      "description": "Write presentation/pages/06.json, the spec for slide 6, from outline entry 6 (presentation/outline.json pages[5]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/06.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 6,
+      "passes": false
+    },
+    {
+      "id": "S07",
+      "page": "07",
+      "title": "Slide 7: Exact search: meet in the middle and branch and bound",
+      "description": "Write presentation/pages/07.json, the spec for slide 7, from outline entry 7 (presentation/outline.json pages[6]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/07.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 7,
+      "passes": false
+    },
+    {
+      "id": "S08",
+      "page": "08",
+      "title": "Slide 8: The exact reference: integer program, and why it is hard",
+      "description": "Write presentation/pages/08.json, the spec for slide 8, from outline entry 8 (presentation/outline.json pages[7]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/08.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 8,
+      "passes": false
+    },
+    {
+      "id": "S09",
+      "page": "09",
+      "title": "Slide 9: Results: one optimum, and who gets close",
+      "description": "Write presentation/pages/09.json, the spec for slide 9, from outline entry 9 (presentation/outline.json pages[8]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/09.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 9,
+      "passes": false
+    },
+    {
+      "id": "S10",
+      "page": "10",
+      "title": "Slide 10: Performance: theory meets measurement",
+      "description": "Write presentation/pages/10.json, the spec for slide 10, from outline entry 10 (presentation/outline.json pages[9]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/10.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 10,
+      "passes": false
+    },
+    {
+      "id": "S11",
+      "page": "11",
+      "title": "Slide 11: Essentials first, then extras",
+      "description": "Write presentation/pages/11.json, the spec for slide 11, from outline entry 11 (presentation/outline.json pages[10]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/11.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 11,
+      "passes": false
+    },
+    {
+      "id": "S12",
+      "page": "12",
+      "title": "Slide 12: Where to buy: Blinkit, Zepto and Instamart",
+      "description": "Write presentation/pages/12.json, the spec for slide 12, from outline entry 12 (presentation/outline.json pages[11]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/12.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 12,
+      "passes": false
+    },
+    {
+      "id": "S13",
+      "page": "13",
+      "title": "Slide 13: The app, the tests, and what's next",
+      "description": "Write presentation/pages/13.json, the spec for slide 13, from outline entry 13 (presentation/outline.json pages[12]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/13.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 13,
+      "passes": false
+    },
+    {
+      "id": "S14",
+      "page": "14",
+      "title": "Slide 14: Thank you. Questions?",
+      "description": "Write presentation/pages/14.json, the spec for slide 14, from outline entry 14 (presentation/outline.json pages[13]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
+      "acceptanceCriteria": [
+        "presentation/pages/14.json exists and echoes the outline entry's title, type and layout",
+        "follows the entry's brief, with every region it names",
+        "uses only colours from style.md and only figures listed in presentation/facts.md",
+        "python3 presentation/check_story.py presentation/prd.json exits 0"
+      ],
+      "priority": 14,
+      "passes": false
+    }
+  ]
+}

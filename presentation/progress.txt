@@ -1,0 +1,19 @@
+## Codebase Patterns
+
+How to write one slide page (read before every story):
+
+- One story = one file: presentation/pages/NN.json for outline entry NN. Never edit other pages, outline.json, style.md, facts.md or prd.json.
+- Format: run `genoffice guide slides spec` once. A page is
+  {"title", "type", "layout" (copied exactly from the outline entry), "background", "elements": [...]}.
+  Elements: shape (rect/roundRect/line, fill, stroke, optional paragraphs), text (x, y, w, h, paragraphs of runs: text, sizePt, bold, color, font), image (url, x, y, w, h).
+- Canvas 1280 x 720 px, integers. Side margins 64 px; title at x 64, y 48, Inter bold 36-40 pt, #111827.
+- Colours ONLY from style.md: #F5F6F8 page, #FFFFFF cards, #E5E7EB borders, #111827 text, #4B5563 secondary, #087A33 green accent, #E7F5EC green tint, #F59E0B amber (fill only, dark text on it). Any other colour fails the check.
+- Font "Inter" for text, "Menlo" for the formula. Body 14-18 pt, never below 14 (footer 12 pt is the one exception).
+- Cards: roundRect, fill #FFFFFF, stroke {"color": "#E5E7EB", "widthPt": 1}. Keep >= 16 px padding inside cards.
+- Footer on content and data slides: text "BasketBound · DAA project" at x 64, y 680, w 600, h 24, 12 pt, #4B5563.
+- Images: url "../assets/<name>.jpg" (relative to the pages folder). Screenshots are 800 x 500 (16:10; mobile-basket.jpg is 450 x 974): give the box that aspect ratio, at most about 720 px wide, inside a white card.
+- Figures: every ₹ amount, % and number of 3+ digits must appear in presentation/facts.md exactly as written (2-digit numbers are not checked). If a brief's number is not in facts.md, leave it out rather than invent one.
+- Size text boxes for their content: one line is about sizePt x 1.8 px tall; a Latin character about sizePt x 0.7 px wide. Leave one spare line.
+- Verify: `python3 presentation/check_story.py presentation/prd.json` must print "ok". It runs `genoffice slides check` on every page and the figure check.
+
+## Progress
