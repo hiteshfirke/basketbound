@@ -1,51 +1,318 @@
 {
-  "title": "Fast baselines: greedy and dynamic programming",
-  "type": "content",
-  "layout": "two_column_comparison",
-  "background": "#F5F6F8",
-  "elements": [
-    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
-      "paragraphs": [ { "runs": [ { "text": "Fast baselines: greedy and dynamic programming", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 144, "w": 564, "h": 416, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 88, "y": 168, "w": 516, "h": 80,
-      "paragraphs": [
-        { "runs": [ { "text": "Unit IV", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
-        { "runs": [ { "text": "Greedy", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "text", "x": 88, "y": 264, "w": 516, "h": 144,
-      "paragraphs": [
-        { "spaceAfterPt": 8, "runs": [ { "text": "Rank by score per rupee, using merge sort", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "Fractional version optimal: exchange argument", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Whole units: Θ(n log n), but not optimal", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "shape", "shape": "roundRect", "x": 88, "y": 424, "w": 516, "h": 112, "fill": "#E7F5EC", "valign": "middle",
-      "paragraphs": [
-        { "spaceAfterPt": 8, "runs": [ { "text": "Prices ₹6, ₹5, ₹5 with a ₹10 budget", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Greedy scores 7, optimum 10", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 652, "y": 144, "w": 564, "h": 416, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 676, "y": 168, "w": 516, "h": 80,
-      "paragraphs": [
-        { "runs": [ { "text": "Unit III", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
-        { "runs": [ { "text": "Dynamic programming", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "text", "x": 676, "y": 264, "w": 516, "h": 144,
-      "paragraphs": [
-        { "spaceAfterPt": 8, "runs": [ { "text": "Bounded knapsack over the budget", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "Each limit splits into 1, 2, 4… bundles", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Θ(B·m) for m bundles: pseudo-polynomial", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "shape", "shape": "roundRect", "x": 676, "y": 424, "w": 516, "h": 112, "fill": "#E7F5EC", "valign": "middle",
-      "paragraphs": [
-        { "runs": [ { "text": "best[b] = max(best[b], best[b − c] + v)", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 584, "w": 1152, "h": 72, "fill": "#F59E0B", "valign": "middle",
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "Both ignore the nutrient minimums.", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-
-    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
-      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
-  ]
+ "title": "Results: one optimum, and who gets close",
+ "type": "data",
+ "layout": "chart_with_insight",
+ "background": "#F5F6F8",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 46,
+   "w": 1152,
+   "h": 64,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Results: one optimum, and who gets close",
+       "sizePt": 36,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 128,
+   "w": 704,
+   "h": 439,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "image",
+   "url": "../assets/hi-compare.png",
+   "x": 76,
+   "y": 140,
+   "w": 680,
+   "h": 415
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 580,
+   "w": 720,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Five algorithms on the same ₹2,000 problem, in the Algorithm lab",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 800,
+   "y": 128,
+   "w": 416,
+   "h": 520,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 148,
+   "w": 368,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Optimum at ₹2,000",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 176,
+   "w": 368,
+   "h": 104,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹1,991",
+       "sizePt": 56,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 284,
+   "w": 368,
+   "h": 32,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "score 11.921 · all 6 targets met",
+       "sizePt": 16,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 330,
+   "w": 368,
+   "h": 300,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Binding: calcium 100%, vitamin A 101%",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Greedy 107.2%, DP 107.8%: higher only by breaking minimums",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Branch and bound matches, after 13,434,600 nodes vs 1,951",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "At ₹5,000 every algorithm agrees",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 680,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "BasketBound · DAA project",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 768,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 18,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "05 · RESULTS",
+       "sizePt": 12,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1096,
+   "y": 680,
+   "w": 120,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "6 / 10",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

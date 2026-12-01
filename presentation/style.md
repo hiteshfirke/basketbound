@@ -22,7 +22,7 @@ Overall style: calm grocery-app clarity: white cards on a light grey page, one g
 - title: Inter, bold, 32 to 44 pt (cover title up to 54 pt)
 - body: Inter, 14 to 18 pt (never below 14 pt: classroom projector)
 - hero numbers: Inter, bold, 56 to 80 pt, #087A33
-- formula / code: Menlo, 16 to 20 pt
+- formula / code: Courier New, 16 to 20 pt (Menlo does not render in the deck renderer)
 
 ## Layout library
 - cover: cover_split_color, cover_typography_hero

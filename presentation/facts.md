@@ -52,3 +52,5 @@ Every number on a slide must appear here, spelled the same way (check_facts.py c
 | 21 | automated test groups (make test) | tests.cpp |
 | 13 | bad-input API checks (make api-test) | §9 |
 | 50 | ms per shopper solve (integer program only) | §7 |
+| 8080 | local port of the live demo (localhost:8080) | README |
+| ₹0 | lowest budget in the DP table | §5.3 |

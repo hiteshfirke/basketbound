@@ -1,26 +1,364 @@
 {
-  "title": "₹2,000 a month: what should a household buy?",
-  "type": "content",
-  "layout": "hero_big_number",
-  "background": "#F5F6F8",
-  "elements": [
-    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
-      "paragraphs": [ { "runs": [ { "text": "₹2,000 a month: what should a household buy?", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 64, "y": 176, "w": 608, "h": 320,
-      "paragraphs": [
-        { "spaceAfterPt": 18, "runs": [ { "text": "Households buy by habit, not by nutrition per rupee.", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 18, "bullet": true, "runs": [ { "text": "30 Indian foods to choose from", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 18, "bullet": true, "runs": [ { "text": "6 nutrients: protein, fibre, iron, calcium, vitamin A, vitamin C", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "bullet": true, "runs": [ { "text": "Monthly targets = ICMR-NIN 2020 RDA × 30 days", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "shape", "shape": "roundRect", "x": 736, "y": 160, "w": 480, "h": 352, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 760, "y": 216, "w": 432, "h": 152,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "₹1,991", "sizePt": 80, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 784, "y": 384, "w": 384, "h": 96,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "buys 54 packs that meet all 6 nutrient targets", "sizePt": 18, "color": "#4B5563", "font": "Inter" } ] } ] },
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 552, "w": 1152, "h": 80, "fill": "#E7F5EC", "valign": "middle",
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "The question: which foods, and how many packs?", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
-      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
-  ]
+ "title": "₹2,000 a month: what should we buy?",
+ "type": "content",
+ "layout": "left_text_right_image",
+ "background": "#F5F6F8",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 46,
+   "w": 1152,
+   "h": 64,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹2,000 a month: what should we buy?",
+       "sizePt": 36,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 132,
+   "w": 560,
+   "h": 132,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹1,991",
+       "sizePt": 72,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 270,
+   "w": 560,
+   "h": 60,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "buys 54 packs that meet all 6 nutrient targets: the best basket for the budget",
+       "sizePt": 18,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 346,
+   "w": 560,
+   "h": 290,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "Households buy by habit, not by nutrition per rupee",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "30 Indian foods; 6 nutrients: protein, fibre, iron, calcium, vitamin A, vitamin C",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "Monthly targets = ICMR-NIN 2020 RDA × 30 days",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "A bounded knapsack with covering constraints: NP-hard",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 664,
+   "y": 140,
+   "w": 552,
+   "h": 500,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 688,
+   "y": 164,
+   "w": 504,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "The integer program",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 688,
+   "y": 214,
+   "w": 504,
+   "h": 200,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "lineSpacingPct": 130,
+     "runs": [
+      {
+       "text": "maximise    Σ v_i · x_i",
+       "sizePt": 17,
+       "bold": false,
+       "color": "#111827",
+       "font": "Courier New"
+      }
+     ]
+    },
+    {
+     "lineSpacingPct": 130,
+     "runs": [
+      {
+       "text": "subject to  Σ c_i · x_i ≤ B",
+       "sizePt": 17,
+       "bold": false,
+       "color": "#111827",
+       "font": "Courier New"
+      }
+     ]
+    },
+    {
+     "lineSpacingPct": 130,
+     "runs": [
+      {
+       "text": "            Σ n_ik · x_i ≥ m_k",
+       "sizePt": 17,
+       "bold": false,
+       "color": "#111827",
+       "font": "Courier New"
+      }
+     ]
+    },
+    {
+     "lineSpacingPct": 130,
+     "runs": [
+      {
+       "text": "            0 ≤ x_i ≤ q_i, whole",
+       "sizePt": 17,
+       "bold": false,
+       "color": "#111827",
+       "font": "Courier New"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 688,
+   "y": 430,
+   "w": 504,
+   "h": 1,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "text",
+   "x": 688,
+   "y": 446,
+   "w": 504,
+   "h": 180,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "x_i packs of food i · c_i price · B budget · q_i monthly limit · n_ik amount of nutrient k per pack · m_k monthly minimum for nutrient k · v_i score of one pack: its % of each RDA, weighted by the user's priority",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 680,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "BasketBound · DAA project",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 256,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 18,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "01 · THE PROBLEM",
+       "sizePt": 12,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1096,
+   "y": 680,
+   "w": 120,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "2 / 10",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

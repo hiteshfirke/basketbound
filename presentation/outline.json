@@ -6,98 +6,70 @@
       "title": "BasketBound: Constrained Basket Optimization",
       "type": "cover",
       "layout": "cover_split_color",
-      "brief": "Left 40% green #087A33 block with a white basket mark and 'DAA course project'. Right: title (44 pt, box tall enough for 2-3 lines), subtitle 'Most nutrition from a monthly grocery budget', then a team block: 20 - Hitesh Firke, 68 - Laxmikant Kadam, 73 - Ayush Kore, 75 - Rajat Kumar (Division E); 'Guide: Prof. Vijayendra Gaikwad'; 'Vishwakarma Institute of Technology'; 'Design and Analysis of Algorithms · December 2026'.",
+      "brief": "Green block with basket mark; title; subtitle 'Most nutrition from a monthly grocery budget'; team: 20 – Hitesh Firke, 68 – Laxmikant Kadam, 73 – Ayush Kore, 75 – Rajat Kumar (Division E); guide Prof. Vijayendra Gaikwad; Vishwakarma Institute of Technology; Design and Analysis of Algorithms, December 2026.",
       "image_queries": []
     },
     {
-      "title": "₹2,000 a month: what should a household buy?",
-      "type": "content",
-      "layout": "hero_big_number",
-      "brief": "Hero number '₹1,991' (green, 80 pt) with caption 'buys 54 packs that meet all 6 nutrient targets'. Left text: households buy by habit, not by nutrition per rupee; 30 Indian foods, 6 nutrients (protein, fibre, iron, calcium, vitamin A, vitamin C), monthly targets = ICMR-NIN 2020 RDA × 30 days. Question line: which foods, and how many packs?",
-      "image_queries": []
-    },
-    {
-      "title": "The problem, precisely",
+      "title": "₹2,000 a month: what should we buy?",
       "type": "content",
       "layout": "left_text_right_image",
-      "brief": "Left: x_i = packs of food i, c_i price, q_i monthly limit, n_ik nutrients, B budget, m_k monthly minimum. A bounded knapsack plus covering constraints; the score is the sum of % of RDA ÷ 100 (weights let the user favour a nutrient). Right: white card with the integer program in Menlo 18 pt: maximise Σ v_i x_i; subject to Σ c_i x_i ≤ B; Σ n_ik x_i ≥ m_k for each k; 0 ≤ x_i ≤ q_i, x_i integer.",
+      "brief": "Hero ₹1,991 buys 54 packs meeting all 6 targets; habit vs nutrition per rupee; 30 foods, 6 nutrients, ICMR-NIN 2020 RDA × 30 days; NP-hard bounded knapsack with covering constraints. Right card: the integer program in ASCII notation with a legend.",
       "image_queries": []
     },
     {
       "title": "Real data, not toy numbers",
       "type": "data",
       "layout": "kpi_cards_row",
-      "brief": "Four KPI cards: '30 foods' (DoCA all-India average prices 21 Oct 2026 + JioMart Mumbai 400001); 'IFCT 2017' (National Institute of Nutrition composition tables, scaled to each pack); '86 of 90' (Blinkit, Zepto and Instamart prices read from the apps, 24 Oct 2026); '6 targets' (ICMR-NIN 2020 RDA × 30 days: protein 1,620 g, calcium 30,000 mg, vitamin C 2,400 mg). One line under the cards: every price and nutrient is traceable to its source file.",
+      "brief": "Four KPI cards: 30 foods (DoCA + JioMart Mumbai 400001), IFCT 2017, 86 of 90 app prices from Blinkit/Zepto/Instamart, 6 targets from ICMR-NIN 2020 RDA × 30 days.",
       "image_queries": []
     },
     {
-      "title": "All six DAA units, each doing real work",
-      "type": "content",
-      "layout": "three_column_cards",
-      "brief": "Six cards in 2 rows × 3: Unit I complexity, binary search, BFS for the min cut; Unit II merge sort, randomized quicksort, meet in the middle; Unit III bounded-knapsack DP, extras basket; Unit IV fractional greedy, branch and bound; Unit V min-cost max-flow and min cut across grocery apps; Unit VI integer program with our own simplex, subset sum reduces to BasketBound (NP-hard). Unit tag in green on each card.",
-      "image_queries": []
-    },
-    {
-      "title": "Fast baselines: greedy and dynamic programming",
-      "type": "content",
-      "layout": "two_column_comparison",
-      "brief": "Left card Greedy (Unit IV): rank by score per rupee with merge sort; fractional version optimal by the exchange argument; whole units Θ(n log n) but not optimal: prices ₹6, ₹5, ₹5 with a ₹10 budget, greedy scores 7, optimum 10. Right card DP (Unit III): bounded knapsack, limits split into 1, 2, 4… bundles, best[b] = max(best[b], best[b − c] + v), Θ(B·m) pseudo-polynomial. Bottom strip: both ignore the nutrient minimums.",
-      "image_queries": []
-    },
-    {
-      "title": "Exact search: meet in the middle and branch and bound",
+      "title": "Four algorithms, one basket problem",
       "type": "data",
       "layout": "two_by_two_grid",
-      "brief": "2×2 grid. Meet in the middle (Unit II): idea = split into halves, quicksort one half, binary-search partners; cost = 542 billion combinations per half on 30 foods, so it is skipped above 200,000. Branch and bound (Unit IV): idea = depth-first over quantities with a fractional-knapsack score bound and a nutrient-feasibility bound; cost = 13.4 million nodes at ₹2,000 because the score bound ignores the minimums.",
+      "brief": "2×2 cards: greedy (Unit IV, ₹6/₹5/₹5 counter-example), bounded-knapsack DP (Unit III, pseudo-polynomial), meet in the middle (Unit II, 542 billion per half), branch and bound (Unit IV, 13.4 million nodes at ₹2,000). Note: greedy and DP ignore minimums.",
       "image_queries": []
     },
     {
-      "title": "The exact reference: integer program, and why it is hard",
+      "title": "The exact reference and why it is hard",
       "type": "content",
       "layout": "left_text_right_image",
-      "brief": "Left: our own bounded two-phase simplex (Dantzig, Bland fallback) inside LP-based branch and bound; the LP bound includes the minimums, so ₹2,000 is proven optimal in 1,951 nodes (about 16 ms). NP-hardness (Unit VI): subset sum reduces to BasketBound in O(n) (price = score = the number, limit 1, budget = target); the DP's Θ(n·T) is pseudo-polynomial, so no contradiction. Right: screenshot assets/lab-syllabus.jpg (live subset-sum demo).",
+      "brief": "Own two-phase simplex inside LP branch and bound: ₹2,000 proven optimal in 1,951 nodes. Subset sum reduces to BasketBound in O(n), so NP-hard; DP is pseudo-polynomial. Screenshot of the live subset-sum demo.",
       "image_queries": []
     },
     {
       "title": "Results: one optimum, and who gets close",
       "type": "data",
       "layout": "chart_with_insight",
-      "brief": "Left two-thirds: screenshot assets/lab-compare.jpg (five algorithms at ₹2,000). Right insight card: optimum ₹1,991, score 11.921, calcium 100% and vitamin A 101% are the binding targets; greedy 107.2% and DP 107.8% of the optimum only by breaking minimums; branch and bound equals the integer program but needs 13,434,600 nodes against 1,951; at ₹5,000 every algorithm agrees.",
-      "image_queries": []
-    },
-    {
-      "title": "Performance: theory meets measurement",
-      "type": "content",
-      "layout": "two_column_comparison",
-      "brief": "Two chart screenshots side by side: assets/perf-items.jpg (time vs number of foods, up to 160) and assets/perf-budget.jpg (time vs budget ₹1,000 to ₹10,000). Captions: the integer program grows fastest with items (0.09 ms at 10 foods, 132 ms at 160); DP grows in step with the budget, from 0.06 ms to 0.57 ms (pseudo-polynomial); greedy stays near 0.003 ms and within 1.11% of the optimum without minimums.",
+      "brief": "Screenshot of the five-algorithm comparison at ₹2,000; insight: optimum ₹1,991 score 11.921, greedy 107.2% and DP 107.8% only by breaking minimums, branch and bound equals the integer program but needs 13,434,600 nodes against 1,951.",
       "image_queries": []
     },
     {
       "title": "Essentials first, then extras",
       "type": "content",
       "layout": "hero_big_number",
-      "brief": "Hero '₹1,415' (green) caption 'the least money that reaches every target' = Basket 1, a min-cost covering integer program. Then Basket 2: the ₹585 left buys extras by a second priority (bounded-knapsack DP), ₹583 spent, ₹1,998 in total. Honest trade-off: the single optimised basket gives 8.3% more nutrition at ₹2,000 and 0.8% more at ₹5,000; from ₹1,415 to ₹1,420 nothing more fits, so the app shows one basket. Screenshot assets/basket-two.jpg on the right.",
+      "brief": "Hero ₹1,415 = Basket 1, the least money reaching every target (min-cost covering IP); Basket 2 spends the ₹585 left by a second priority (DP), ₹583 spent, ₹1,998 total; one basket from ₹1,415 to ₹1,420; single optimum gives 8.3% more at ₹2,000, 0.8% at ₹5,000. Screenshot of the two-basket view.",
       "image_queries": []
     },
     {
-      "title": "Where to buy: Blinkit, Zepto and Instamart",
+      "title": "Where to buy: Blinkit, Zepto, Instamart",
       "type": "data",
       "layout": "kpi_cards_row",
-      "brief": "Three app cards with totals for the ₹2,000 basket: Zepto ₹2,115, Instamart ₹1,982, Blinkit ₹2,397, each marked short of some foods. Highlight card (green tint): best split ₹2,240 on all three, every pack, delivery free above ₹99. Method line: every combination of apps (Unit II) × an integer program with free-delivery flags (Unit VI), min cut from min-cost max-flow (Unit V); ₹15 cheaper than adding fees afterwards. Small screenshot assets/where.jpg.",
+      "brief": "Cards: Zepto ₹2,115, Instamart ₹1,982, Blinkit ₹2,397 (each short of some foods), best split ₹2,240 on all three. Method: app subsets × integer program with free-delivery flags, min cut from min-cost max-flow; ₹15 cheaper than adding fees afterwards. Screenshot of Where to buy.",
       "image_queries": []
     },
     {
-      "title": "The app, the tests, and what's next",
+      "title": "All six DAA units, tested end to end",
       "type": "content",
-      "layout": "left_text_right_image",
-      "brief": "Left: Plan → Basket → Where to buy for shoppers, Algorithm lab for the DAA side; about 50 ms per basket. Quality: 21 automated test groups against brute force, 13 bad-input API checks, a cross-file data check. Limits: one day of prices, linear score rewards excess vitamin C (up to 634%), some delivery fees assumed. Next: cap each nutrient at 100% RDA, variety rules. Right: assets/plan.jpg with the phone view assets/mobile-basket.jpg overlapping its corner.",
+      "layout": "three_column_cards",
+      "brief": "Six unit cards (I–VI) with where each is used; strip: 21 test groups, 13 bad-input API checks, data check; web app flow, about 50 ms per basket.",
       "image_queries": []
     },
     {
       "title": "Thank you. Questions?",
       "type": "closing",
       "layout": "closing_thank_you",
-      "brief": "Green background. Large 'Thank you' and 'Questions?'. Lines: github.com/hiteshfirke/basketbound; live demo: make run, then open localhost:8080; team: Hitesh Firke, Laxmikant Kadam, Ayush Kore, Rajat Kumar (Division E) · Guide: Prof. Vijayendra Gaikwad · Vishwakarma Institute of Technology.",
+      "brief": "Green background: Thank you, Questions?, GitHub link, live demo command, team names and Division E, guide and college.",
       "image_queries": []
     }
   ]

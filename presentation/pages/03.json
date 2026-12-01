@@ -1,39 +1,462 @@
 {
-  "title": "The problem, precisely",
-  "type": "content",
-  "layout": "left_text_right_image",
-  "background": "#F5F6F8",
-  "elements": [
-    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
-      "paragraphs": [ { "runs": [ { "text": "The problem, precisely", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 64, "y": 152, "w": 528, "h": 288,
-      "paragraphs": [
-        { "spaceAfterPt": 8, "runs": [ { "text": "x_i", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   packs of food i to buy", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "c_i", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   price of one pack", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "q_i", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   monthly limit on packs", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "n_ik", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "  amount of nutrient k in one pack", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "B", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "     monthly budget", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "m_k", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" }, { "text": "   monthly minimum of nutrient k", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 464, "w": 528, "h": 168, "fill": "#E7F5EC", "valign": "middle",
-      "paragraphs": [
-        { "spaceAfterPt": 12, "runs": [ { "text": "A bounded knapsack plus covering constraints.", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Score v_i of a pack: the sum of its % of RDA, each as a fraction. Weights let the user favour a nutrient.", "sizePt": 16, "color": "#111827", "font": "Inter" } ] }
-      ] },
-    { "type": "shape", "shape": "roundRect", "x": 624, "y": 152, "w": 592, "h": 480, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 664, "y": 184, "w": 528, "h": 32,
-      "paragraphs": [ { "runs": [ { "text": "The integer program", "sizePt": 16, "bold": true, "color": "#4B5563", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 664, "y": 240, "w": 528, "h": 352,
-      "paragraphs": [
-        { "spaceAfterPt": 8, "runs": [ { "text": "maximise", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" } ] },
-        { "spaceAfterPt": 24, "runs": [ { "text": "  Σ v_i x_i", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "subject to", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Menlo" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "  Σ c_i x_i ≤ B", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "  Σ n_ik x_i ≥ m_k    for each k", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "  0 ≤ x_i ≤ q_i", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] },
-        { "runs": [ { "text": "  x_i integer", "sizePt": 18, "color": "#111827", "font": "Menlo" } ] }
-      ] },
-    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
-      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
-  ]
+ "title": "Real data, not toy numbers",
+ "type": "data",
+ "layout": "kpi_cards_row",
+ "background": "#F5F6F8",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 48,
+   "w": 1152,
+   "h": 72,
+   "paragraphs": [
+    {
+     "runs": [
+      {
+       "text": "Real data, not toy numbers",
+       "sizePt": 36,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 152,
+   "w": 270,
+   "h": 408,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 80,
+   "y": 184,
+   "w": 238,
+   "h": 136,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "30",
+       "sizePt": 72,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 80,
+   "y": 328,
+   "w": 238,
+   "h": 48,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "foods",
+       "sizePt": 24,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 80,
+   "y": 384,
+   "w": 238,
+   "h": 160,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "DoCA all-India average prices 21 Oct 2026 + JioMart Mumbai 400001",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 358,
+   "y": 152,
+   "w": 270,
+   "h": 408,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 374,
+   "y": 176,
+   "w": 238,
+   "h": 200,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "IFCT",
+       "sizePt": 24,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "2017",
+       "sizePt": 64,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 374,
+   "y": 384,
+   "w": 238,
+   "h": 160,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "National Institute of Nutrition composition tables, scaled to each pack",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 652,
+   "y": 152,
+   "w": 270,
+   "h": 408,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 668,
+   "y": 184,
+   "w": 238,
+   "h": 136,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "86",
+       "sizePt": 72,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 668,
+   "y": 328,
+   "w": 238,
+   "h": 48,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "of 90",
+       "sizePt": 24,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 668,
+   "y": 384,
+   "w": 238,
+   "h": 160,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "Blinkit, Zepto and Instamart prices read from the apps, 24 Oct 2026",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 946,
+   "y": 152,
+   "w": 270,
+   "h": 408,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 962,
+   "y": 184,
+   "w": 238,
+   "h": 136,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "6",
+       "sizePt": 72,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 962,
+   "y": 328,
+   "w": 238,
+   "h": 48,
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "targets",
+       "sizePt": 24,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 962,
+   "y": 384,
+   "w": 238,
+   "h": 168,
+   "paragraphs": [
+    {
+     "align": "center",
+     "spaceAfterPt": 6,
+     "runs": [
+      {
+       "text": "ICMR-NIN 2020 RDA × 30 days:",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "protein 1,620 g",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "calcium 30,000 mg",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "vitamin C 2,400 mg",
+       "sizePt": 16,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 584,
+   "w": 1152,
+   "h": 64,
+   "fill": "#E7F5EC",
+   "valign": "middle",
+   "paragraphs": [
+    {
+     "align": "center",
+     "runs": [
+      {
+       "text": "Every price and nutrient is traceable to its source file.",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 680,
+   "w": 600,
+   "h": 24,
+   "paragraphs": [
+    {
+     "runs": [
+      {
+       "text": "BasketBound · DAA project",
+       "sizePt": 12,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 384,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 18,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "02 · THE DATA",
+       "sizePt": 12,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1096,
+   "y": 680,
+   "w": 120,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "3 / 10",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

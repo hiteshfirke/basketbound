@@ -1,69 +1,441 @@
 {
-  "title": "All six DAA units, each doing real work",
-  "type": "content",
-  "layout": "three_column_cards",
-  "background": "#F5F6F8",
-  "elements": [
-    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
-      "paragraphs": [ { "runs": [ { "text": "All six DAA units, each doing real work", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 152, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 80, "y": 168, "w": 336, "h": 48,
-      "paragraphs": [ { "runs": [ { "text": "Unit I", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 80, "y": 216, "w": 336, "h": 164,
-      "paragraphs": [
-        { "spaceAfterPt": 6, "runs": [ { "text": "Complexity", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 6, "runs": [ { "text": "Binary search", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "BFS for the min cut", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 456, "y": 152, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 472, "y": 168, "w": 336, "h": 48,
-      "paragraphs": [ { "runs": [ { "text": "Unit II", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 472, "y": 216, "w": 336, "h": 164,
-      "paragraphs": [
-        { "spaceAfterPt": 6, "runs": [ { "text": "Merge sort", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 6, "runs": [ { "text": "Randomized quicksort", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Meet in the middle", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 848, "y": 152, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 864, "y": 168, "w": 336, "h": 48,
-      "paragraphs": [ { "runs": [ { "text": "Unit III", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 864, "y": 216, "w": 336, "h": 164,
-      "paragraphs": [
-        { "spaceAfterPt": 6, "runs": [ { "text": "Bounded-knapsack DP", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Extras basket", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 420, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 80, "y": 436, "w": 336, "h": 48,
-      "paragraphs": [ { "runs": [ { "text": "Unit IV", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 80, "y": 484, "w": 336, "h": 164,
-      "paragraphs": [
-        { "spaceAfterPt": 6, "runs": [ { "text": "Fractional greedy", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Branch and bound", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 456, "y": 420, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 472, "y": 436, "w": 336, "h": 48,
-      "paragraphs": [ { "runs": [ { "text": "Unit V", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 472, "y": 484, "w": 336, "h": 164,
-      "paragraphs": [
-        { "spaceAfterPt": 6, "runs": [ { "text": "Min-cost max-flow", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Min cut across grocery apps", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 848, "y": 420, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 864, "y": 436, "w": 336, "h": 48,
-      "paragraphs": [ { "runs": [ { "text": "Unit VI", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 864, "y": 484, "w": 336, "h": 164,
-      "paragraphs": [
-        { "spaceAfterPt": 6, "runs": [ { "text": "Integer program with our own simplex", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "Subset sum reduces to BasketBound (NP-hard)", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
-      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
-  ]
+ "title": "The exact reference and why it is hard",
+ "type": "content",
+ "layout": "left_text_right_image",
+ "background": "#F5F6F8",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 46,
+   "w": 1152,
+   "h": 64,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "The exact reference and why it is hard",
+       "sizePt": 36,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 128,
+   "w": 600,
+   "h": 236,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 144,
+   "w": 552,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit VI · Integer program",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 174,
+   "w": 552,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Own simplex + branch and bound",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 218,
+   "w": 552,
+   "h": 100,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Two-phase bounded simplex (Dantzig, Bland fallback)",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Branch on the most fractional pack count",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "The LP bound already includes the minimums",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 322,
+   "w": 552,
+   "h": 34,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹2,000 proven optimal in 1,951 nodes",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 384,
+   "w": 600,
+   "h": 236,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 400,
+   "w": 552,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit VI · NP-hardness",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 430,
+   "w": 552,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Subset sum reduces to BasketBound",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 474,
+   "w": 552,
+   "h": 100,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Each number becomes a food: price = score = number",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Best score = target exactly when a subset exists",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Built in O(n); the DP's Θ(n·T) is pseudo-polynomial",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 578,
+   "w": 552,
+   "h": 34,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "NP-hard, and a basket is checked in Θ(n)",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 704,
+   "y": 140,
+   "w": 512,
+   "h": 379,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "image",
+   "url": "../assets/hi-subset.png",
+   "x": 716,
+   "y": 152,
+   "w": 488,
+   "h": 355
+  },
+  {
+   "type": "text",
+   "x": 704,
+   "y": 540,
+   "w": 512,
+   "h": 60,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Live in the Algorithm lab: 3, 34, 4, 12, 5, 2 with target 9 gives 4 + 5 = 9.",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 680,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "BasketBound · DAA project",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 640,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 18,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "04 · EXACT ANSWER + NP-HARDNESS",
+       "sizePt": 12,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1096,
+   "y": 680,
+   "w": 120,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "5 / 10",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

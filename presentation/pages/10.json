@@ -1,0 +1,169 @@
+{
+ "title": "Thank you. Questions?",
+ "type": "closing",
+ "layout": "closing_thank_you",
+ "background": "#087A33",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 136,
+   "w": 1152,
+   "h": 122,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Thank you",
+       "sizePt": 66,
+       "bold": true,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 266,
+   "w": 1152,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Questions?",
+       "sizePt": 30,
+       "bold": false,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 592,
+   "y": 340,
+   "w": 96,
+   "h": 4,
+   "fill": "#FFFFFF"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 372,
+   "w": 1152,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "github.com/hiteshfirke/basketbound",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 416,
+   "w": 1152,
+   "h": 36,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Live demo: make run, then open localhost:8080",
+       "sizePt": 18,
+       "bold": false,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 470,
+   "w": 1152,
+   "h": 80,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Hitesh Firke · Laxmikant Kadam · Ayush Kore · Rajat Kumar · Division E",
+       "sizePt": 18,
+       "bold": false,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Guide: Prof. Vijayendra Gaikwad · Vishwakarma Institute of Technology",
+       "sizePt": 18,
+       "bold": false,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#FFFFFF"
+  }
+ ]
+}

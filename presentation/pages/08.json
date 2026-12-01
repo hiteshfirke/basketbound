@@ -1,37 +1,549 @@
 {
-  "title": "The exact reference: integer program, and why it is hard",
-  "type": "content",
-  "layout": "left_text_right_image",
-  "background": "#F5F6F8",
-  "elements": [
-    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 110,
-      "paragraphs": [ { "runs": [ { "text": "The exact reference: integer program, and why it is hard", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 170, "w": 528, "h": 232, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 88, "y": 182, "w": 480, "h": 208,
-      "paragraphs": [
-        { "runs": [ { "text": "Integer program · our own solver", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
-        { "spaceAfterPt": 4, "runs": [ { "text": "LP-based branch and bound", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 4, "runs": [ { "text": "Bounded two-phase simplex (Dantzig, Bland fallback)", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 4, "runs": [ { "text": "The LP bound includes the minimums", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "₹2,000 proven optimal in 1,951 nodes (about 16 ms)", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 414, "w": 528, "h": 250, "fill": "#E7F5EC" },
-    { "type": "text", "x": 88, "y": 434, "w": 480, "h": 210,
-      "paragraphs": [
-        { "runs": [ { "text": "Unit VI · NP-hardness", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "Subset sum reduces to BasketBound", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] },
-        { "spaceAfterPt": 8, "runs": [ { "text": "In O(n): price = score = the number, limit 1, budget = target T", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
-        { "runs": [ { "text": "The DP’s Θ(n·T) is pseudo-polynomial, so no contradiction", "sizePt": 16, "color": "#111827", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 624, "y": 170, "w": 592, "h": 420, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "image", "url": "../assets/lab-syllabus.jpg", "x": 648, "y": 194, "w": 544, "h": 340 },
-    { "type": "text", "x": 648, "y": 546, "w": 544, "h": 28,
-      "paragraphs": [ { "align": "center", "runs":[ { "text": "Live subset-sum demo in the Algorithm lab", "sizePt": 14, "color": "#4B5563", "font": "Inter" } ] } ] },
-
-    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
-      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
-  ]
+ "title": "Where to buy: Blinkit, Zepto, Instamart",
+ "type": "data",
+ "layout": "kpi_cards_row",
+ "background": "#F5F6F8",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 46,
+   "w": 1152,
+   "h": 64,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Where to buy: Blinkit, Zepto, Instamart",
+       "sizePt": 36,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 128,
+   "w": 264,
+   "h": 200,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 146,
+   "w": 224,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Zepto",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 184,
+   "w": 224,
+   "h": 74,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹2,115",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 262,
+   "w": 224,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "short of amla",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 352,
+   "y": 128,
+   "w": 264,
+   "h": 200,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 372,
+   "y": 146,
+   "w": 224,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Instamart",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 372,
+   "y": 184,
+   "w": 224,
+   "h": 74,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹1,982",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 372,
+   "y": 262,
+   "w": 224,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "short of soya bean and amla",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 640,
+   "y": 128,
+   "w": 264,
+   "h": 200,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 660,
+   "y": 146,
+   "w": 224,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Blinkit",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 660,
+   "y": 184,
+   "w": 224,
+   "h": 74,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹2,397",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 660,
+   "y": 262,
+   "w": 224,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "short of amaranth leaves",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 928,
+   "y": 128,
+   "w": 288,
+   "h": 200,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 948,
+   "y": 146,
+   "w": 248,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Best split",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 948,
+   "y": 184,
+   "w": 248,
+   "h": 74,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹2,240",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 948,
+   "y": 262,
+   "w": 248,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "every pack, on all three apps",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 368,
+   "w": 680,
+   "h": 280,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "The same ₹2,000 basket priced on each app, delivery included (free above ₹99); prices from October 2026, Mumbai",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "No single app has every food, so a single-app total is a smaller order",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "Best split: every combination of apps (Unit II) × an integer program with free-delivery flags (Unit VI); ₹15 cheaper than adding fees afterwards",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 8,
+     "runs": [
+      {
+       "text": "The min cut of a min-cost max-flow (Unit V) names what no app can supply",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 808,
+   "y": 360,
+   "w": 408,
+   "h": 297,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "image",
+   "url": "../assets/hi-split.png",
+   "x": 820,
+   "y": 372,
+   "w": 384,
+   "h": 273
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 680,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "BasketBound · DAA project",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1024,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 18,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "07 · WHERE TO BUY",
+       "sizePt": 12,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1096,
+   "y": 680,
+   "w": 120,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "8 / 10",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

@@ -3,3 +3,4 @@ cpp/build/
 .claude/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+presentation/shots/

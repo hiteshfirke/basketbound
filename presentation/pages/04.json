@@ -1,53 +1,694 @@
 {
-  "title": "Real data, not toy numbers",
-  "type": "data",
-  "layout": "kpi_cards_row",
-  "background": "#F5F6F8",
-  "elements": [
-    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
-      "paragraphs": [ { "runs": [ { "text": "Real data, not toy numbers", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 152, "w": 270, "h": 408, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 80, "y": 184, "w": 238, "h": 136,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "30", "sizePt": 72, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 80, "y": 328, "w": 238, "h": 48,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "foods", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 80, "y": 384, "w": 238, "h": 160,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "DoCA all-India average prices 21 Oct 2026 + JioMart Mumbai 400001", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 358, "y": 152, "w": 270, "h": 408, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 374, "y": 176, "w": 238, "h": 200,
-      "paragraphs": [
-        { "align": "center", "runs": [ { "text": "IFCT", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] },
-        { "align": "center", "runs": [ { "text": "2017", "sizePt": 64, "bold": true, "color": "#087A33", "font": "Inter" } ] }
-      ] },
-    { "type": "text", "x": 374, "y": 384, "w": 238, "h": 160,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "National Institute of Nutrition composition tables, scaled to each pack", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 652, "y": 152, "w": 270, "h": 408, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 668, "y": 184, "w": 238, "h": 136,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "86", "sizePt": 72, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 668, "y": 328, "w": 238, "h": 48,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "of 90", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 668, "y": 384, "w": 238, "h": 160,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "Blinkit, Zepto and Instamart prices read from the apps, 24 Oct 2026", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] } ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 946, "y": 152, "w": 270, "h": 408, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
-    { "type": "text", "x": 962, "y": 184, "w": 238, "h": 136,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "6", "sizePt": 72, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 962, "y": 328, "w": 238, "h": 48,
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "targets", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 962, "y": 384, "w": 238, "h": 168,
-      "paragraphs": [
-        { "align": "center", "spaceAfterPt": 6, "runs": [ { "text": "ICMR-NIN 2020 RDA × 30 days:", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] },
-        { "align": "center", "runs": [ { "text": "protein 1,620 g", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] },
-        { "align": "center", "runs": [ { "text": "calcium 30,000 mg", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] },
-        { "align": "center", "runs": [ { "text": "vitamin C 2,400 mg", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] }
-      ] },
-
-    { "type": "shape", "shape": "roundRect", "x": 64, "y": 584, "w": 1152, "h": 64, "fill": "#E7F5EC", "valign": "middle",
-      "paragraphs": [ { "align": "center", "runs": [ { "text": "Every price and nutrient is traceable to its source file.", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
-    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
-      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
-  ]
+ "title": "Four algorithms, one basket problem",
+ "type": "data",
+ "layout": "two_by_two_grid",
+ "background": "#F5F6F8",
+ "elements": [
+  {
+   "type": "text",
+   "x": 64,
+   "y": 46,
+   "w": 1152,
+   "h": 64,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Four algorithms, one basket problem",
+       "sizePt": 36,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 128,
+   "w": 560,
+   "h": 236,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 144,
+   "w": 512,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit IV · Greedy",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 174,
+   "w": 512,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Greedy",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 218,
+   "w": 512,
+   "h": 100,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Ranks foods by score per rupee (merge sort)",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Fractional version is optimal (exchange argument)",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Θ(n log n), but not optimal in whole packs",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 324,
+   "w": 512,
+   "h": 34,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹6, ₹5, ₹5 at ₹10: greedy 7, best 10",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 656,
+   "y": 128,
+   "w": 560,
+   "h": 236,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 144,
+   "w": 512,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit III · Dynamic programming",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 174,
+   "w": 512,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Bounded-knapsack DP",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 218,
+   "w": 512,
+   "h": 100,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Best score for every budget up to B",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Limits split into 1, 2, 4 … pack bundles",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "best[b] = max(best[b], best[b − c] + v)",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 324,
+   "w": 512,
+   "h": 34,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Θ(B·m): pseudo-polynomial",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 384,
+   "w": 560,
+   "h": 236,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 400,
+   "w": 512,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit II · Divide and conquer",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 430,
+   "w": 512,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Meet in the middle",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 474,
+   "w": 512,
+   "h": 100,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "List every basket of each half of the foods",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Randomized quicksort one half by cost",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Binary-search the best partner",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 580,
+   "w": 512,
+   "h": 34,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "542 billion per half: skipped on 30 foods",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 656,
+   "y": 384,
+   "w": 560,
+   "h": 236,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 400,
+   "w": 512,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit IV · Backtracking",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 430,
+   "w": 512,
+   "h": 40,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Branch and bound",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 474,
+   "w": 512,
+   "h": 100,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Depth-first over the quantity of each food",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "Cut by a fractional-knapsack score bound",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "bullet": true,
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 3,
+     "runs": [
+      {
+       "text": "and by a nutrient-feasibility bound",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 580,
+   "w": 512,
+   "h": 34,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "13.4 million nodes at ₹2,000",
+       "sizePt": 18,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 644,
+   "w": 1152,
+   "h": 26,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Greedy and DP ignore the nutrient minimums; meet in the middle and branch and bound enforce them.",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 680,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "BasketBound · DAA project",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 1280,
+   "h": 6,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 0,
+   "y": 714,
+   "w": 512,
+   "h": 6,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 18,
+   "w": 600,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "03 · ALGORITHMS",
+       "sizePt": 12,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1096,
+   "y": 680,
+   "w": 120,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "4 / 10",
+       "sizePt": 12,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
