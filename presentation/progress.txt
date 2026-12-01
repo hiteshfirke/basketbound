@@ -19,6 +19,7 @@ How to write one slide page (read before every story):
 
 - Rendering (seen on slides 1-6): Unicode subscript letters (xᵢ, nᵢₖ, cᵢ) render as BLANK. Write x_i, n_ik, c_i (plain ASCII with underscore) or words ("price of food i"). Σ, ≤, ≥, Θ, ·, ₹ render fine.
 - Titles: at 36-40 pt a title longer than about 45 characters wraps to 2 lines; give the title box h 110 and start content at y >= 170, or shorten nothing and size the box. Never let a title box overlap the content below it.
+- roundRect corners render with a large radius (about 1/6 of the shorter side, no setting): inset screenshots 24 px (not 12) inside their card and text 24 px from the side edges. To see a page: `genoffice create --type pptx --spec presentation/pages/NN.json --out <scratchpad>/s.pptx --render <scratchpad>/previews`.
 
 ## Progress
 
@@ -57,3 +58,8 @@ How to write one slide page (read before every story):
 - Wrote pages/07.json (two_by_two_grid): title, columns Meet in the middle (Unit II) and Branch and bound (Unit IV), top row idea cards, bottom row cost cards (542 billion, 13.4 million in 56pt green), footer.
 - Files: presentation/pages/07.json, presentation/progress.txt
 - Learnings: two_by_two_grid fits as w 564 at x 64, 652, rows y 144 h 248 and y 416 h 240. A 516 px box holds a 56pt value of ~12 characters.
+
+## 2026-12-01 - S08
+- Wrote pages/08.json (left_text_right_image): left solver card (simplex, LP branch and bound, 1,951 nodes, 16 ms) and green-tint NP-hardness card, right lab-syllabus.jpg screenshot in white card with caption, footer. Checked with a rendered preview.
+- Files: presentation/pages/08.json, presentation/progress.txt
+- Learnings: screenshot card fits as w 592 at x 624, y 170, h 420; image 544 x 340 at x 648, y 194; centred caption at y 546.

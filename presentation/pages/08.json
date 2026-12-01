@@ -1,0 +1,37 @@
+{
+  "title": "The exact reference: integer program, and why it is hard",
+  "type": "content",
+  "layout": "left_text_right_image",
+  "background": "#F5F6F8",
+  "elements": [
+    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 110,
+      "paragraphs": [ { "runs": [ { "text": "The exact reference: integer program, and why it is hard", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 170, "w": 528, "h": 232, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 88, "y": 182, "w": 480, "h": 208,
+      "paragraphs": [
+        { "runs": [ { "text": "Integer program · our own solver", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
+        { "spaceAfterPt": 4, "runs": [ { "text": "LP-based branch and bound", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 4, "runs": [ { "text": "Bounded two-phase simplex (Dantzig, Bland fallback)", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 4, "runs": [ { "text": "The LP bound includes the minimums", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "₹2,000 proven optimal in 1,951 nodes (about 16 ms)", "sizePt": 18, "bold": true, "color": "#087A33", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 414, "w": 528, "h": 250, "fill": "#E7F5EC" },
+    { "type": "text", "x": 88, "y": 434, "w": 480, "h": 210,
+      "paragraphs": [
+        { "runs": [ { "text": "Unit VI · NP-hardness", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "Subset sum reduces to BasketBound", "sizePt": 18, "bold": true, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "In O(n): price = score = the number, limit 1, budget = target T", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "The DP’s Θ(n·T) is pseudo-polynomial, so no contradiction", "sizePt": 16, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 624, "y": 170, "w": 592, "h": 420, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "image", "url": "../assets/lab-syllabus.jpg", "x": 648, "y": 194, "w": 544, "h": 340 },
+    { "type": "text", "x": 648, "y": 546, "w": 544, "h": 28,
+      "paragraphs": [ { "align": "center", "runs":[ { "text": "Live subset-sum demo in the Algorithm lab", "sizePt": 14, "color": "#4B5563", "font": "Inter" } ] } ] },
+
+    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
+      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
+  ]
+}

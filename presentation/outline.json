@@ -6,7 +6,7 @@
       "title": "BasketBound: Constrained Basket Optimization",
       "type": "cover",
       "layout": "cover_split_color",
-      "brief": "Left 40% green #087A33 block with a white basket mark and 'DAA course project'. Right: title (54 pt), subtitle 'Most nutrition from a monthly grocery budget', presenter 'Hitesh Firke', line 'Design and Analysis of Algorithms', date 'December 2026'. No roll number or guide yet (added after the build).",
+      "brief": "Left 40% green #087A33 block with a white basket mark and 'DAA course project'. Right: title (44 pt, box tall enough for 2-3 lines), subtitle 'Most nutrition from a monthly grocery budget', then a team block: 20 - Hitesh Firke, 68 - Laxmikant Kadam, 73 - Ayush Kore, 75 - Rajat Kumar (Division E); 'Guide: Prof. Vijayendra Gaikwad'; 'Vishwakarma Institute of Technology'; 'Design and Analysis of Algorithms · December 2026'.",
       "image_queries": []
     },
     {
@@ -97,7 +97,7 @@
       "title": "Thank you. Questions?",
       "type": "closing",
       "layout": "closing_thank_you",
-      "brief": "Green background. Large 'Thank you' and 'Questions?'. Lines: github.com/hiteshfirke/basketbound; live demo: make run, then open localhost:8080; Hitesh Firke · DAA course project.",
+      "brief": "Green background. Large 'Thank you' and 'Questions?'. Lines: github.com/hiteshfirke/basketbound; live demo: make run, then open localhost:8080; team: Hitesh Firke, Laxmikant Kadam, Ayush Kore, Rajat Kumar (Division E) · Guide: Prof. Vijayendra Gaikwad · Vishwakarma Institute of Technology.",
       "image_queries": []
     }
   ]
