@@ -1,13 +1,40 @@
-// BasketBound web app: collects goals and item edits, calls the C++ solver API, and
-// renders each workflow step from the response.
-const state = { catalogue: null, result: null, body: null, running: false, stale: false, bench: null, basketFrom: "ip", selected: "ip" };
-const STORAGE_KEY = "basketbound:inputs:v2";  // v2: apps replaced stores
+// BasketBound web app. Shopper flow (Plan → Basket → Where to buy) on top of the C++ solver API,
+// plus the Algorithm lab (compare algorithms, performance, syllabus map). Routes live in the URL hash.
+const state = {
+  catalogue: null, result: null, body: null, running: false, stale: false, error: null, goAfter: null,
+  bench: null, basketFrom: "ip", selected: "ip", goal: "balanced", appsOn: [], whereTab: "best", openNutrient: null,
+};
+const STORAGE_KEY = "basketbound:inputs:v2";  // v2: apps replaced stores; "goal" added later, optional
 const $ = (sel) => document.querySelector(sel);
 const rupees = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ms = (v) => (v < 0.01 ? "<0.01" : v < 1 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : Math.round(v).toLocaleString("en-IN"));
 const lowerFirst = (s) => s[0].toLowerCase() + s.slice(1);
+const plural = (n, word) => `${n.toLocaleString("en-IN")} ${word}${n === 1 ? "" : "s"}`;
 
+// Nutrition priorities. They set the optimiser's weights (what it favours), not guaranteed amounts.
+const GOAL_PRESETS = [
+  { id: "balanced", name: "Balanced", icon: "⚖️", desc: "Equal priority for all six nutrients.", weights: {} },
+  { id: "protein", name: "More protein", icon: "💪", desc: "Prioritises protein.", weights: { protein_g: 3 } },
+  { id: "iron-calcium", name: "Iron & calcium", icon: "🦴", desc: "Prioritises iron and calcium.", weights: { iron_mg: 2, calcium_mg: 2 } },
+  { id: "vitamins", name: "Vitamins", icon: "🍊", desc: "Prioritises vitamins A and C.", weights: { vit_a_ug: 2, vit_c_mg: 2 } },
+];
+
+// Decorative only: every item is also named in text.
+const ITEM_ICONS = {
+  Rice: "🍚", "Wheat atta": "🌾", "Chana dal": "🫘", "Toor dal": "🫘", "Moong dal": "🫘", "Masoor dal": "🫘",
+  Bajra: "🌾", Jowar: "🌾", Ragi: "🌾", Milk: "🥛", Eggs: "🥚", Banana: "🍌", Potato: "🥔", Onion: "🧅",
+  Tomato: "🍅", Rajma: "🫘", "Soya bean": "🫛", Peanuts: "🥜", "Sesame seeds": "🌰", Poha: "🍚", Paneer: "🧀",
+  Apple: "🍎", Orange: "🍊", Guava: "🍐", Amla: "🫒", Spinach: "🥬", "Amaranth leaves": "🥬", Carrot: "🥕",
+  Cabbage: "🥬", Cauliflower: "🥦",
+};
+const ITEM_GROUPS = [
+  { name: "Grains, dals and seeds", items: ["Rice", "Wheat atta", "Poha", "Bajra", "Jowar", "Ragi", "Chana dal", "Toor dal", "Moong dal", "Masoor dal", "Rajma", "Soya bean", "Peanuts", "Sesame seeds"] },
+  { name: "Dairy and eggs", items: ["Milk", "Paneer", "Eggs"] },
+  { name: "Vegetables", items: ["Potato", "Onion", "Tomato", "Spinach", "Amaranth leaves", "Carrot", "Cabbage", "Cauliflower"] },
+  { name: "Fruits", items: ["Banana", "Apple", "Orange", "Guava", "Amla"] },
+];
+const iconFor = (name) => ITEM_ICONS[name] || esc(name[0]);
 // Fixed colour per algorithm, in categorical order (validated palette); never re-assigned.
 const SERIES_COLOR = { greedy: "#2a78d6", dp: "#eb6834", bnb: "#1baf7a", ip: "#eda100" };
 
@@ -92,7 +119,7 @@ const SYLLABUS = [
     unit: "Unit V",
     name: "Network flows",
     uses: [
-      ["Min-cost max-flow (Ford-Fulkerson with cheapest paths)", "Best split of the basket across Blinkit, Zepto and Instamart; augmenting paths found by Bellman-Ford"],
+      ["Min-cost max-flow (Ford-Fulkerson with cheapest paths)", "Units of the basket routed from items to Blinkit, Zepto and Instamart; augmenting paths found by Bellman-Ford"],
       ["Bipartite matching", "Units of items matched to the apps that sell them, within each app's per-item limit"],
       ["Max-flow min-cut theorem", "The min cut names the units no combination of apps can supply"],
     ],
@@ -101,30 +128,62 @@ const SYLLABUS = [
     unit: "Unit VI",
     name: "NP-completeness",
     uses: [
-      ["Modelling with ILP", "The integer program below, solved by simplex + branch and bound"],
+      ["Modelling with ILP", "The integer program below, solved by simplex + branch and bound; a second one prices the best split across apps with exact delivery fees"],
       ["Polynomial-time reduction", "Subset sum ≤p BasketBound, so BasketBound is NP-hard (try it below)"],
       ["Class NP", "A proposed basket is verified in Θ(n): add up its cost and nutrients"],
     ],
   },
 ];
 
-// --- Step navigation and status ---------------------------------------------------------
+// --- Routing ----------------------------------------------------------------------------
+// One path for every navigation: links and code set location.hash, and one hashchange
+// listener renders the screen, so clicks, Back/Forward and direct links behave the same.
 
-function showStep(id) {
-  document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== id));
-  const buttons = [...document.querySelectorAll(".steps button")];
-  buttons.forEach((b, i) => {
-    if (b.dataset.step === id) {
-      b.setAttribute("aria-current", "step");
-      b.scrollIntoView({ block: "nearest", inline: "nearest" });  // keep it visible in the scrolling step bar on phones
-      $("#step-pill").textContent = `Step ${i + 1}`;
-    } else b.removeAttribute("aria-current");
+const ROUTES = ["plan", "basket", "where-to-buy", "lab/compare", "lab/performance", "lab/syllabus"];
+const TITLES = { plan: "Plan", basket: "Your basket", "where-to-buy": "Where to buy", "lab/compare": "Compare algorithms", "lab/performance": "Performance", "lab/syllabus": "Syllabus map" };
+
+function route({ focus = true } = {}) {
+  let h = location.hash.slice(1);
+  if (!ROUTES.includes(h)) {
+    h = h.startsWith("lab") ? "lab/compare" : "plan";
+    history.replaceState(null, "", "#" + h);
+  }
+  const [top, sub] = h.split("/");
+  const screen = top === "lab" ? "lab" : h;
+  document.querySelectorAll(".screen").forEach((s) => (s.hidden = s.id !== "screen-" + screen));
+  $("#progress").hidden = top === "lab";
+  const order = ["plan", "basket", "where-to-buy"];
+  document.querySelectorAll("#progress a").forEach((a) => {
+    const i = order.indexOf(a.dataset.screen);
+    a.toggleAttribute("aria-current", a.dataset.screen === h);
+    if (a.dataset.screen === h) a.setAttribute("aria-current", "step");
+    a.classList.toggle("done", i < order.indexOf(h));
   });
-  $("#page-title").textContent = document.getElementById(id).dataset.title;
-  if (id === "performance") loadBenchmark();
+  document.querySelectorAll("[data-tab]").forEach((a) => {
+    if (a.dataset.tab === (top === "lab" ? "lab" : "plan")) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  if (top === "lab") {
+    document.querySelectorAll(".lab-panel").forEach((p) => (p.hidden = p.id !== "lab-" + sub));
+    document.querySelectorAll(".seg a").forEach((a) => {
+      if (a.dataset.lab === sub) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (sub === "performance") loadBenchmark();
+  }
+  document.title = `${TITLES[h]} · BasketBound`;
+  if (focus) {
+    window.scrollTo(0, 0);
+    $("#main").focus({ preventScroll: true });
+  }
 }
 
-const currentStep = () => document.querySelector(".steps [aria-current]").dataset.step;
+const go = (hash) => {
+  if (location.hash === hash) route();
+  else location.hash = hash;
+};
+
+// --- Status, stale results and the API -----------------------------------------------------
 
 function setStatus(text, isError = false) {
   const el = $("#status");
@@ -135,19 +194,101 @@ function setStatus(text, isError = false) {
 function markStale() {
   saveInputs();
   syncBudgetChips();
+  showStale();
+}
+
+// Results stay on screen after an input change, but labelled "previous" so old numbers never
+// look current; the shopper screens offer a Rebuild button.
+function showStale() {
   if (!state.result || state.stale) return;
   state.stale = true;
-  document.querySelectorAll(".results").forEach((p) => p.classList.add("stale"));
-  $("#summary").classList.add("stale");
-  $("#stale-note").hidden = false;
+  renderStaleUI();
+}
+
+function renderStaleUI() {
+  document.querySelectorAll("[data-stale]").forEach((el) => (el.hidden = !state.stale));
+  $("#lab-compare").classList.toggle("is-stale", state.stale);
+  renderBasket();
+  renderWhere();
+}
+
+// One way to call the server: JSON in and out, a time limit, and the server's own error message
+// (or a plain one when the server cannot be reached or answers with something that is not JSON).
+// `signal` lets a newer request cancel this one; that cancellation is rethrown as an AbortError.
+async function api(path, { body, timeoutMs = 60000, signal } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const relay = () => controller.abort();
+  if (signal) signal.addEventListener("abort", relay);
+  try {
+    const res = await fetch(path, {
+      method: body === undefined ? "GET" : "POST",
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: controller.signal,
+    });
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      // handled below
+    }
+    if (!res.ok || data === null)
+      throw new Error((data && data.error) || `The server answered ${res.status} without a usable result.`);
+    return data;
+  } catch (err) {
+    if (err.name === "AbortError") {
+      if (signal && signal.aborted) throw err;
+      throw new Error(`The server took longer than ${timeoutMs / 1000} s to answer.`);
+    }
+    if (err instanceof TypeError) throw new Error("Could not reach the BasketBound server. Is it still running?");
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    if (signal) signal.removeEventListener("abort", relay);
+  }
 }
 
 function syncBudgetChips() {
   const budget = $("#budget").value;
-  document.querySelectorAll(".chips button").forEach((b) => b.classList.toggle("on", b.dataset.budget === budget));
+  document.querySelectorAll("[data-budget]").forEach((b) => b.classList.toggle("on", b.dataset.budget === budget));
+  const n = Number(budget);
+  $("#budget-pill").textContent = n > 0 ? `${rupees(n)} / month` : "Set budget";
 }
 
-// --- Inputs -----------------------------------------------------------------------------
+// --- Plan inputs ------------------------------------------------------------------------
+
+const presetWeights = (p) => state.catalogue.nutrients.map((n) => p.weights[n.key] ?? 1);
+const currentWeights = () => state.catalogue.nutrients.map((_, k) => Number($("#w-" + k).value));
+
+// The preset whose weights match exactly, or "custom".
+function detectGoal(weights) {
+  const p = GOAL_PRESETS.find((g) => presetWeights(g).every((w, k) => w === Number(weights[k])));
+  return p ? p.id : "custom";
+}
+
+function renderGoalCards() {
+  const card = (id, icon, name, desc, extra = "") =>
+    `<button type="button" class="goal" role="radio" aria-checked="${state.goal === id}" data-goal="${id}" ${extra}>
+      <b><span aria-hidden="true">${icon}</span>${esc(name)}<span class="tick" aria-hidden="true">✓</span></b>
+      <small>${esc(desc)}</small>
+    </button>`;
+  $("#goal-cards").innerHTML =
+    GOAL_PRESETS.map((g) => card(g.id, g.icon, g.name, g.desc)).join("") +
+    (state.goal === "custom" ? card("custom", "🛠️", "Custom", "Your own weights, set in Customise.") : "");
+}
+
+function chooseGoal(id) {
+  const preset = GOAL_PRESETS.find((g) => g.id === id);
+  if (!preset) {
+    $("#customise").open = true;
+    return;
+  }
+  presetWeights(preset).forEach((w, k) => ($("#w-" + k).value = w));
+  state.goal = id;
+  renderGoalCards();
+  markStale();
+}
 
 function renderGoals() {
   $("#goal-rows").innerHTML = state.catalogue.nutrients
@@ -156,7 +297,7 @@ function renderGoals() {
         <th scope="row">${esc(n.label)}</th>
         <td>${n.rda.toLocaleString("en-IN")} ${esc(n.unit)}</td>
         <td><span class="suffix"><input type="number" id="min-${k}" min="0" max="1000" step="10" value="100" aria-label="${esc(n.label)} minimum, % of RDA">%</span></td>
-        <td><span class="suffix">×<input type="number" id="w-${k}" min="0" max="100" step="0.5" value="1" aria-label="${esc(n.label)} score weight"></span></td>
+        <td><span class="suffix">×<input type="number" id="w-${k}" min="0" max="100" step="0.5" value="1" aria-label="${esc(n.label)} weight"></span></td>
       </tr>`
     )
     .join("");
@@ -166,17 +307,50 @@ function renderItems() {
   $("#item-rows").innerHTML = state.catalogue.items
     .map(
       (it, i) => `<tr id="row-${i}" data-name="${esc(it.name.toLowerCase())}">
-        <td><input type="checkbox" id="use-${i}" checked aria-label="Use ${esc(it.name)}"></td>
+        <td><input type="checkbox" id="use-${i}" checked aria-label="Include ${esc(it.name)}"></td>
         <th scope="row">${esc(it.name)}</th>
         <td>${esc(it.unit)}</td>
         <td><input type="number" id="price-${i}" min="1" max="100000" value="${it.price}" aria-label="${esc(it.name)} price"></td>
         <td><input type="number" id="max-${i}" min="0" max="100" value="${it.max_qty}" aria-label="${esc(it.name)} monthly limit"></td>
-        <td class="num">${it.nutrients.protein_g.toFixed(0)}</td>
-        <td class="num">${Math.round(it.nutrients.calcium_mg).toLocaleString("en-IN")}</td>
         <td class="source">${esc(it.source || "")}, ${esc(it.date || "")}</td>
       </tr>`
     )
     .join("");
+}
+
+// Food chips mirror the "Include" checkboxes in the price table, which stay the source of truth.
+function renderFoods() {
+  const idx = Object.fromEntries(state.catalogue.items.map((it, i) => [it.name, i]));
+  const grouped = new Set(ITEM_GROUPS.flatMap((g) => g.items));
+  const groups = [...ITEM_GROUPS, { name: "Other", items: state.catalogue.items.map((it) => it.name).filter((n) => !grouped.has(n)) }]
+    .map((g) => ({ ...g, items: g.items.filter((n) => n in idx) }))
+    .filter((g) => g.items.length);
+  $("#food-groups").innerHTML = groups
+    .map(
+      (g, gi) => `<div class="food-group">
+        <div class="food-group-head"><h3 id="fg-${gi}">${esc(g.name)}</h3>
+          <button type="button" class="link" data-food-group="${gi}" data-items="${g.items.map((n) => idx[n]).join(",")}"></button></div>
+        <div class="chips" role="group" aria-labelledby="fg-${gi}">${g.items
+          .map((n) => `<button type="button" class="chip" data-food="${idx[n]}" aria-pressed="true"><span aria-hidden="true">${iconFor(n)}</span>${esc(n)}</button>`)
+          .join("")}</div>
+      </div>`
+    )
+    .join("");
+}
+
+const isUsed = (i) => $("#use-" + i).checked;
+const usedCount = () => state.catalogue.items.filter((_, i) => isUsed(i)).length;
+
+function setFoods(indices, on) {
+  if (!on && usedCount() - indices.filter(isUsed).length < 1) {
+    $("#food-msg").textContent = "Keep at least one food selected, so there is something to buy.";
+    $("#food-msg").hidden = false;
+    return;
+  }
+  $("#food-msg").hidden = true;
+  indices.forEach((i) => ($("#use-" + i).checked = on));
+  updateItemCount();
+  markStale();
 }
 
 function filterItems() {
@@ -194,19 +368,17 @@ function selectItems(count) {
 }
 
 function updateItemCount() {
-  let on = 0;
-  state.catalogue.items.forEach((_, i) => {
-    const used = $("#use-" + i).checked;
-    $("#row-" + i).classList.toggle("off", !used);
-    on += used;
+  const total = state.catalogue.items.length;
+  const on = usedCount();
+  state.catalogue.items.forEach((_, i) => $("#row-" + i).classList.toggle("off", !isUsed(i)));
+  document.querySelectorAll("[data-food]").forEach((b) => b.setAttribute("aria-pressed", String(isUsed(Number(b.dataset.food)))));
+  document.querySelectorAll("[data-food-group]").forEach((b) => {
+    const all = b.dataset.items.split(",").map(Number).every(isUsed);
+    b.textContent = all ? "Remove all" : "Add all";
+    b.dataset.on = all ? "1" : "0";
   });
-  $("#item-count").textContent = `${on} of ${state.catalogue.items.length} in use`;
-}
-
-function renderAppToggles() {
-  $("#app-toggles").innerHTML = state.catalogue.platforms
-    .map((p, i) => `<label class="app-chip"><input type="checkbox" id="app-on-${i}" checked> ${esc(p.name)}</label>`)
-    .join("");
+  $("#item-count").textContent = `${on} of ${total} in use`;
+  $("#food-count").textContent = `${on} of ${total} foods`;
 }
 
 function requestBody() {
@@ -216,7 +388,7 @@ function requestBody() {
     min_pct: state.catalogue.nutrients.map((_, k) => num("#min-" + k)),
     weights: state.catalogue.nutrients.map((_, k) => num("#w-" + k)),
     items: state.catalogue.items.map((_, i) => ({ enabled: $("#use-" + i).checked, price: num("#price-" + i), max_qty: num("#max-" + i) })),
-    platforms: state.catalogue.platforms.map((_, i) => ({ enabled: $("#app-on-" + i).checked })),
+    platforms: state.catalogue.platforms.map((_, i) => ({ enabled: state.appsOn[i] !== false })),
   };
 }
 
@@ -229,15 +401,16 @@ function applyInputs(b) {
     $("#price-" + i).value = it.price;
     $("#max-" + i).value = it.max_qty;
   });
-  b.platforms.forEach((p, i) => ($("#app-on-" + i).checked = p.enabled));
+  state.appsOn = b.platforms.map((p) => p.enabled);
   updateItemCount();
   syncBudgetChips();
 }
 
 // Inputs survive a reload; storage can be unavailable (private mode), so failures are ignored.
+// Every older property is kept; "goal" is added, and saved inputs without it still load.
 function saveInputs() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(requestBody()));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...requestBody(), goal: state.goal }));
   } catch {}
 }
 
@@ -245,8 +418,11 @@ function restoreInputs() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     const cat = state.catalogue;
-    if (saved && saved.items.length === cat.items.length && saved.platforms.length === cat.platforms.length && saved.min_pct.length === cat.nutrients.length)
+    if (saved && saved.items.length === cat.items.length && saved.platforms.length === cat.platforms.length && saved.min_pct.length === cat.nutrients.length) {
       applyInputs(saved);
+      const detected = detectGoal(saved.weights);
+      state.goal = saved.goal && (saved.goal === detected || saved.goal === "custom") ? saved.goal : detected;
+    }
   } catch {}
 }
 
@@ -259,76 +435,467 @@ function resetInputs() {
     items: cat.items.map((it) => ({ enabled: true, price: it.price, max_qty: it.max_qty })),
     platforms: cat.platforms.map(() => ({ enabled: true })),
   });
+  state.goal = "balanced";
+  renderGoalCards();
   markStale();
 }
 
 // --- Solve ------------------------------------------------------------------------------
+// The latest request always wins: a new solve cancels the one in flight, and a response that
+// is not from the newest request is ignored.
 
-async function run({ navigate = true } = {}) {
-  if (state.running) return;
+let solveSeq = 0;
+let solveCtl = null;
+
+async function run({ goTo = null, quiet = false } = {}) {
+  const seq = ++solveSeq;
+  if (solveCtl) solveCtl.abort();
+  const ctl = (solveCtl = new AbortController());
   state.running = true;
-  const runBtn = $("#run");
-  document.querySelectorAll(".primary").forEach((b) => (b.disabled = true));
-  runBtn.textContent = "Solving…";
+  state.error = null;
+  $("#run").innerHTML = "Building your basket…";
   $("#main").setAttribute("aria-busy", "true");
-  setStatus("Running all five algorithms…");
+  if (!quiet) setStatus("Building your basket…");
+  if (!state.result) renderBasket();
+  const body = requestBody();
   try {
-    const body = requestBody();
-    const res = await fetch("/api/solve", { method: "POST", body: JSON.stringify(body) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "The server could not solve this request.");
+    const data = await api("/api/solve", { body, timeoutMs: 120000, signal: ctl.signal });
+    if (seq !== solveSeq) return;
     state.result = data;
     state.body = body;
-    state.stale = false;
+    // An input changed while this request was running: the answer is for the older inputs.
+    state.stale = JSON.stringify(body) !== JSON.stringify(requestBody());
     if (!data.results.some((r) => r.id === state.basketFrom && r.qty)) state.basketFrom = "ip";
-    renderSummary(data);
+    state.openNutrient = null;
     renderCompare(data);
-    renderBasket();
-    renderApps(data);
-    document.querySelectorAll(".steps button:disabled").forEach((b) => (b.disabled = false));
-    document.querySelectorAll(".stale").forEach((el) => el.classList.remove("stale"));
-    $("#stale-note").hidden = true;
-    setStatus("");
-    if (navigate && !["compare", "basket", "apps"].includes(currentStep())) showStep("compare");
+    renderStaleUI();
+    if (!quiet) setStatus(statusMessage(data));
+    const target = goTo || state.goAfter;
+    state.goAfter = null;
+    if (target) go(target);
   } catch (err) {
-    setStatus(err.message + " Check the inputs and try again.", true);
+    if (seq !== solveSeq || err.name === "AbortError") return;
+    state.error = /[.?!]$/.test(err.message) ? err.message : err.message + ".";
+    if (state.result) state.stale = true;
+    setStatus(state.error, true);
+    renderStaleUI();
+    if (goTo && !state.result) go(goTo);
   } finally {
-    state.running = false;
-    document.querySelectorAll(".primary").forEach((b) => (b.disabled = false));
-    runBtn.textContent = "Find best basket";
-    $("#main").removeAttribute("aria-busy");
+    if (seq === solveSeq) {
+      state.running = false;
+      $("#run").innerHTML = 'Build my basket <span aria-hidden="true">→</span>';
+      $("#main").removeAttribute("aria-busy");
+    }
   }
 }
 
-function renderSummary(data) {
-  const exact = data.results.find((r) => r.id === "ip");
-  const required = Object.values(data.mins).filter((v) => v > 0).length;
-  $("#summary").hidden = false;
-  $("#sum-time").innerHTML = `${ms(exact.ms)} <small>ms</small>`;
-  $("#sum-time-sub").textContent = `Integer program, ${exact.nodes.toLocaleString("en-IN")} nodes searched`;
-  if (!data.basket) {
-    $("#sum-cost").textContent = "None";
-    $("#sum-cost-bar").style.width = "0";
-    $("#sum-cost-sub").textContent = `No basket within ${rupees(data.budget)} meets every minimum`;
-    $("#sum-units").textContent = "–";
-    $("#sum-units-sub").textContent = "Raise the budget or lower a minimum";
-    $("#sum-mins").textContent = "Not met";
-    $("#sum-mins").className = "big bad";
-    $("#sum-mins-sub").textContent = `${required} minimums cannot all be reached`;
+function build() {
+  if (state.result && !state.stale && !state.error) return go("#basket");
+  if (state.running && !state.stale && !state.error) {
+    state.goAfter = "#basket";  // the solve already running is for these inputs
     return;
   }
-  const b = data.basket;
-  $("#sum-cost").innerHTML = `${rupees(b.cost)} <small>of ${rupees(data.budget)}</small>`;
-  $("#sum-cost-bar").style.width = `${Math.min(100, (100 * b.cost) / data.budget)}%`;
-  $("#sum-cost-sub").textContent = `${((100 * b.cost) / data.budget).toFixed(1)}% of budget used, ${rupees(data.budget - b.cost)} left`;
-  $("#sum-units").textContent = b.items.reduce((s, it) => s + it.qty, 0);
-  $("#sum-units-sub").textContent = `Across ${b.items.length} different items`;
-  $("#sum-mins").textContent = required ? `All ${required} met` : "None set";
-  $("#sum-mins").className = "big good";
-  const lowest = state.catalogue.nutrients.reduce((a, n) => (b.rda_pct[n.key] < b.rda_pct[a.key] ? n : a));
-  $("#sum-mins-sub").textContent = `Tightest: ${lowerFirst(lowest.label)} at ${b.rda_pct[lowest.key].toFixed(0)}% of RDA`;
+  run({ goTo: "#basket" });
 }
 
+// --- View models: everything the shopper screens show, computed from one solve response ------
+
+// "optimal": proven by the integer program; "best-found": it stopped at its node limit with a
+// valid basket; "stopped": it stopped before finding any; "infeasible": no basket meets every target.
+function resultStatus(data) {
+  const ip = data.results.find((r) => r.id === "ip");
+  if (data.basket) return "optimal";
+  if (ip.status === "limit") return ip.qty ? "best-found" : "stopped";
+  return "infeasible";
+}
+
+function statusMessage(data) {
+  const s = resultStatus(data);
+  if (s === "optimal") return `Basket ready: ${rupees(data.basket.cost)}, optimal for your settings.`;
+  if (s === "best-found") return "Basket ready: the best found, not proven optimal.";
+  return "No basket meets every target with these settings.";
+}
+
+function buildBasketView(data) {
+  const cat = state.catalogue, body = state.body;
+  const ip = data.results.find((r) => r.id === "ip");
+  let status = resultStatus(data);
+  const other = state.basketFrom !== "ip" ? data.results.find((r) => r.id === state.basketFrom && r.qty) : null;
+  if (other) status = "algorithm";
+  const r = other || ((status === "optimal" || status === "best-found") && ip.qty ? ip : null);
+  if (!r) return { status, budget: data.budget };
+
+  const lines = cat.items
+    .map((it, i) => ({ name: it.name, unit: it.unit, icon: iconFor(it.name), qty: r.qty[it.name] || 0, price: body.items[i].price, nutrients: it.nutrients }))
+    .filter((l) => l.qty > 0)
+    .map((l) => ({ ...l, total: l.qty * l.price }));
+  const nutrients = cat.nutrients.map((n) => {
+    const amount = lines.reduce((s, l) => s + l.qty * l.nutrients[n.key], 0);
+    const min = data.mins[n.key] || 0;
+    const target = min > 0 ? min : n.rda * cat.days;
+    const top = lines
+      .map((l) => ({ name: l.name, amount: l.qty * l.nutrients[n.key] }))
+      .filter((x) => x.amount > 0)
+      .sort((a, b) => b.amount - a.amount)
+      .slice(0, 3)
+      .map((x) => ({ ...x, share: amount > 0 ? (100 * x.amount) / amount : 0 }));
+    return { key: n.key, label: n.label, unit: n.unit, amount, target, hasMin: min > 0, pct: (100 * amount) / target, met: min <= 0 || amount + 1e-6 >= min, top };
+  });
+  const required = nutrients.filter((n) => n.hasMin);
+  return {
+    status, r, lines, nutrients, budget: data.budget,
+    cost: lines.reduce((s, l) => s + l.total, 0),
+    units: lines.reduce((s, l) => s + l.qty, 0),
+    required: required.length,
+    met: required.filter((n) => n.met).length,
+  };
+}
+
+// Delivery fee an app charges on an order of this size (waived at or above its free-delivery amount).
+function feeFor(appName, subtotal) {
+  const p = state.catalogue.platforms.find((x) => x.name === appName);
+  if (!p) return 0;
+  return p.free_above > 0 && subtotal >= p.free_above ? 0 : p.delivery_fee;
+}
+
+// --- Basket screen -----------------------------------------------------------------------
+
+const fmtAmount = (v, unit) => `${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toFixed(1)} ${unit}`;
+
+function staleBannerHTML() {
+  if (state.error && state.result)
+    return `<div class="stale-banner" role="alert"><span>Couldn't update: ${esc(state.error)} The result below is from your previous settings.</span><button type="button" class="btn small" data-run>Retry</button></div>`;
+  if (state.stale)
+    return `<div class="stale-banner"><span>Your settings changed. This result is for your previous settings.</span><button type="button" class="btn small primary" data-run>Rebuild my basket</button></div>`;
+  return "";
+}
+
+function renderBasket() {
+  const el = $("#basket-view");
+  if (!state.catalogue) return;
+  if (!state.result) {
+    if (state.running) {
+      el.innerHTML = `<p class="hint">Building your basket…</p><div class="skeleton" aria-hidden="true">${"<i></i>".repeat(8)}</div>`;
+    } else if (state.error) {
+      el.innerHTML = `<div class="card empty" role="alert"><div class="big-icon" aria-hidden="true">⚠️</div><h2>We couldn't build your basket</h2><p>${esc(state.error)}</p><button type="button" class="btn primary" data-run>Try again</button></div>`;
+    } else {
+      el.innerHTML = `<div class="card empty"><div class="big-icon" aria-hidden="true">🧺</div><h2>Build your basket first</h2><p>Set your budget and priority on the Plan screen.</p><a class="btn primary" href="#plan">Go to Plan</a></div>`;
+    }
+    return;
+  }
+
+  const v = buildBasketView(state.result);
+  const banner = staleBannerHTML();
+  el.classList.toggle("is-stale", state.stale);
+
+  if (!v.lines) {
+    const b = state.body;
+    const fixes = [
+      `<button type="button" class="chip" data-fix="budget">Raise budget to ${rupees(b.budget + 500)}</button>`,
+      b.min_pct.some((p) => p > 90) ? `<button type="button" class="chip" data-fix="mins">Lower targets to 90%</button>` : "",
+      b.items.some((it) => !it.enabled) ? `<button type="button" class="chip" data-fix="foods">Include all foods</button>` : "",
+      `<button type="button" class="chip" data-fix="customise">Open Customise</button>`,
+    ].join("");
+    const title =
+      v.status === "stopped"
+        ? "The search stopped before it found a basket"
+        : `No basket meets every target within ${rupees(v.budget)}`;
+    const why =
+      v.status === "stopped"
+        ? "The integer program reached its safety limit without finding a basket that fits. Fewer foods or a different budget usually helps."
+        : "Reaching all your nutrient targets costs more than this budget with the foods selected. Try one of these:";
+    el.innerHTML = `${banner}<div class="card empty"><div class="big-icon" aria-hidden="true">🧺</div><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="chips">${fixes}</div></div>`;
+    return;
+  }
+
+  const badge = {
+    optimal: `<span class="badge ok">✓ Optimal</span>`,
+    "best-found": `<span class="badge warn">Best found · not proven optimal</span>`,
+    algorithm: `<span class="badge off">From ${esc(v.r.name)}</span>`,
+  }[v.status];
+  const why = {
+    optimal: "The highest-scoring basket for your priority that meets every nutrient target within your budget, proven by the integer program.",
+    "best-found": "The search stopped at its safety limit before it could prove this is the best basket. It is a valid basket that fits your budget and targets.",
+    algorithm: `This is the ${v.r.name} algorithm's basket from the Algorithm lab${v.r.pct_of_exact !== undefined ? `, scoring ${v.r.pct_of_exact.toFixed(1)}% of the optimum` : ""}.`,
+  }[v.status];
+  const metLine = !v.required
+    ? `<p class="met-line">No nutrient targets set</p>`
+    : v.met === v.required
+      ? `<p class="met-line all">✓ All ${v.required} targets met</p>`
+      : `<p class="met-line some">${v.met} of ${v.required} targets met</p>`;
+
+  const tiles = v.lines
+    .map((l) => {
+      const shares = v.nutrients
+        .map((n) => {
+          const part = l.qty * l.nutrients[n.key];
+          return n.amount > 0 && part > 0 ? `<li><span>${esc(n.label)}</span><b>${Math.round((100 * part) / n.amount)}%</b></li>` : "";
+        })
+        .join("");
+      return `<details class="tile">
+        <summary>
+          <span class="icon" aria-hidden="true">${l.icon}</span>
+          <span class="name">${esc(l.name)}</span>
+          <span class="pack">${esc(l.unit)}</span>
+          <span class="line"><span class="qty">× ${l.qty}</span><b>${rupees(l.total)}</b></span>
+        </summary>
+        <div class="tile-more">${rupees(l.price)} per pack. Share of this basket's nutrients:<ul>${shares || "<li>None of the tracked nutrients</li>"}</ul></div>
+      </details>`;
+    })
+    .join("");
+
+  const rows = v.nutrients
+    .map((n) => {
+      const open = state.openNutrient === n.key;
+      const label = n.hasMin ? "target" : "RDA (no target set)";
+      const contrib = open
+        ? `<div class="contrib" id="contrib-${n.key}"><b>Where ${esc(lowerFirst(n.label))} comes from</b><ol>${n.top
+            .map((t) => `<li>${esc(t.name)}: ${Math.round(t.share)}%</li>`)
+            .join("") || "<li>No food in this basket supplies it</li>"}</ol></div>`
+        : "";
+      return `<li class="nutri-row">
+        <button type="button" data-nutrient="${n.key}" aria-expanded="${open}" aria-controls="contrib-${n.key}">
+          <span class="n-name">${esc(n.label)}</span>
+          <span class="n-pct">${Math.round(n.pct)}%</span>
+          <span class="meter ${n.met ? "met" : ""}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(n.pct))}" aria-label="${esc(n.label)}: ${Math.round(n.pct)}% of ${label}"><i style="width:${Math.min(100, n.pct)}%"></i></span>
+          <span class="n-amt">${fmtAmount(n.amount, n.unit)} of ${fmtAmount(n.target, n.unit)} ${label} · <span class="n-state ${n.met ? "met" : "short"}">${n.hasMin ? (n.met ? "Met ✓" : "Below target") : ""}</span></span>
+        </button>
+        ${contrib}
+      </li>`;
+    })
+    .join("");
+
+  const canPrice = v.status === "optimal" && state.result.platforms && !state.stale && !state.error;
+  const next =
+    v.status === "algorithm"
+      ? `<button type="button" class="btn primary" data-basket="ip">Back to the optimal basket</button>`
+      : `<a class="btn primary" href="#where-to-buy" ${canPrice ? "" : 'aria-disabled="true" tabindex="-1"'}>Where to buy <span aria-hidden="true">→</span></a>`;
+
+  el.innerHTML = `${banner}
+    <div class="result-head">
+      <div>
+        <p class="eyebrow">${state.stale ? '<span class="prev-label">Previous result</span>' : ""}Your basket ${badge}</p>
+        <p class="total">${rupees(v.cost)} <small>of ${rupees(v.budget)} · items only</small></p>
+        <p class="why">${esc(why)}</p>
+      </div>
+      ${metLine}
+    </div>
+    <div class="basket-layout">
+      <div class="card">
+        <div class="card-head"><h2>${plural(v.lines.length, "food")}, ${plural(v.units, "pack")}</h2><span class="hint">Tap a food for details</span></div>
+        <div class="tiles">${tiles}</div>
+      </div>
+      <div class="card nutri-card">
+        <h2>Monthly nutrition</h2>
+        <p class="hint">This basket's 30-day amount against your target. Tap a nutrient to see which foods supply it.</p>
+        <ul class="nutri-rows">${rows}</ul>
+      </div>
+    </div>
+    <div class="sticky-bar">
+      <div class="sum"><b>${rupees(v.cost)} · ${plural(v.units, "pack")}</b><span>Reference prices; app prices on the next screen</span></div>
+      ${next}
+    </div>`;
+}
+
+// --- Where to buy -------------------------------------------------------------------------
+
+function renderWhere() {
+  const el = $("#where-view");
+  if (!state.catalogue) return;
+  const data = state.result;
+  const empty = (icon, title, text, action) =>
+    `<div class="card empty"><div class="big-icon" aria-hidden="true">${icon}</div><h2>${esc(title)}</h2><p>${esc(text)}</p>${action}</div>`;
+  if (!data) {
+    el.innerHTML = empty("🛍️", "Build your basket first", "Where to buy prices the basket on Blinkit, Zepto and Instamart.", `<a class="btn primary" href="#plan">Go to Plan</a>`);
+    return;
+  }
+  const status = resultStatus(data);
+  if (status !== "optimal") {
+    el.innerHTML =
+      staleBannerHTML() +
+      (status === "best-found"
+        ? empty("🔎", "Prices are shown for proven baskets", "This basket was not proven optimal, so it is not priced on the apps. Fewer foods or a different budget usually lets the search finish.", `<a class="btn" href="#basket">Back to basket</a>`)
+        : empty("🧺", "There's no basket to price yet", "No basket meets every target with these settings.", `<a class="btn primary" href="#basket">See suggestions</a>`));
+    return;
+  }
+  const p = data.platforms;
+  if (!p) {
+    el.innerHTML = empty("🛍️", "App prices aren't loaded", "Add data/platforms.csv and data/platform_prices.csv, then restart the server.", "");
+    return;
+  }
+
+  const toggles = `<div class="app-toggles" role="group" aria-label="Compare these apps"><span class="hint">Compare these apps:</span>${state.catalogue.platforms
+    .map((x, i) => `<label><input type="checkbox" data-app="${i}" ${state.appsOn[i] !== false ? "checked" : ""}> ${esc(x.name)}</label>`)
+    .join("")}<span class="hint">Your basket stays the same; only the prices change.</span></div>`;
+  const intro = `<p class="lead">Prices collected from Blinkit, Zepto and Instamart for Mumbai in October 2026. Your budget covered items at reference prices; app prices differ, and delivery is added when an order is under the app's free-delivery amount.</p>`;
+
+  if (p.error) {
+    el.innerHTML = staleBannerHTML() + intro + toggles + `<div class="card"><p>${esc(p.error)}</p></div>`;
+    return;
+  }
+
+  const split = p.split, quotes = p.quotes;
+  const complete = quotes.filter((q) => q.supplied === q.wanted && q.meets_min_order);
+  const tab = state.whereTab;
+  const tabs = `<div class="tabs" role="tablist" aria-label="Ways to buy">
+      <button type="button" role="tab" id="tab-best" aria-selected="${tab === "best"}" aria-controls="where-panel" data-where-tab="best">Best split</button>
+      <button type="button" role="tab" id="tab-single" aria-selected="${tab === "single"}" aria-controls="where-panel" data-where-tab="single">Single app</button>
+    </div>`;
+
+  let panel = "";
+  if (tab === "best") {
+    if (!split.found) {
+      panel = `<div class="card"><p>No combination of these apps can take this basket's orders.</p></div>`;
+    } else {
+      const appIndex = (name) => state.catalogue.platforms.findIndex((x) => x.name === name);
+      const rows = split.apps
+        .map((name) => {
+          const items = split.plan[name] || {};
+          const sub = split.subtotal[name] || 0;
+          const fee = feeFor(name, sub);
+          const plat = state.catalogue.platforms[appIndex(name)] || {};
+          const packs = Object.values(items).reduce((s, u) => s + u, 0);
+          return `<li class="app-row"><span class="avatar a${appIndex(name)}" aria-hidden="true">${esc(name[0])}</span>
+            <span><b>${esc(name)}</b><br><span class="sub">~${plat.eta_min} min · ${plural(Object.keys(items).length, "food")}, ${plural(packs, "pack")}</span></span>
+            <span class="price">${rupees(sub)}<br><span class="sub">${fee ? `+ ${rupees(fee)} delivery` : "free delivery"}</span></span></li>`;
+        })
+        .join("");
+      let compareLine;
+      if (split.saving > 0 && complete.length)
+        compareLine = `<p class="save-line">✓ ${rupees(split.saving)} less than the cheapest single app with everything (${esc(complete[0].name)}, ${rupees(complete[0].total)})</p>`;
+      else if (split.apps.length === 1)
+        compareLine = `<p class="best-sub">One app has everything at the lowest total.</p>`;
+      else if (!complete.length)
+        compareLine = `<p class="best-sub">No single app has every item in the amounts you need, so this split is the cheapest way to get them all.</p>`;
+      else compareLine = "";
+      const missing = split.missing.length
+        ? `<p class="inline-msg">Not available on any app you picked: ${esc(split.missing.map((m) => `${m.item} (${m.units})`).join(", "))}.</p>`
+        : "";
+      const list = split.apps
+        .map((name) => {
+          const items = Object.entries(split.plan[name] || {});
+          return `<h3><span>${esc(name)}</span><span class="hint">${rupees(split.subtotal[name] || 0)}</span></h3><ul>${items
+            .map(([item, units]) => {
+              const it = state.catalogue.items.find((x) => x.name === item);
+              return `<li><label><input type="checkbox"><span>${units} × ${esc(item)} <span class="pack-sm">${esc(it ? it.unit : "")}</span></span></label></li>`;
+            })
+            .join("")}</ul>`;
+        })
+        .join("");
+      panel = `<div class="where-layout">
+          <div class="card">
+            <p class="eyebrow hint">Best way to buy ${split.supplied === split.wanted ? "everything" : "the most"}</p>
+            <p class="best-total">${rupees(split.total)}</p>
+            <p class="best-sub">${split.supplied === split.wanted ? `All ${plural(split.wanted, "pack")}` : `${split.supplied} of ${plural(split.wanted, "pack")}`} · items ${rupees(split.items_cost)} + delivery ${rupees(split.fees)} · ${plural(split.apps.length, "app")}</p>
+            ${compareLine}
+            <ul class="app-rows">${rows}</ul>
+            ${missing}
+          </div>
+          <div class="card shop-list">
+            <div class="card-head"><h2>Shopping list</h2><button type="button" class="btn small" id="copy-list">Copy list</button></div>
+            ${list}
+          </div>
+        </div>`;
+    }
+  } else {
+    const fastest = quotes.reduce((a, q) => (q.eta_min < a.eta_min ? q : a), quotes[0]);
+    panel =
+      `<p class="hint" style="margin-bottom:12px">Totals for apps that are short of some items are for a smaller order.</p>` +
+      quotes
+        .map((q) => {
+          const tags = [
+            q === complete[0] ? `<span class="badge ok">Cheapest with everything</span>` : "",
+            q === fastest ? `<span class="badge off">Fastest, ~${q.eta_min} min</span>` : "",
+            q.supplied < q.wanted ? `<span class="badge warn">${q.supplied} of ${q.wanted} packs</span>` : `<span class="badge ok">All ${q.wanted} packs</span>`,
+            !q.meets_min_order ? `<span class="badge bad">Below ${rupees(q.min_order)} minimum order</span>` : "",
+            q.estimated_lines ? `<span class="badge off">${plural(q.estimated_lines, "price")} estimated</span>` : "",
+          ].join("");
+          const fee = q.fee ? `delivery ${rupees(q.fee)}` : "free delivery";
+          return `<article class="ride ${q === complete[0] ? "best" : ""}">
+            <div class="ride-head">
+              <span class="avatar a${q.app}" aria-hidden="true">${esc(q.name[0])}</span>
+              <div><h3>${esc(q.name)}</h3><p>~${q.eta_min} min${q.free_above ? `, free delivery above ${rupees(q.free_above)}` : ""}</p></div>
+              <div class="fare"><b>${rupees(q.total)}</b><span>items ${rupees(q.items_cost)} + ${fee}</span></div>
+            </div>
+            <div class="ride-tags">${tags}</div>
+            ${q.missing.length ? `<p class="hint">Short: ${esc(q.missing.map((m) => `${m.item} (${m.units})`).join(", "))}</p>` : ""}
+          </article>`;
+        })
+        .join("");
+  }
+
+  // Every price: basket items × apps, cheapest per row highlighted, split units marked.
+  const apps = p.apps;
+  const head = `<thead><tr><th scope="col">Food</th><th scope="col" class="num">Packs</th>${apps.map((a) => `<th scope="col" class="num">${esc(a.name)}</th>`).join("")}</tr></thead>`;
+  const body = p.lines
+    .map((line) => {
+      const prices = line.prices.map((x) => x.price).filter((x) => x !== null);
+      const cheapest = prices.length ? Math.min(...prices) : null;
+      const cells = line.prices
+        .map((x, k) => {
+          const units = (split.plan[apps[k].name] || {})[line.item];
+          if (x.price === null) return `<td class="num muted" title="Not sold on ${esc(apps[k].name)}">–</td>`;
+          return `<td class="num ${x.price === cheapest ? "cheap" : ""}" title="${esc(x.listed)}">${rupees(x.price)}${x.source === "estimate" ? ` <span class="badge off">est.</span>` : ""}${units ? `<small class="took">Buy ${units} here</small>` : ""}</td>`;
+        })
+        .join("");
+      return `<tr><th scope="row">${esc(line.item)} <span class="pack-sm">${esc(line.unit)}</span></th><td class="num">${line.units}</td>${cells}</tr>`;
+    })
+    .join("");
+  const all = state.catalogue.items.flatMap((it) => it.apps.map((a) => a.source));
+  const count = (s) => all.filter((x) => x === s).length;
+
+  el.classList.toggle("is-stale", state.stale);
+  el.innerHTML = `${staleBannerHTML()}${intro}${toggles}${tabs}
+    <div id="where-panel" role="tabpanel" aria-labelledby="tab-${tab}" class="where-body">${panel}</div>
+    <details class="card">
+      <summary class="plain">Compare every price</summary>
+      <p class="hint" style="margin:8px 0">Price per pack on each app. Green is the cheapest for that food; "Buy N here" is what the best split takes from that app; a dash means the app doesn't sell it.</p>
+      <div class="scroll"><table class="grid matrix">${head}<tbody>${body}</tbody></table></div>
+      <p class="hint data-note">Price data: ${count("site")} prices taken from the apps, ${count("estimate")} estimated, ${count("unavailable")} not sold, across all ${state.catalogue.items.length} foods.</p>
+    </details>`;
+}
+
+async function copyShoppingList() {
+  const split = state.result.platforms.split;
+  const text = [
+    `BasketBound shopping list: ${rupees(split.total)} (items ${rupees(split.items_cost)} + delivery ${rupees(split.fees)})`,
+    ...split.apps.map((name) => {
+      const sub = split.subtotal[name] || 0;
+      const fee = feeFor(name, sub);
+      const lines = Object.entries(split.plan[name] || {}).map(([item, units]) => {
+        const it = state.catalogue.items.find((x) => x.name === item);
+        return `- ${units} × ${item}${it ? ` (${it.unit})` : ""}`;
+      });
+      return [`\n${name}: ${rupees(sub)}${fee ? ` + ${rupees(fee)} delivery` : ", free delivery"}`, ...lines].join("\n");
+    }),
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus("Shopping list copied.");
+  } catch {
+    setStatus("Couldn't copy automatically. Select the list and copy it by hand.", true);
+  }
+}
+
+// Suggestions on the "no basket" screen.
+function applyFix(kind) {
+  if (kind === "customise") {
+    go("#plan");
+    $("#customise").open = true;
+    $("#customise").scrollIntoView({ block: "start" });
+    return;
+  }
+  if (kind === "budget") $("#budget").value = Number($("#budget").value) + 500;
+  if (kind === "mins") state.catalogue.nutrients.forEach((_, k) => ($("#min-" + k).value = Math.min(Number($("#min-" + k).value), 90)));
+  if (kind === "foods") {
+    state.catalogue.items.forEach((_, i) => ($("#use-" + i).checked = true));
+    updateItemCount();
+  }
+  markStale();
+  run({ goTo: "#basket" });
+}
+
+// --- Algorithm lab: compare -------------------------------------------------------------------
 function renderCompare(data) {
   const exact = data.results.find((r) => r.id === "ip");
   if (!data.results.some((r) => r.id === state.selected)) state.selected = "ip";
@@ -357,7 +924,9 @@ function renderCompare(data) {
   let lead =
     exact.status === "ok"
       ? `<strong>At ${rupees(data.budget)}, the integer program proved the best basket</strong> after searching ${exact.nodes.toLocaleString("en-IN")} nodes.`
-      : `<strong>No basket within ${rupees(data.budget)} meets every minimum.</strong> Raise the budget or lower a minimum on the Goals step.`;
+      : exact.status === "limit"
+        ? `<strong>The integer program stopped at its node limit</strong> after ${exact.nodes.toLocaleString("en-IN")} nodes, so no basket is proven optimal. Its best basket so far is shown in its row.`
+        : `<strong>No basket within ${rupees(data.budget)} meets every minimum.</strong> Raise the budget or lower a target on the Plan screen.`;
   const broken = data.results.filter((r) => r.mins_met === false).map((r) => r.name.toLowerCase());
   if (broken.length) {
     const names = broken.join(" and ");
@@ -379,8 +948,8 @@ function renderDetail() {
            return `<li class="${short ? "short" : ""}">${esc(n.label)} <b>${r.rda_pct[n.key].toFixed(0)}%</b></li>`;
          })
          .join("")}</ul>
-       <button type="button" class="secondary" data-basket="${r.id}">View this basket</button>`
-    : `<p class="hint">${r.status === "skipped" ? "Too many combinations to list for this catalogue. Use only the first 10 items on the Items step to see it run." : "No basket was found."}</p>`;
+       <button type="button" class="btn" data-basket="${r.id}">View this basket on the Basket screen</button>`
+    : `<p class="hint">${r.status === "skipped" ? "Too many combinations to list for this catalogue. Use “First 10 only” under Plan → Customise → Edit prices and monthly limits to see it run." : "No basket was found."}</p>`;
   const exact = state.result.results.find((x) => x.id === "ip");
   const bound =
     r.id === "greedy"
@@ -412,202 +981,6 @@ function selectAlgorithm(id) {
   });
   renderDetail();
 }
-
-function renderBasket() {
-  const data = state.result;
-  const withBasket = data.results.filter((r) => r.qty);
-  $("#basket-from").innerHTML = withBasket
-    .map((r) => `<option value="${r.id}" ${r.id === state.basketFrom ? "selected" : ""}>${esc(r.name)}${r.id === "ip" ? " (optimum)" : ""}</option>`)
-    .join("");
-  const r = withBasket.find((x) => x.id === state.basketFrom);
-  if (!r) {
-    $("#basket-lead").textContent = `No basket within ${rupees(data.budget)} meets every minimum. Raise the budget or lower a minimum on the Goals step.`;
-    $("#bill").innerHTML = "";
-    $("#bars").innerHTML = "";
-    return;
-  }
-
-  const nutrients = state.catalogue.nutrients;
-  const short = nutrients.filter((n, k) => state.body.min_pct[k] > 0 && r.rda_pct[n.key] + 1e-6 < state.body.min_pct[k]);
-  const shortNames = short.map((n) => lowerFirst(n.label)).join(" and ");
-  $("#basket-lead").textContent =
-    r.id === "ip"
-      ? "The exact optimum: the highest nutrition score that meets every minimum within the budget."
-      : `${r.name} scores ${r.pct_of_exact !== undefined ? r.pct_of_exact.toFixed(1) + "% of the optimum" : "this basket"}` +
-        (short.length ? `, but falls short on ${shortNames}.` : " and meets every minimum.");
-
-  // Bill lines use the prices that were sent with this solve.
-  const lines = state.catalogue.items
-    .map((it, i) => ({ it, q: r.qty[it.name] || 0, price: state.body.items[i].price }))
-    .filter((l) => l.q > 0);
-  const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-  $("#bill").innerHTML = `
-    <h3>BasketBound</h3>
-    <p class="meta">${esc(r.name)}<br>${today}</p>
-    <table>
-      ${lines
-        .map((l) => `<tr><td class="q">${l.q}</td><td>${esc(l.it.name)} <span class="pack">${esc(l.it.unit)}</span></td><td>${(l.q * l.price).toLocaleString("en-IN")}</td></tr>`)
-        .join("")}
-      <tr class="rule"><td></td><td>Units</td><td>${lines.reduce((s, l) => s + l.q, 0)}</td></tr>
-      <tr class="total"><td></td><td>Total</td><td>${rupees(r.cost)}</td></tr>
-      <tr><td></td><td>Budget left</td><td>${rupees(data.budget - r.cost)}</td></tr>
-    </table>
-    <p class="foot">Nutrition score ${r.score.toFixed(3)}</p>
-    ${short.length ? `<p class="warn-line">Below minimum: ${esc(short.map((n) => n.label).join(", "))}</p>` : ""}`;
-
-  // Biggest single source of each nutrient within this basket.
-  $("#sources").innerHTML = nutrients
-    .map((n) => {
-      const total = lines.reduce((s, l) => s + l.q * l.it.nutrients[n.key], 0);
-      const best = lines.reduce((a, l) => (l.q * l.it.nutrients[n.key] > a.q * a.it.nutrients[n.key] ? l : a), lines[0]);
-      const share = total > 0 ? (100 * best.q * best.it.nutrients[n.key]) / total : 0;
-      return `<li><span>${esc(n.label)}</span><b>${total > 0 ? esc(best.it.name) : "–"}</b><span class="share">${total > 0 ? share.toFixed(0) + "%" : ""}</span></li>`;
-    })
-    .join("");
-
-  const top = Math.max(150, ...nutrients.map((n) => Math.min(r.rda_pct[n.key], 400)));
-  const x = (p) => (Math.min(p, top) / top) * 100;
-  $("#bars").innerHTML = nutrients
-    .map((n, k) => {
-      const pct = r.rda_pct[n.key];
-      const minPct = state.body.min_pct[k];
-      const below = short.includes(n);
-      return `<li>
-        <span class="name">${esc(n.label)}</span>
-        <span class="track" role="img" aria-label="${esc(n.label)} ${pct.toFixed(0)} percent of RDA${below ? ", below your minimum" : ""}">
-          <span class="fill ${below ? "short" : ""}" style="width:${x(pct)}%"></span>
-          <span class="full" style="left:${x(100)}%"></span>
-          ${minPct > 0 ? `<span class="min" style="left:calc(${x(minPct)}% - 2px)"></span>` : ""}
-        </span>
-        <span class="pct">${pct.toFixed(0)}%</span>
-      </li>`;
-    })
-    .join("");
-}
-
-// Step 5: the optimal basket priced on each app, like comparing ride fares for one trip.
-function renderApps(data) {
-  const p = data.platforms;
-  const showBody = (on) => {
-    $("#apps-body").hidden = !on;
-    $("#matrix-card").hidden = !on;
-  };
-  if (!data.basket) {
-    $("#apps-lead").textContent = "No basket meets every minimum, so there is nothing to price yet. Change the goals or budget first.";
-    return showBody(false);
-  }
-  if (!p) {
-    $("#apps-lead").textContent = "App prices have not been loaded. Add data/platforms.csv and data/platform_prices.csv, then restart the server.";
-    return showBody(false);
-  }
-  showBody(true);
-  if (p.error) {
-    $("#apps-lead").textContent = p.error;
-    $("#split-card").hidden = true;
-    $("#quote-cards").innerHTML = "";
-    $("#matrix-card").hidden = true;
-    return;
-  }
-
-  const quotes = p.quotes, split = p.split;
-  const complete = quotes.filter((q) => q.supplied === q.wanted && q.meets_min_order);
-  const fastest = quotes.reduce((a, q) => (q.eta_min < a.eta_min ? q : a), quotes[0]);
-  const splitWins = split.found && split.apps.length > 1 && (!complete.length || split.total < complete[0].total);
-
-  if (complete.length) {
-    const lo = complete[0], hi = complete[complete.length - 1];
-    $("#apps-lead").innerHTML =
-      `<strong>Your basket costs from ${rupees(lo.total)} on ${esc(lo.name)}</strong>` +
-      (complete.length > 1 ? ` to ${rupees(hi.total)} on ${esc(hi.name)}` : "") +
-      `, delivery included.` +
-      (splitWins && split.saving > 0
-        ? ` Splitting it across ${esc(split.apps.slice(0, -1).join(", ") + (split.apps.length > 1 ? " and " : "") + split.apps[split.apps.length - 1])} saves ${rupees(split.saving)} more.`
-        : "");
-  } else {
-    $("#apps-lead").innerHTML =
-      `<strong>No single app can deliver the whole basket:</strong> per-item order limits and items an app does not sell leave units short. ` +
-      (split.found ? `The best split buys ${split.supplied} of ${split.wanted} units for ${rupees(split.total)}.` : "");
-  }
-
-  // Best split card.
-  const card = $("#split-card");
-  card.hidden = !split.found;
-  if (split.found) {
-    const where = Object.entries(split.plan)
-      .map(([app, picks]) => `<li><strong>${esc(app)}</strong> (${rupees(split.subtotal[app])}): ${Object.entries(picks).map(([it, u]) => `${u} ${esc(it)}`).join(", ")}</li>`)
-      .join("");
-    const best = !complete.length
-      ? `<span class="badge ok">Buys the most units</span>`
-      : splitWins
-        ? `<span class="badge ok">Cheapest overall</span>`
-        : `<span class="badge off">One app is enough</span>`;
-    const tags = [
-      best,
-      split.supplied < split.wanted ? `<span class="badge warn">${split.supplied} of ${split.wanted} units</span>` : `<span class="badge ok">All ${split.wanted} units</span>`,
-      splitWins && split.saving > 0 ? `<span class="badge ok">Saves ${rupees(split.saving)}</span>` : "",
-    ].join("");
-    card.innerHTML = `
-      <div class="ride-head">
-        <span class="avatar split-av" aria-hidden="true">⇄</span>
-        <div class="ride-name"><h3>Best split</h3><p>${esc(split.apps.join(" + "))}, ${split.subsets_tried} app combinations tried</p></div>
-        <div class="fare"><b>${rupees(split.total)}</b><span>items ${rupees(split.items_cost)} + delivery ${rupees(split.fees)}</span></div>
-      </div>
-      <div class="ride-tags">${tags}</div>
-      <details><summary>What to buy where</summary><ul class="where">${where}</ul></details>
-      ${split.missing.length ? `<p class="cut">Can't be bought on any app (minimum cut): ${esc(split.missing.map((m) => `${m.item} (${m.units})`).join(", "))}. Every app's per-item limit or range stops these units.</p>` : ""}`;
-  }
-
-  // One card per app, cheapest complete basket first.
-  $("#quote-cards").innerHTML = quotes
-    .map((q) => {
-      const tags = [
-        q === complete[0] ? `<span class="badge ok">Cheapest single app</span>` : "",
-        q === fastest ? `<span class="badge off">Fastest, ~${q.eta_min} min</span>` : "",
-        q.supplied < q.wanted ? `<span class="badge warn">${q.supplied} of ${q.wanted} units</span>` : "",
-        !q.meets_min_order ? `<span class="badge bad">Below ${rupees(q.min_order)} minimum order</span>` : "",
-        q.estimated_lines ? `<span class="badge off">${q.estimated_lines} price${q.estimated_lines > 1 ? "s" : ""} estimated</span>` : "",
-      ].join("");
-      const fee = q.fee ? `delivery ${rupees(q.fee)}` : "free delivery";
-      return `<article class="ride ${q === complete[0] ? "best" : ""}">
-        <div class="ride-head">
-          <span class="avatar" aria-hidden="true">${esc(q.name[0])}</span>
-          <div class="ride-name"><h3>${esc(q.name)}</h3><p>~${q.eta_min} min${q.free_above ? `, free delivery above ${rupees(q.free_above)}` : ""}</p></div>
-          <div class="fare"><b>${rupees(q.total)}</b><span>items ${rupees(q.items_cost)} + ${fee}</span></div>
-        </div>
-        <div class="ride-tags">${tags}</div>
-        ${q.missing.length ? `<p class="hint">Short: ${esc(q.missing.map((m) => `${m.item} (${m.units})`).join(", "))}</p>` : ""}
-      </article>`;
-    })
-    .join("");
-
-  // Price matrix: basket items × apps, cheapest per row highlighted, split units marked.
-  const apps = p.apps;
-  const head = `<thead><tr><th scope="col">Item</th><th scope="col" class="num">Units</th>${apps
-    .map((a) => `<th scope="col" class="num">${esc(a.name)}</th>`)
-    .join("")}</tr></thead>`;
-  const rows = p.lines
-    .map((line) => {
-      const prices = line.prices.map((x) => x.price).filter((x) => x !== null);
-      const cheapest = prices.length ? Math.min(...prices) : null;
-      const cells = line.prices
-        .map((x, k) => {
-          const units = (split.plan[apps[k].name] || {})[line.item];
-          if (x.price === null) return `<td class="num muted" title="Not sold on ${esc(apps[k].name)}">–</td>`;
-          return `<td class="num ${x.price === cheapest ? "cheap" : ""}" title="${esc(x.listed)}">${rupees(x.price)}${
-            x.source === "estimate" ? ` <span class="badge off">est.</span>` : ""
-          }${units ? `<small class="took">Split: ${units}</small>` : ""}</td>`;
-        })
-        .join("");
-      return `<tr><th scope="row">${esc(line.item)} <span class="pack-sm">${esc(line.unit)}</span></th><td class="num">${line.units}</td>${cells}</tr>`;
-    })
-    .join("");
-  $("#matrix").innerHTML = head + `<tbody>${rows}</tbody>`;
-
-  const all = state.catalogue.items.flatMap((it) => it.apps.map((a) => a.source));
-  const count = (s) => all.filter((x) => x === s).length;
-  $("#apps-data-note").textContent = `Price data: ${count("site")} prices taken from the apps, ${count("estimate")} estimated, ${count("unavailable")} not sold, across all ${state.catalogue.items.length} items.`;
-}
-
 // --- Performance charts -----------------------------------------------------------------
 
 async function loadBenchmark() {
@@ -615,9 +988,7 @@ async function loadBenchmark() {
   state.bench = "loading";
   $("#perf-charts").innerHTML = `<p class="hint">Measuring running times…</p>`;
   try {
-    const res = await fetch("/api/benchmark");
-    if (!res.ok) throw new Error();
-    state.bench = await res.json();
+    state.bench = await api("/api/benchmark", { timeoutMs: 120000 });
     renderPerformance(state.bench);
   } catch {
     state.bench = null;
@@ -765,10 +1136,11 @@ async function decideSubsetSum(e) {
     out.textContent = "Enter whole numbers of 1 or more, separated by commas.";
     return;
   }
+  const button = e.target.querySelector("button[type=submit], button:not([type])");
+  if (button) button.disabled = true;
+  out.setAttribute("aria-busy", "true");
   try {
-    const res = await fetch("/api/subset-sum", { method: "POST", body: JSON.stringify({ numbers, target }) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
+    const data = await api("/api/subset-sum", { body: { numbers, target }, timeoutMs: 30000 });
     const built = `Built ${numbers.length} items (price = score = the number, at most 1 each) with a budget of ₹${target.toLocaleString("en-IN")}.`;
     out.className = "red-result " + (data.found ? "good" : "bad");
     out.innerHTML = data.found
@@ -779,6 +1151,9 @@ async function decideSubsetSum(e) {
   } catch (err) {
     out.className = "red-result bad";
     out.textContent = err.message || "Could not reach the server.";
+  } finally {
+    if (button) button.disabled = false;
+    out.removeAttribute("aria-busy");
   }
 }
 
@@ -786,63 +1161,101 @@ async function decideSubsetSum(e) {
 
 async function init() {
   try {
-    const res = await fetch("/api/catalogue");
-    state.catalogue = await res.json();
+    state.catalogue = await api("/api/catalogue", { timeoutMs: 15000 });
   } catch {
     setStatus("Could not reach the BasketBound server. Start it with make run in the cpp folder, then reload.", true);
     return;
   }
+  state.appsOn = state.catalogue.platforms.map(() => true);
   renderGoals();
   renderItems();
-  renderAppToggles();
+  renderFoods();
   renderSyllabus();
-  $("#reduction").addEventListener("submit", decideSubsetSum);
   restoreInputs();
+  renderGoalCards();
   updateItemCount();
   syncBudgetChips();
+  renderBasket();
+  renderWhere();
+
+  window.addEventListener("hashchange", () => route());
+  route({ focus: false });
 
   $("#quick").addEventListener("submit", (e) => {
     e.preventDefault();
-    run();
+    build();
   });
+  $("#reduction").addEventListener("submit", decideSubsetSum);
+
   document.addEventListener("click", (e) => {
     const row = e.target.closest("#compare-rows tr");
     if (row) selectAlgorithm(row.dataset.algo);
-    const t = e.target.closest("button");
+    const t = e.target.closest("button, a");
     if (!t) return;
-    if (t.dataset.step) showStep(t.dataset.step);
-    if (t.dataset.go) showStep(t.dataset.go);
-    if (t.dataset.budget) {
-      $("#budget").value = t.dataset.budget;
+    const d = t.dataset;
+    if (d.budget) {
+      $("#budget").value = d.budget;
       markStale();
     }
-    if (t.dataset.basket) {
-      state.basketFrom = t.dataset.basket;
+    if (d.goal) chooseGoal(d.goal);
+    if (d.food !== undefined) setFoods([Number(d.food)], !isUsed(Number(d.food)));
+    if (d.foodGroup !== undefined) setFoods(d.items.split(",").map(Number), d.on !== "1");
+    if (d.nutrient) {
+      state.openNutrient = state.openNutrient === d.nutrient ? null : d.nutrient;
       renderBasket();
-      showStep("basket");
+      document.querySelector(`[data-nutrient="${d.nutrient}"]`).focus();
     }
-    if ("run" in t.dataset) run();
+    if (d.whereTab) {
+      state.whereTab = d.whereTab;
+      renderWhere();
+      $("#tab-" + d.whereTab).focus();
+    }
+    if (d.fix) applyFix(d.fix);
+    if (d.basket) {
+      state.basketFrom = d.basket;
+      renderBasket();
+      go("#basket");
+    }
+    if (t.id === "copy-list") copyShoppingList();
+    if ("run" in d) run();
   });
+
   document.addEventListener("input", (e) => {
-    if (e.target.id === "item-search") return filterItems();
-    if (e.target.closest("#reduction")) return;  // the reduction demo is not a basket input
-    if (e.target.matches("#main input, #budget")) {
-      if (e.target.matches("#item-rows input[type=checkbox]")) updateItemCount();
-      markStale();
+    const t = e.target;
+    if (t.id === "item-search") return filterItems();
+    if (!t.closest("#quick")) return;  // only Plan inputs change the basket
+    if (t.matches("#item-rows input[type=checkbox]")) {
+      if (!t.checked && usedCount() === 0) {
+        t.checked = true;
+        $("#food-msg").textContent = "Keep at least one food selected, so there is something to buy.";
+        $("#food-msg").hidden = false;
+        return;
+      }
+      updateItemCount();
     }
+    if (t.id && t.id.startsWith("w-")) {
+      state.goal = detectGoal(currentWeights());
+      renderGoalCards();
+    }
+    markStale();
   });
-  $("#basket-from").addEventListener("change", (e) => {
-    state.basketFrom = e.target.value;
-    renderBasket();
+
+  // Turning an app on or off re-prices the same basket; the basket does not depend on apps.
+  $("#where-view").addEventListener("change", (e) => {
+    const i = e.target.dataset.app;
+    if (i === undefined) return;
+    state.appsOn[Number(i)] = e.target.checked;
+    saveInputs();
+    run();
   });
+
   $("#all-items").addEventListener("click", () => selectItems(Infinity));
   $("#ten-items").addEventListener("click", () => selectItems(10));
   $("#reset").addEventListener("click", resetInputs);
-  $("#app-toggles").addEventListener("change", () => run({ navigate: false }));  // re-price like a ride app
   $("#perf-charts").addEventListener("pointermove", showTip);
   $("#perf-charts").addEventListener("pointerleave", () => ($("#tip").hidden = true));
 
-  run({ navigate: false });  // show results straight away for the starting inputs
+  run({ quiet: true });  // solve the starting inputs in the background, so Build is instant when nothing changed
 }
 
 init();

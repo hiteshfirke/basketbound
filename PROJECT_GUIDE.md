@@ -1,6 +1,6 @@
 # BasketBound — Project Guide
 
-BasketBound answers one question: **with a fixed monthly grocery budget, how many units of each item should a household buy to get the most nutrition, while meeting a minimum for every nutrient?** It solves that question with five algorithms from the Design and Analysis of Algorithms (DAA) syllabus and compares them. It then prices the chosen basket on Blinkit, Zepto and Swiggy Instamart side by side, the way ride apps compare fares, and finds the cheapest split across the apps with min-cost max-flow. Finally, it proves the problem NP-hard by a reduction from subset sum.
+BasketBound answers one question: **with a fixed monthly grocery budget, how many units of each item should a household buy to get the most nutrition, while meeting a minimum for every nutrient?** It solves that question with five algorithms from the Design and Analysis of Algorithms (DAA) syllabus and compares them. It then prices the chosen basket on Blinkit, Zepto and Swiggy Instamart side by side, the way ride apps compare fares, and finds the cheapest split across the apps, delivery fees included, with a small integer program per combination of apps (and a min-cost max-flow for the min cut). Finally, it proves the problem NP-hard by a reduction from subset sum.
 
 All algorithms are written by hand in C++17. A small C++ web server runs them and serves a web app (plain HTML, CSS and JavaScript) that walks through the workflow step by step.
 
@@ -37,7 +37,9 @@ The first run compiles everything (about 20 seconds), then prints `BasketBound r
 | --- | --- |
 | `make run` | Builds the server if needed and starts it on port 8080 |
 | `make test` | Builds and runs the self-checks in `tests.cpp` |
+| `make api-test` | Starts the server on a free port and checks every endpoint's JSON, including bad input (needs `python3`) |
 | `make data` | Rebuilds `data/items.csv` after you edit `data/prices.csv` |
+| `make data-check` | Checks the data files against each other and that `items.csv` matches what `make data` would write now |
 | `make clean` | Deletes the `build/` folder |
 | `./build/server --port 9090` | Starts the server on another port |
 
@@ -55,7 +57,7 @@ BasketBound/
 │   ├── basketbound.hpp       Types (Item, Platform, Totals…) and every solver's declaration
 │   ├── basketbound.cpp       Every solver: fractional knapsack, greedy, DP, meet in the
 │   │                         middle, branch and bound, simplex, integer program,
-│   │                         subset-sum reduction, app quotes, min-cost max-flow split
+│   │                         subset-sum reduction, app quotes, fee-aware split + min cut
 │   ├── benchmark.hpp/.cpp    Running-time measurements for the Performance step
 │   ├── server.cpp            Web server and JSON API
 │   ├── build_items.cpp       Builds data/items.csv from prices + the IFCT table
@@ -72,6 +74,10 @@ BasketBound/
 │   ├── platform_prices.csv   Each item's price on Blinkit, Zepto and Instamart, with source
 │   ├── platforms.csv         Each app's delivery fee, free-delivery amount, delivery time, limits
 │   └── ifct2017_compositions.csv   Indian Food Composition Tables 2017 (528 foods)
+├── tests/
+│   ├── api_smoke.py          HTTP checks of every endpoint (make api-test)
+│   └── data_check.py         Cross-file data checks (make data-check)
+├── docs/superpowers/plans/   The improvement roadmap and its progress
 ├── README.md                 Short how-to
 └── PROJECT_GUIDE.md          This document
 ```
@@ -151,7 +157,7 @@ From the **Indian Food Composition Tables 2017** (National Institute of Nutritio
 
 ### Grocery app prices (collected 24 October 2026)
 
-For the Compare apps step, each of the 30 items was searched on Blinkit, Zepto and Swiggy Instamart with the delivery location set to Mumbai 400001 (Fort), the same area as the JioMart prices.
+For the Where to buy screen, each of the 30 items was searched on Blinkit, Zepto and Swiggy Instamart with the delivery location set to Mumbai 400001 (Fort), the same area as the JioMart prices.
 
 - **Which listing:** the cheapest plain listing per gram (no organic, flavoured or ready-to-eat products), with packs between half and double our pack size so bulk packs don't skew the price. Fruit and vegetables use whatever pack the app sells.
 - **Pack conversion:** `platform_prices.csv` keeps the app's own product, pack and price; the server converts it to our pack size (price × our grams ÷ listed grams) and rounds to whole rupees.
@@ -178,7 +184,18 @@ No app showed a minimum order, so `min_order` is 0 for all three.
 
 ### Rebuilding the item table
 
-Edit `data/prices.csv` (price, pack size, monthly limit or IFCT code), then run `make data` in `cpp/`. `build_items.cpp` reads the IFCT table with a quote-aware CSV parser (IFCT fields contain commas) and writes `data/items.csv`.
+Edit `data/prices.csv` (price, pack size, monthly limit or IFCT code), then run `make data` in `cpp/`. `build_items.cpp` reads the IFCT table with a quote-aware CSV parser (IFCT fields contain commas) and writes `data/items.csv`. It writes to `items.csv.tmp` first and replaces `items.csv` only when every row has been built, so a bad row (an unknown IFCT code, a duplicate name, a price or pack size of 0) stops with a message and leaves the old file untouched.
+
+### Changing data safely
+
+1. Edit `data/prices.csv` for reference prices, or `data/platform_prices.csv` and `data/platforms.csv` for the apps. Update the `source` and `date` columns, and the notes in `platforms.csv`, so every number says where it came from.
+2. Run `make data` if you touched `prices.csv`.
+3. Run `make data-check`. It checks:
+   - each file's header, and that prices, pack sizes and limits are numbers in range (whole rupees where the algorithms need them);
+   - item names are unique and every IFCT code exists in the IFCT table;
+   - `items.csv` lists the same items, in the same order and with the same price and limit, as `prices.csv`, and is exactly what `make data` would write now;
+   - `platform_prices.csv` has exactly one row for every item on every app, names only known items and apps, uses `site`, `estimate` or `unavailable` as its source, and leaves the price empty on `unavailable` rows.
+4. Run `make test` and `make api-test`, then restart the server.
 
 ---
 
@@ -241,7 +258,7 @@ Recurrence: best_j[b] = max(best_{j−1}[b], best_{j−1}[b − cⱼ] + vⱼ). T
 4. For each left basket, binary-search the right list for the most expensive basket that still fits the leftover budget; the running best gives the best partner in O(log n).
 5. With minimums, scan the right list instead and keep only pairs that meet every minimum.
 
-Instead of one list of N combinations, it builds two lists of about √N each. Time O(2^(M/2) · M) for M quantity choices. It is exact, but only feasible for small catalogues: with all 30 items one half alone has about 542 billion combinations, so it refuses (limit: 200,000 per half). With the first 10 items it runs in about 1 ms.
+Instead of one list of N combinations, it builds two lists of about √N each. Time O(2^(M/2) · M) for M quantity choices. It is exact, but only feasible for small catalogues: with all 30 items one half alone has about 542 billion combinations, so it refuses (limit: 200,000 per half). With minimums the last step compares pairs one by one, so it also refuses when that would mean more than 10⁹ pairs. With the first 10 items it runs in under half a second even with every minimum switched on.
 
 ### 5.5 Branch and bound (Unit IV, backtracking)
 
@@ -282,6 +299,8 @@ NODE(lo, hi)
 
 The LP relaxation already respects the budget *and the minimums*, so its value is a much tighter bound than branch and bound's fractional knapsack. That is why it proves the ₹2,000 optimum in 1,951 nodes (about 16 ms) while combinatorial branch and bound needs 13.4 million. It is the **exact reference** that every other algorithm is compared against.
 
+A safety limit of 200,000 nodes stops it on a pathological input. If it stops there, its row says "Stopped at node limit", its best basket so far is shown in that row only, and the Basket screen shows it labelled "Best found, not proven optimal", and it is not priced on the apps. The real catalogue needs at most a few thousand nodes.
+
 ### 5.8 Subset-sum reduction: NP-hardness (Unit VI)
 
 **Subset sum** is NP-complete: given positive whole numbers w₁, …, wₙ and a target T, does some subset add up to exactly T?
@@ -294,28 +313,32 @@ The LP relaxation already respects the budget *and the minimums*, so its value i
 
 `subset_sum_via_basket` performs the reduction and solves the result with the DP. It runs in Θ(n · T): polynomial in T's value but not in its bit length, which is consistent with NP-hardness (no contradiction with P vs NP). The Syllabus map step lets you try it live.
 
-### 5.9 Comparing grocery apps: quotes and the best split (Units II and V)
+### 5.9 Comparing grocery apps: quotes and the best split (Units II, V and VI)
 
-Once the optimal basket is known, the Compare apps step answers the ride-app question: *what would this exact basket cost on each app?*
+Once the optimal basket is known, the Where to buy screen answers the ride-app question: *what would this exact basket cost on each app?*
 
 **One quote per app** (`quote_platform`): for every basket line, buy as many units as the app sells, up to its per-item limit; add up item costs; add the delivery fee unless the total reaches the app's free-delivery amount. Units the app can't supply are listed as missing. `compare_platforms` sorts the quotes with our merge sort: apps that can deliver the whole basket first, then the cheapest.
 
-**The best split** (`best_split`) buys each item where it's cheapest, across several apps. It has two layers:
+**The best split** (`best_split`) buys each item where it's cheapest across several apps, counting delivery fees exactly. It has three layers:
 
-1. **Every combination of apps** (Unit II, recursive enumeration of subsets): with 3 apps that is 7 non-empty combinations.
-2. **Min-cost max-flow for each combination** (Unit V):
+1. **Every combination of apps** (Unit II, recursive enumeration of subsets): with 3 apps that is 7 non-empty combinations. A combination is the exact set of apps that get an order, so each app in it must receive at least one unit.
+2. **A small integer program for each combination** (Unit VI, the same simplex inside branch and bound). Its variables are y[i, p], the units of item i bought on app p (from 0 up to the app's per-item limit, and 0 where the app doesn't sell the item), plus one 0/1 flag f[p] per app meaning "this order clears the free-delivery amount". The constraints are:
+   - no item is bought more times than the basket wants it;
+   - each app in the combination gets at least one unit, and at least its minimum order in rupees;
+   - f[p] can be 1 only if app p's subtotal is at least its free-delivery amount: subtotal[p] − free_above[p] · f[p] ≥ 0.
+
+   It is solved in two passes. The first maximises the units bought. The second keeps that many units and minimises items cost + Σ fee[p] · (1 − f[p]). Every coefficient is a whole number of rupees, so a branch whose LP value cannot beat the best total by at least ₹1 is cut.
+3. **The winner** is the combination that buys the most units, then costs least in total.
+
+Before this model, fees were added after a min-cost flow had picked the cheapest items. That could miss a plan where a slightly dearer item lifts an app over its free-delivery amount. The test `split_crosses_free_delivery_threshold` has exactly that case: the cheapest items come to ₹130 including a ₹30 fee, while buying one item ₹12 dearer on the other app clears that app's free-delivery amount, for ₹112 in total. On the real ₹2,000 basket the exact model saves ₹15 over the old one (₹2,240 instead of ₹2,255).
+
+**Min-cost max-flow and the min cut** (Unit V): for the winning combination the same network as before is built,
 
 ```
 source ──(units wanted)──▶ item ──(cap = app's per-item limit, cost = app's price)──▶ app ──▶ sink
 ```
 
-This is a bipartite matching between units and apps, with capacities and costs. Like Ford-Fulkerson, it repeatedly pushes flow along augmenting paths, but always along the **cheapest** path (successive shortest paths). The cheapest path is found with **Bellman-Ford**, a dynamic-programming relaxation that copes with the negative costs on reverse edges in the residual graph. The result buys as many units as possible at the lowest total item cost.
-
-Delivery fees are then added for each app that receives an order (waived above its free-delivery amount), and combinations where an order falls below an app's minimum are dropped. The plan buying the most units, then costing least, wins.
-
-**Min cut:** by the max-flow min-cut theorem, the vertices still reachable from the source in the final residual graph (found by BFS) form a cut whose capacity equals the flow. Items left on the source's side are the units *no* combination of apps can supply. At ₹5,000 the basket needs 12 bunches of spinach but each app allows 10 per order, so no single app can deliver it, while the split buys all 105 units.
-
-**Known limit:** delivery fees are added after each combination's cheapest assignment, so the split is exact for item prices and flat fees. It could miss a plan that pays slightly more per item in order to cross a free-delivery amount.
+and solved by successive shortest augmenting paths found with **Bellman-Ford** (it copes with the negative costs on reverse edges). By the max-flow min-cut theorem, the vertices still reachable from the source in the final residual graph (found by BFS) form a cut whose capacity equals the flow. Items left on the source's side are the units *no* assignment can supply. At ₹5,000 the basket needs 12 bunches of spinach but each app allows 10 per order, so no single app can deliver it, while the split buys all 105 units.
 
 ### 5.10 Summary
 
@@ -327,7 +350,7 @@ Delivery fees are then added for each app that receives an order (waived above i
 | Branch and bound | IV | Yes | Yes, once it finishes | Exponential worst case |
 | Integer program (simplex + B&B) | VI | Yes | Yes (reference) | Exponential worst case, few nodes in practice |
 | App quotes | I–II | — | Exact per app | Θ(n · P) plus merge sort of P quotes |
-| Best split across apps (subsets + min-cost max-flow) | II, V | — | Exact for item cost and flat fees | 2^P subsets × (units · V · E) |
+| Best split across apps (subsets + integer program, min cut by min-cost max-flow) | II, V, VI | — | Exact, including fees, free-delivery amounts and minimum orders | 2^P subsets × a small integer program each |
 | Subset-sum reduction | VI | — | Decides subset sum exactly | Θ(n · T) |
 
 ---
@@ -347,8 +370,8 @@ Delivery fees are then added for each app that receives an order (waived above i
 | III | Dynamic programming (knapsack, coin change) | Bounded-knapsack table with reconstruction |
 | IV | Fractional knapsack, greedy correctness proof | Greedy basket and the bound inside branch and bound |
 | IV | Backtracking, subset sum | Branch and bound |
-| V | Ford-Fulkerson (min-cost variant), max-flow min-cut, bipartite matching | Best split of the basket across grocery apps; units no app can supply |
-| VI | Modelling with ILP | The integer program |
+| V | Ford-Fulkerson (min-cost variant), max-flow min-cut, bipartite matching | Units routed from items to apps; the min cut names the units no app can supply |
+| VI | Modelling with ILP | The integer program, and the fee-aware best split across apps |
 | VI | Reductions, NP-hardness, class NP | Subset sum ≤p BasketBound; Θ(n) certificate check |
 
 ---
@@ -395,15 +418,24 @@ Response (shortened):
     "quotes": [{ "name": "Zepto", "items_cost": 2115, "fee": 0, "total": 2115, "eta_min": 7,
                  "supplied": 50, "wanted": 54, "missing": [{ "item": "Amla", "units": 4 }],
                  "estimated_lines": 0 }, …],
-    "split": { "apps": ["Blinkit", "Instamart"], "total": 2255, "items_cost": 2255, "fees": 0,
-               "supplied": 54, "wanted": 54, "plan": { "Blinkit": { … }, "Instamart": { … } },
-               "missing": [], "cut": [ … ], "subsets_tried": 7 },
+    "split": { "apps": ["Blinkit", "Zepto", "Instamart"], "total": 2240, "items_cost": 2240, "fees": 0,
+               "supplied": 54, "wanted": 54, "plan": { "Blinkit": { … }, "Zepto": { … }, "Instamart": { … } },
+               "missing": [], "cut": [ … ], "subsets_tried": 7, "proven": true },
     "lines": [{ "item": "Wheat atta", "units": 10, "prices": [{ "price": 48, "source": "site" }, …] }, …]
   }
 }
 ```
 
-`status` is `ok`, `limit` (branch and bound hit its node limit), `infeasible` (no basket meets the minimums) or `skipped` (meet in the middle refused a catalogue that is too large). `basket` and `platforms` come from the integer program's answer and are `null` when no basket meets the minimums. `platforms` is also `null` if the app price files are missing, and holds an `error` message if every app is switched off.
+`status` is one of:
+
+| Status | Meaning |
+| --- | --- |
+| `ok` | The algorithm finished. For the exact methods this means the basket is proven optimal |
+| `limit` | Branch and bound (20 million nodes) or the integer program (200,000 nodes) hit its node limit. The best basket found so far is still shown in that row, but it is not proven optimal |
+| `infeasible` | No basket within the budget meets every minimum |
+| `skipped` | Meet in the middle refused: more than 200,000 combinations in one half, or more than 10⁹ pairs to check against the minimums. `note` gives the count |
+
+`basket` and `platforms` come from the integer program's answer and are `null` when no basket meets the minimums, or when the integer program stopped at its node limit (only a proven optimum becomes the reference basket). `split.proven` is `false` only if the fee-aware split itself hit its node limit. `platforms` is also `null` if the app price files are missing, and holds an `error` message if every app is switched off.
 
 ### `GET /api/benchmark`
 
@@ -415,37 +447,78 @@ Running times of greedy, DP, branch and bound and the integer program, by catalo
 
 ### Input checks
 
-Every request is validated before any algorithm runs; bad input gets HTTP 400 with a plain message.
+Every request is validated before any algorithm runs. Bad input gets HTTP 400 with a plain message in `{ "error": … }`. Anything unexpected inside the server gets HTTP 500 with `{ "error": "internal error" }`; the details go to the server's own log, not to the browser. Every API answer is JSON.
 
 | Field | Allowed |
 | --- | --- |
-| budget | 1 – 50,000 |
-| min_pct | 6 numbers, 0 – 1,000 |
-| weights | 6 numbers, 0 – 100 |
-| item price / max_qty | 1 – 100,000 / 0 – 100 |
-| platforms | a list of `{ enabled }`, one per app |
-| subset-sum numbers / target | 1 – 40 numbers of 1 – 100,000 / 0 – 100,000 |
-| request body | at most 1 MB |
+| request body | a JSON object, at most 1 MB |
+| budget | a whole number, 1 – 50,000 (2000.5 is rejected, not rounded) |
+| min_pct | 6 numbers, 0 – 1,000 (decimals allowed) |
+| weights | 6 numbers, 0 – 100 (decimals allowed) |
+| items | absent, or one entry per catalogue item, in order |
+| item price / max_qty | whole numbers, 1 – 100,000 / 0 – 100 |
+| item / platform `enabled` | `true` or `false` (absent means `true`) |
+| platforms | absent, or a list of `{ enabled }` objects, at most one per app |
+| subset-sum numbers / target | 1 – 40 whole numbers of 1 – 100,000 / a whole number, 0 – 100,000 |
 
 ---
 
-## 8. The web app, step by step
+## 8. The web app
 
-The left sidebar holds the monthly budget (with ₹2,000 / ₹3,000 / ₹5,000 presets), the **Find best basket** button and the seven workflow steps. The four cards at the top of every page summarise the current best basket: its cost and share of the budget, the units to buy, whether all minimums are met (and the tightest nutrient), and how long the integer program took to prove it optimal.
+The app has two parts, chosen from the top bar (a bottom tab bar on phones): **Plan groceries** for a shopper, and **Algorithm lab** for the DAA material. Each screen has its own address, so the browser's Back and Forward buttons and direct links work:
 
-The app solves once as soon as it opens, so every step has results immediately. If you change any input afterwards, the results dim and an **Update results** button appears until you solve again. Your inputs are saved in the browser and survive a reload; **Reset all inputs** restores the defaults.
-
-| Step | What you see and do |
+| Address | Screen |
 | --- | --- |
-| 1. Goals | Set each nutrient's minimum (% of RDA) and score weight |
-| 2. Items | Turn items on or off, edit prices and monthly limits, search; "First 10 only" lets meet in the middle run |
-| 3. Compare algorithms | All five algorithms side by side, with a panel explaining the selected one (see the walkthrough below) |
-| 4. Basket | Any algorithm's basket as a shop bill; bars of each nutrient against RDA (red where below your minimum); which item supplies most of each nutrient |
-| 5. Compare apps | Ride-app-style cards pricing the optimal basket on Blinkit, Zepto and Instamart (total, fee, delivery time, missing items, estimated prices flagged); the best split across apps with what to buy where; a price-per-pack table with the cheapest app per item highlighted; switch apps on or off to re-price instantly |
-| 6. Performance | Three charts (time vs items, time vs budget, greedy's score vs the optimum) with hover values and a "Show the numbers" table |
-| 7. Syllabus map | Where every unit is used, the ILP model, and the live subset-sum reduction |
+| `#plan` | Plan (the default; any unknown address goes here) |
+| `#basket` | Your basket |
+| `#where-to-buy` | Where to buy |
+| `#lab/compare`, `#lab/performance`, `#lab/syllabus` | Algorithm lab sections |
 
-The visual design (sidebar, KPI cards, comparison table with side panel) was generated with Google Stitch and then built with the project's real data.
+![The Basket screen on a laptop](docs/screenshots/desktop-basket.jpg)
+
+### Plan groceries (three screens)
+
+The flow borrows patterns from apps people already know: Eat This Much (a few questions, then one "generate" button, with the budget as a hard cap), Nielsen Norman Group's advice to hide rarely used settings until needed, Cronometer's nutrient bars, Google Flights' "Best / Cheapest" tabs, and the cart screens of Zepto, Blinkit and Instacart.
+
+1. **Plan**:
+   - **The budget.** A large ₹ field with presets. The budget covers **groceries at reference prices** (government averages and JioMart). App prices and delivery fees are shown separately on Where to buy and are not part of the budget.
+   - **A nutrition priority.** Balanced, More protein, Iron & calcium or Vitamins. Each sets the optimiser's weights (all 1; protein 3; iron and calcium 2; vitamins A and C 2). A weight says what the optimiser *favours*; it does not promise an amount. Editing a weight by hand under Customise shows **Custom**.
+   - **The foods to include.** Chips grouped as grains and dals, dairy and eggs, vegetables and fruits. Switching off the last food is blocked.
+   - **Customise.** Collapsed until opened. It holds each nutrient's minimum (% of RDA) and weight, plus the price and monthly-limit table.
+   - **Build my basket.** It runs the solver, then opens the Basket. The app solves the starting inputs in the background as it loads, so the first Build is instant.
+2. **Basket**:
+   - The total ("of ₹2,000 · items only") with a status badge:
+     - **Optimal:** the integer program proved it is the best basket.
+     - **Best found, not proven optimal:** the integer program stopped at its node limit, but the basket is valid.
+   - "All 6 targets met", shown only when every nutrient total really reaches its minimum.
+   - Product tiles with quantity and line cost. Opening a tile shows that food's share of each nutrient.
+   - A **Monthly nutrition** card: amount bought, target and % per nutrient, with a bar that turns green when met. Tapping a nutrient shows the three foods that supply most of it.
+   - If no basket meets the targets, the screen says so and offers fixes: raise the budget by ₹500, lower the targets to 90%, include all foods, or open Customise.
+3. **Where to buy**:
+   - **Best split** tab: the exact cheapest way to buy the basket across the apps, delivery included, with a per-app breakdown and a shopping list you can tick off and copy. It compares against the cheapest single app only when one app has everything.
+   - **Single app** tab: the ride-style cards for each app.
+   - Turning an app off re-prices the comparison; the basket itself does not change.
+   - "Compare every price" opens the full price table.
+
+**Changing an input after a build** marks the results out of date:
+- They stay visible, labelled "Previous result", with a **Rebuild my basket** button.
+- Where to buy is unavailable until you rebuild.
+
+**Requests:**
+- If you build again while a solve is running, the newer request wins and the older answer is ignored.
+- If the server can't be reached, the screen says so and offers **Retry**.
+
+Your inputs, including the chosen priority, are saved in the browser and survive a reload.
+
+### Algorithm lab
+
+| Section | What you see |
+| --- | --- |
+| Compare algorithms | All five algorithms side by side (cost, score vs the optimum, targets met, time, nodes), with a panel explaining the selected one; "View this basket on the Basket screen" shows any algorithm's basket |
+| Performance | Three charts (time vs items, time vs budget, greedy's score vs the optimum) with hover values and a "Show the numbers" table |
+| Syllabus map | Where every unit is used, the ILP model, and the live subset-sum reduction |
+
+Screenshots of every screen, on a laptop and on a phone (including the out-of-date and no-basket states), are in `docs/screenshots/`.
 
 ---
 
@@ -462,15 +535,24 @@ The visual design (sidebar, KPI cards, comparison table with side panel) was gen
 | `infeasible_minimums_return_nothing` | Impossible minimums give "no basket", not a wrong one |
 | `branch_and_bound_node_limit` | The node limit stops the search and reports it |
 | `meet_in_the_middle_refuses_large_inputs` | Too many combinations raises a clear error |
+| `integer_program_node_limit` | The integer program's node limit stops it and reports the result as not proven; any basket it returns is valid and never beats the true optimum |
+| `meet_in_the_middle_refuses_large_constrained_scan` | With minimums, a scan of about 2.6 × 10¹⁰ pairs is refused instead of running for hours |
 | `simplex_known_answer` | The simplex solves a hand-checked LP and detects an infeasible one |
-| `min_cost_split_matches_brute_force` | On 40 random instances, the min-cost max-flow split buys as many units as an exhaustive search, at the same lowest cost |
+| `min_cost_split_matches_brute_force` | On 40 random instances with no fees, the split buys as many units as an exhaustive search, at the same lowest cost |
 | `quotes_apply_fees_min_order_and_limits` | Delivery fee and its waiver, the minimum-order flag, per-item limits and items an app doesn't sell |
 | `split_weighs_prices_against_fees` | Splitting wins when fees are small and loses when each extra app adds a large fee; all 3 app combinations are tried; quotes are sorted cheapest first |
 | `split_reports_items_no_app_sells` | An item no app sells is reported missing, and the min cut is exactly the saturated edge |
+| `split_crosses_free_delivery_threshold` | A slightly dearer item that clears a free-delivery amount wins (₹112 instead of ₹130) |
+| `fee_aware_split_matches_brute_force` | On 60 random instances with random fees, free-delivery amounts, minimum orders and per-item limits, the split equals an exhaustive search over every assignment |
 | `building_blocks_match_standard_library` | Merge sort (including stability), randomized quicksort and binary search agree with the C++ library |
 | `fractional_knapsack_bounds_whole_baskets` | The fractional value is never below any whole-unit basket |
 | `subset_sum_reduction_matches_brute_force` | The reduction answers 60 random subset-sum instances correctly |
-| `dataset_loads` | The real data loads, and on it branch and bound equals the integer program |
+| `dataset_loads` | The real data loads (30 items × 3 apps of prices), and on it branch and bound equals the integer program |
+
+Two more checks run outside `tests.cpp`:
+
+- `make api-test` runs `tests/api_smoke.py`. It starts the server on a free port and checks the catalogue, a normal solve, 11 kinds of bad input (each must get a 400 with a message), impossible minimums (a 200 with no basket), and the subset-sum endpoint.
+- `make data-check` runs `tests/data_check.py` on `data/` (see "Changing data safely" in section 4).
 
 ---
 
@@ -492,7 +574,7 @@ Meet in the middle is skipped on all 30 items (about 542 billion combinations pe
 
 | Budget | Zepto | Instamart | Blinkit | Best split |
 | --- | --- | --- | --- | --- |
-| ₹2,000 basket | ₹2,115, 50 of 54 units (no amla) | ₹1,982, 45 of 54 units (no soya bean or amla) | ₹2,397, 46 of 54 units (no amaranth) | **₹2,255** on Blinkit + Instamart, all 54 units |
+| ₹2,000 basket | ₹2,115, 50 of 54 units (no amla) | ₹1,982, 45 of 54 units (no soya bean or amla) | ₹2,397, 46 of 54 units (no amaranth) | **₹2,240** on all three, all 54 units |
 | ₹3,000 basket | ₹3,105, 63 of 67 units | ₹3,151, 58 of 67 units | ₹3,431, 59 of 67 units | **₹3,187** on all three, all 67 units |
 | ₹5,000 basket | ₹5,139, 99 of 105 units | ₹5,334, 91 of 105 units | ₹5,643, 95 of 105 units | **₹5,207** on all three, all 105 units |
 
@@ -522,5 +604,4 @@ The apps cost more than the reference prices the basket was chosen with (mostly 
 - Cap each nutrient's contribution at 100% of RDA (a linear trick in the integer program) so the score stops rewarding excess.
 - Add variety constraints (for example, at least one dairy item and three vegetables).
 - Choose the basket with each app's prices directly (re-optimise per app), instead of pricing the reference-price optimum.
-- Model free-delivery thresholds exactly with an integer program over the apps, instead of adding fees after each combination's flow.
 - Warm-start the simplex between branch-and-bound nodes for larger catalogues.

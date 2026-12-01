@@ -2,248 +2,193 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BasketBound</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <div class="brand">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="#plan" aria-label="BasketBound home">
       <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 10a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19L3 9z"/><path d="M8 9l4-6 4 6"/><path d="M9 13v4M15 13v4"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 10a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19L3 9z"/><path d="M8 9l4-6 4 6"/></svg>
       </span>
-      <div>
-        <h1>BasketBound</h1>
-        <p>Most nutrition for your grocery budget</p>
+      <span>BasketBound</span>
+    </a>
+    <nav class="top-tabs" aria-label="Main">
+      <a href="#plan" data-tab="plan">Plan groceries</a>
+      <a href="#lab/compare" data-tab="lab">Algorithm lab</a>
+    </nav>
+    <a class="budget-pill" href="#plan" id="budget-pill" aria-label="Budget, edit on the plan screen">₹2,000 / month</a>
+  </div>
+</header>
+
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<main id="main" tabindex="-1">
+  <!-- Plan groceries: 1 Plan · 2 Basket · 3 Where to buy -->
+  <nav class="progress" id="progress" aria-label="Steps">
+    <ol>
+      <li><a href="#plan" data-screen="plan"><span>1</span>Plan</a></li>
+      <li><a href="#basket" data-screen="basket"><span>2</span>Basket</a></li>
+      <li><a href="#where-to-buy" data-screen="where-to-buy"><span>3</span>Where to buy</a></li>
+    </ol>
+  </nav>
+
+  <section class="screen" id="screen-plan" aria-labelledby="plan-title">
+    <form id="quick" novalidate>
+      <h1 id="plan-title">Plan your month's groceries</h1>
+      <p class="lead">Tell us your budget and what matters to you. BasketBound picks how many packs of each food to buy for the most nutrition.</p>
+
+      <div class="card">
+        <label class="q" for="budget">What's your grocery budget?</label>
+        <div class="money"><span aria-hidden="true">₹</span><input id="budget" type="number" inputmode="numeric" min="1" max="50000" step="1" value="2000" required aria-describedby="budget-hint"><span class="per">per month</span></div>
+        <div class="chips" role="group" aria-label="Budget presets">
+          <button type="button" class="chip" data-budget="2000">₹2,000</button>
+          <button type="button" class="chip" data-budget="3000">₹3,000</button>
+          <button type="button" class="chip" data-budget="5000">₹5,000</button>
+        </div>
+        <p class="hint" id="budget-hint">Your groceries stay within this budget at reference prices (government averages and JioMart). App prices and delivery fees are shown separately on Where to buy.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="q" id="goal-q">What's your nutrition priority?</h2>
+        <p class="hint">This tells the optimiser which nutrients to favour. Every basket still meets the minimum targets in Customise.</p>
+        <div class="goal-cards" id="goal-cards" role="radiogroup" aria-labelledby="goal-q"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="q">Which foods should we include?</h2>
+          <span class="count" id="food-count"></span>
+        </div>
+        <div id="food-groups"></div>
+        <p class="inline-msg" id="food-msg" role="alert" hidden></p>
+      </div>
+
+      <details class="card customise" id="customise">
+        <summary><span><b>Customise</b><small>Nutrient targets, priority weights, prices and limits</small></span></summary>
+        <div class="customise-body">
+          <div class="card-head">
+            <h3>Monthly targets and weights</h3>
+            <button type="button" class="link" id="reset">Reset everything</button>
+          </div>
+          <p class="hint">Minimum: the share of the daily allowance (RDA) every basket must reach, over 30 days. Set 0 to drop a target. Weight: how much the optimiser favours that nutrient.</p>
+          <div class="scroll">
+            <table class="grid goals-table">
+              <thead><tr><th scope="col">Nutrient</th><th scope="col">Daily RDA</th><th scope="col">Minimum</th><th scope="col">Weight</th></tr></thead>
+              <tbody id="goal-rows"></tbody>
+            </table>
+          </div>
+
+          <details class="sub-details" id="prices-details">
+            <summary>Edit prices and monthly limits</summary>
+            <div class="tools">
+              <input type="search" id="item-search" placeholder="Search foods" aria-label="Search foods">
+              <button type="button" class="chip" id="all-items">Use all 30</button>
+              <button type="button" class="chip" id="ten-items">First 10 only</button>
+              <span class="count" id="item-count"></span>
+            </div>
+            <div class="scroll">
+              <table class="grid items-table">
+                <thead><tr><th scope="col">Use</th><th scope="col">Food</th><th scope="col">Pack</th><th scope="col">Price (₹)</th><th scope="col">Max per month</th><th scope="col">Price source</th></tr></thead>
+                <tbody id="item-rows"></tbody>
+              </table>
+            </div>
+            <p class="hint">"First 10 only" keeps the list small enough for the meet-in-the-middle algorithm to run in the Algorithm lab.</p>
+          </details>
+        </div>
+      </details>
+
+      <div class="action-bar">
+        <button type="submit" class="btn primary big" id="run">Build my basket <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <section class="screen" id="screen-basket" aria-labelledby="basket-title" hidden>
+    <h1 id="basket-title" class="sr-only">Your basket</h1>
+    <div id="basket-view" aria-live="polite"></div>
+  </section>
+
+  <section class="screen" id="screen-where-to-buy" aria-labelledby="where-title" hidden>
+    <h1 id="where-title">Where to buy your basket</h1>
+    <div id="where-view"></div>
+  </section>
+
+  <!-- Algorithm lab -->
+  <section class="screen" id="screen-lab" aria-labelledby="lab-title" hidden>
+    <h1 id="lab-title">Algorithm lab</h1>
+    <p class="lead">How BasketBound finds the basket: a Design and Analysis of Algorithms project. Five algorithms solve the same problem; all of them are written by hand in C++.</p>
+    <nav class="seg" aria-label="Lab sections">
+      <a href="#lab/compare" data-lab="compare">Compare algorithms</a>
+      <a href="#lab/performance" data-lab="performance">Performance</a>
+      <a href="#lab/syllabus" data-lab="syllabus">Syllabus map</a>
+    </nav>
+
+    <div class="lab-panel results" id="lab-compare">
+      <div class="stale-banner" data-stale hidden><span>Your inputs changed since these results.</span><button type="button" class="btn small" data-run>Rebuild</button></div>
+      <div class="insight" id="compare-lead">Build a basket on the Plan screen to see the algorithms compared.</div>
+      <div class="compare-layout">
+        <div class="card flush">
+          <div class="card-head pad">
+            <h2>Five algorithms, one basket problem</h2>
+            <p class="legend-note"><span class="dot ok"></span>Meets targets <span class="dot bad"></span>Breaks targets</p>
+          </div>
+          <div class="scroll">
+            <table class="grid compare-table">
+              <thead><tr><th scope="col">Algorithm</th><th scope="col" class="num">Cost (₹)</th><th scope="col">Score vs optimum</th><th scope="col">Targets</th><th scope="col" class="num">Time (ms)</th><th scope="col" class="num">Nodes</th></tr></thead>
+              <tbody id="compare-rows"></tbody>
+            </table>
+          </div>
+          <p class="hint pad">Select a row to see how that algorithm works. A score above 100% means it broke a target to get it.</p>
+        </div>
+        <aside class="card detail" id="algo-detail" aria-live="polite"></aside>
       </div>
     </div>
 
-    <form class="budget-card" id="quick">
-      <label for="budget">Monthly budget</label>
-      <div class="money"><span aria-hidden="true">₹</span><input id="budget" type="number" min="1" max="50000" step="1" value="2000" required></div>
-      <div class="chips" role="group" aria-label="Budget presets">
-        <button type="button" data-budget="2000">₹2,000</button>
-        <button type="button" data-budget="3000">₹3,000</button>
-        <button type="button" data-budget="5000">₹5,000</button>
-      </div>
-      <button type="submit" class="primary wide" id="run">Find best basket</button>
-    </form>
+    <div class="lab-panel" id="lab-performance" hidden>
+      <div class="insight">How running time grows with the number of items and with the budget, measured by the C++ solvers on this machine. Runs use no nutrient targets so every exact algorithm finishes; each time is the median of three runs.</div>
+      <div class="charts" id="perf-charts"></div>
+    </div>
 
-    <nav class="steps" aria-label="Workflow">
-      <p class="steps-title">Workflow</p>
-      <ol>
-        <li><button type="button" data-step="goals" aria-current="step"><span>1</span>Goals</button></li>
-        <li><button type="button" data-step="items"><span>2</span>Items</button></li>
-        <li><button type="button" data-step="compare" disabled><span>3</span>Compare algorithms</button></li>
-        <li><button type="button" data-step="basket" disabled><span>4</span>Basket</button></li>
-        <li><button type="button" data-step="apps" disabled><span>5</span>Compare apps</button></li>
-        <li><button type="button" data-step="performance"><span>6</span>Performance</button></li>
-        <li><button type="button" data-step="syllabus"><span>7</span>Syllabus map</button></li>
-      </ol>
-    </nav>
-
-    <p class="side-foot">Design and Analysis of Algorithms project. Algorithms in C++; prices from DoCA and JioMart, nutrients from IFCT 2017.</p>
-  </aside>
-
-  <div class="page">
-    <header class="topbar">
-      <div class="title">
-        <span class="step-pill" id="step-pill">Step 1</span>
-        <h2 id="page-title">Set your goals</h2>
-      </div>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </header>
-
-    <section class="kpis" id="summary" hidden aria-label="Best basket summary">
-      <article class="kpi">
-        <h3>Best basket</h3>
-        <p class="big" id="sum-cost"></p>
-        <div class="meter-line"><b id="sum-cost-bar"></b></div>
-        <p class="sub" id="sum-cost-sub"></p>
-      </article>
-      <article class="kpi">
-        <h3>Units to buy</h3>
-        <p class="big" id="sum-units"></p>
-        <p class="sub" id="sum-units-sub"></p>
-      </article>
-      <article class="kpi">
-        <h3>Nutrient minimums</h3>
-        <p class="big good" id="sum-mins"></p>
-        <p class="sub" id="sum-mins-sub"></p>
-      </article>
-      <article class="kpi">
-        <h3>Proved optimal in</h3>
-        <p class="big" id="sum-time"></p>
-        <p class="sub" id="sum-time-sub"></p>
-      </article>
-      <p class="stale-note" id="stale-note" hidden>You changed the inputs, so these results are out of date. <button type="button" class="link" data-run>Update results</button></p>
-    </section>
-
-    <main id="main">
-      <section id="goals" class="panel" data-title="Set your goals">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <h3>Monthly minimums and score weights</h3>
-              <button type="button" class="link" id="reset">Reset all inputs</button>
-            </div>
-            <div class="scroll">
-              <table class="grid goals-table">
-                <thead>
-                  <tr><th scope="col">Nutrient</th><th scope="col">Daily RDA</th><th scope="col">Minimum (% of RDA)</th><th scope="col">Score weight</th></tr>
-                </thead>
-                <tbody id="goal-rows"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card note">
-            <h3>How the goals work</h3>
-            <p>Every basket must reach each minimum for a 30-day month. Among the baskets that do, the best one has the highest nutrition score: each nutrient's share of its RDA, multiplied by its weight.</p>
-            <p>Set a minimum to 0 to drop it. Raise a weight to favour that nutrient.</p>
-            <p>Greedy and dynamic programming ignore minimums. Meet in the middle, branch and bound and the integer program enforce them.</p>
-            <button type="button" class="secondary" data-go="items">Next: choose items</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="items" class="panel" data-title="Choose items" hidden>
+    <div class="lab-panel" id="lab-syllabus" hidden>
+      <div class="insight"><strong>All six units of the DAA syllabus are used</strong>, each where it does real work in BasketBound. Every algorithm is implemented by hand in C++ (<code>cpp/</code>), not taken from a library.</div>
+      <div class="units" id="units"></div>
+      <div class="grid-2">
         <div class="card">
-          <div class="card-head">
-            <div>
-              <h3>Grocery catalogue</h3>
-              <p class="hint">Real prices: government all-India averages and JioMart Mumbai, October 2026. Edit a price or monthly limit to see how the basket changes.</p>
-            </div>
-            <div class="tools">
-              <input type="search" id="item-search" placeholder="Search items" aria-label="Search items">
-              <button type="button" class="chip-btn" id="all-items">Use all 30</button>
-              <button type="button" class="chip-btn" id="ten-items">First 10 only</button>
-              <span class="count" id="item-count"></span>
-            </div>
-          </div>
-          <div class="scroll">
-            <table class="grid items-table">
-              <thead>
-                <tr><th scope="col">Use</th><th scope="col">Item</th><th scope="col">Pack</th><th scope="col">Price (₹)</th><th scope="col">Max per month</th><th scope="col" class="num">Protein (g)</th><th scope="col" class="num">Calcium (mg)</th><th scope="col">Price source</th></tr>
-              </thead>
-              <tbody id="item-rows"></tbody>
-            </table>
-          </div>
-          <p class="hint">"First 10 only" keeps the catalogue small enough for meet in the middle to run.</p>
-        </div>
-      </section>
-
-      <section id="compare" class="panel results" data-title="Compare algorithms" hidden>
-        <div class="insight" id="compare-lead"></div>
-        <div class="compare-layout">
-          <div class="card flush">
-            <div class="card-head pad">
-              <h3>Five algorithms, one basket problem</h3>
-              <p class="legend-note"><span class="dot ok"></span>Meets minimums <span class="dot bad"></span>Breaks minimums</p>
-            </div>
-            <div class="scroll">
-              <table class="grid compare-table">
-                <thead>
-                  <tr><th scope="col">Algorithm</th><th scope="col" class="num">Cost (₹)</th><th scope="col">Score vs optimum</th><th scope="col">Minimums</th><th scope="col" class="num">Time (ms)</th><th scope="col" class="num">Nodes</th></tr>
-                </thead>
-                <tbody id="compare-rows"></tbody>
-              </table>
-            </div>
-            <p class="hint pad">Select a row to see how that algorithm works. A score above 100% means it broke a minimum to get it.</p>
-          </div>
-          <aside class="card detail" id="algo-detail" aria-live="polite"></aside>
-        </div>
-      </section>
-
-      <section id="basket" class="panel results" data-title="Your basket" hidden>
-        <div class="card-head bare">
-          <p class="lead" id="basket-lead"></p>
-          <label class="pick">Basket from <select id="basket-from"></select></label>
-        </div>
-        <div class="basket-layout">
-          <div class="bill" id="bill" aria-label="Basket bill"></div>
-          <div class="stack">
-            <div class="card">
-              <h3>Daily average against RDA</h3>
-              <p class="hint">Bars show the share of the daily allowance this basket provides. The dark line marks 100%; the yellow tick marks your minimum.</p>
-              <ul class="bars" id="bars"></ul>
-            </div>
-            <div class="card">
-              <h3>Where each nutrient comes from</h3>
-              <p class="hint">The item in this basket that supplies the most of each nutrient.</p>
-              <ul class="sources" id="sources"></ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="apps" class="panel results" data-title="Compare apps" hidden>
-        <div class="insight" id="apps-lead"></div>
-        <div class="apps-layout" id="apps-body">
-          <div class="ride-list">
-            <div class="app-toggles" role="group" aria-label="Apps to compare">
-              <span>Compare on</span>
-              <span id="app-toggles"></span>
-            </div>
-            <article class="ride split" id="split-card"></article>
-            <div id="quote-cards" class="ride-cards"></div>
-          </div>
-          <aside class="card how">
-            <h3>How the comparison works</h3>
-            <p>Like comparing ride fares for the same trip, the same basket (the exact optimum from step 3) is priced on each app: item prices for our pack sizes, plus the app's delivery fee unless the order passes its free-delivery amount. Apps limit how many units of one item fit in an order, so a single app may not cover the whole basket.</p>
-            <p><strong>Best split</strong> tries every combination of apps (recursive enumeration of subsets, Unit II). For each combination, a <strong>min-cost max-flow</strong> (Unit V) sends units from items to apps, buying as many as possible at the lowest price; the cheapest augmenting paths are found with Bellman-Ford. Delivery fees are then added, and orders below an app's minimum are ruled out.</p>
-            <p>Units no combination can supply come from the <strong>minimum cut</strong>: by the max-flow min-cut theorem, it marks exactly what blocks a bigger order.</p>
-            <p class="hint" id="apps-data-note"></p>
-          </aside>
-        </div>
-        <div class="card flush" id="matrix-card">
-          <div class="card-head pad">
-            <h3>Price per pack on each app</h3>
-            <p class="legend-note"><span class="cheap-key">₹43</span> cheapest for that item <span class="badge off">est.</span> estimated price</p>
-          </div>
-          <div class="scroll"><table class="grid matrix" id="matrix"></table></div>
-          <p class="hint pad">"Split" shows how many units the best split buys from each app. A dash means the app does not sell that item.</p>
-        </div>
-      </section>
-
-      <section id="performance" class="panel" data-title="Performance" hidden>
-        <div class="insight">How running time grows with the number of items and with the budget, measured by the C++ solvers on this machine. Runs use no nutrient minimums so every exact algorithm finishes; each time is the median of three runs.</div>
-        <div class="charts" id="perf-charts"></div>
-      </section>
-
-      <section id="syllabus" class="panel" data-title="Syllabus map" hidden>
-        <div class="insight"><strong>All six units of the DAA syllabus are used</strong>, each where it does real work in BasketBound. Every algorithm below is implemented by hand in C++ (<code>cpp/</code>), not taken from a library.</div>
-        <div class="units" id="units"></div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>The problem as an integer linear program (Unit VI)</h3>
-            <p class="hint">xᵢ = units of item i, cᵢ = price, qᵢ = monthly limit, B = budget, nᵢₖ = amount of nutrient k in one unit, mₖ = monthly minimum, vᵢ = score of one unit.</p>
-            <pre class="model">maximise    Σ vᵢ·xᵢ
+          <h2>The problem as an integer linear program (Unit VI)</h2>
+          <p class="hint">xᵢ = units of item i, cᵢ = price, qᵢ = monthly limit, B = budget, nᵢₖ = amount of nutrient k in one unit, mₖ = monthly minimum, vᵢ = score of one unit.</p>
+          <pre class="model">maximise    Σ vᵢ·xᵢ
 subject to  Σ cᵢ·xᵢ ≤ B                (budget)
             Σ nᵢₖ·xᵢ ≥ mₖ   for each k   (nutrient minimums)
             0 ≤ xᵢ ≤ qᵢ,  xᵢ integer     (monthly limits)</pre>
-            <p class="hint">Dropping "xᵢ integer" gives the LP relaxation the simplex method solves at each branch-and-bound node; dropping the minimums too gives the fractional knapsack.</p>
-          </div>
-
-          <form class="card" id="reduction">
-            <h3>NP-hardness: subset sum reduces to BasketBound</h3>
-            <p class="hint">Each number becomes an item with price = score = the number and a limit of 1; the target becomes the budget. A subset sums to the target exactly when the best basket's score equals the budget. Try it:</p>
-            <div class="red-inputs">
-              <label>Numbers <input id="red-numbers" value="3, 34, 4, 12, 5, 2" autocomplete="off"></label>
-              <label>Target <input id="red-target" type="number" min="0" max="100000" value="9"></label>
-              <button type="submit" class="primary">Decide with BasketBound</button>
-            </div>
-            <div class="red-result" id="red-result" aria-live="polite"></div>
-          </form>
+          <p class="hint">Dropping "xᵢ integer" gives the LP relaxation the simplex method solves at each branch-and-bound node; dropping the minimums too gives the fractional knapsack.</p>
         </div>
-      </section>
-    </main>
-  </div>
-</div>
+        <form class="card" id="reduction">
+          <h2>NP-hardness: subset sum reduces to BasketBound</h2>
+          <p class="hint">Each number becomes an item with price = score = the number and a limit of 1; the target becomes the budget. A subset sums to the target exactly when the best basket's score equals the budget. Try it:</p>
+          <div class="red-inputs">
+            <label>Numbers <input id="red-numbers" value="3, 34, 4, 12, 5, 2" autocomplete="off"></label>
+            <label>Target <input id="red-target" type="number" min="0" max="100000" value="9"></label>
+            <button type="submit" class="btn primary">Decide with BasketBound</button>
+          </div>
+          <div class="red-result" id="red-result" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-tabs" aria-label="Main">
+  <a href="#plan" data-tab="plan"><span aria-hidden="true">🛒</span>Plan</a>
+  <a href="#lab/compare" data-tab="lab"><span aria-hidden="true">⚙️</span>Algorithm lab</a>
+</nav>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <script src="app.js"></script>
