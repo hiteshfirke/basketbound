@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-FIGURE = re.compile(r"₹[\d,]+|\d+(?:\.\d+)?%|\d+\.\d+|(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d.,])|(?<![\d.,])\d{3,}(?![\d.,])")
+FIGURE = re.compile(r"₹[\d,]+|\d+(?:\.\d+)?%|\d+\.\d+|(?<![\d.,])\d{1,3}(?:,\d{3})+(?!\d|[.,]\d)|(?<![\d.,])\d{3,}(?![\d.,])")
 FACTS = Path(__file__).with_name("facts.md")
 
 

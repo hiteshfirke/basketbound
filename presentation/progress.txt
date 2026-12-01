@@ -15,6 +15,7 @@ How to write one slide page (read before every story):
 - Figures: every ₹ amount, % and number of 3+ digits must appear in presentation/facts.md exactly as written (2-digit numbers are not checked). If a brief's number is not in facts.md, leave it out rather than invent one.
 - Size text boxes for their content: one line is about sizePt x 1.8 px tall; a Latin character about sizePt x 0.7 px wide. Leave one spare line.
 - Verify: `python3 presentation/check_story.py presentation/prd.json` must print "ok". It runs `genoffice slides check` on every page and the figure check.
+- kpi_cards_row, four cards: w 270 at x 64, 358, 652, 946. A 238 px text box cannot hold a long hero value ("IFCT 2017") at 56 pt: split it into number + short label.
 
 ## Progress
 
@@ -32,3 +33,9 @@ How to write one slide page (read before every story):
 - Wrote pages/03.json (left_text_right_image): left symbol list (x_i, c_i, q_i, n_ik, B, m_k) + green-tint strip (knapsack + score), right white card with the integer program in Menlo 18pt, footer.
 - Files: presentation/pages/03.json, presentation/progress.txt
 - Learnings: a bare "100" (as in "% of RDA ÷ 100") fails the figure check because facts.md only lists "100%"; reword. Left text w 528 + card x 624 w 592 fits ~38 Menlo 18pt characters per line.
+
+## 2026-12-01 - S04
+- Wrote pages/04.json (kpi_cards_row): title, four white cards (30 foods, IFCT 2017, 86 of 90, 6 targets) with source lines, green-tint traceability strip, footer.
+- Fixed check_facts.py: a comma-grouped number followed by a list comma ("1,620, 900") was never matched, so facts.md's 1,620 and 30,000 were rejected on slides (and such unlisted figures on slides went unchecked). Lookahead is now (?!\d|[.,]\d). Verified: unlisted "9,999," and "8,888." are still rejected.
+- Files: presentation/pages/04.json, presentation/check_facts.py, presentation/progress.txt
+- Learnings: if a figure listed in facts.md is rejected, check the FIGURE regex before dropping it from the slide.
