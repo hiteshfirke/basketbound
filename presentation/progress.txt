@@ -22,3 +22,8 @@ How to write one slide page (read before every story):
 - Wrote pages/01.json (cover_split_color): green 512px block, white basket from roundRect handle + flipped trapezoid, title 54pt, subtitle, presenter, course, date.
 - Files: presentation/pages/01.json
 - Learnings: stroke-only shapes need no fill key; trapezoid flipV gives basket body; check_story.py passes. Use Write for JSON files (Bash rejects heredocs with quoted braces).
+
+## 2026-12-01 - S02
+- Wrote pages/02.json (hero_big_number): title, left text with 3 bullets, white card with 80pt green "₹1,991" + caption, green-tint question strip, footer.
+- Files: presentation/pages/02.json
+- Learnings: hero_big_number works as text left (x 64 w 608) + hero card right (x 736 w 480). Compound Bash commands need approval; use Read and single commands.
