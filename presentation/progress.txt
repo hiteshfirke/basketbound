@@ -39,3 +39,8 @@ How to write one slide page (read before every story):
 - Fixed check_facts.py: a comma-grouped number followed by a list comma ("1,620, 900") was never matched, so facts.md's 1,620 and 30,000 were rejected on slides (and such unlisted figures on slides went unchecked). Lookahead is now (?!\d|[.,]\d). Verified: unlisted "9,999," and "8,888." are still rejected.
 - Files: presentation/pages/04.json, presentation/check_facts.py, presentation/progress.txt
 - Learnings: if a figure listed in facts.md is rejected, check the FIGURE regex before dropping it from the slide.
+
+## 2026-12-01 - S05
+- Wrote pages/05.json (three_column_cards): title, six white cards in 2 rows x 3 (Unit I to VI, green tag, topic lines), footer.
+- Files: presentation/pages/05.json, presentation/progress.txt
+- Learnings: 2 x 3 card grid fits as w 368 at x 64, 456, 848 and h 244 at y 152, 420 (ends 664, clear of footer).

@@ -1,0 +1,69 @@
+{
+  "title": "All six DAA units, each doing real work",
+  "type": "content",
+  "layout": "three_column_cards",
+  "background": "#F5F6F8",
+  "elements": [
+    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
+      "paragraphs": [ { "runs": [ { "text": "All six DAA units, each doing real work", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 152, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 80, "y": 168, "w": 336, "h": 48,
+      "paragraphs": [ { "runs": [ { "text": "Unit I", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 80, "y": 216, "w": 336, "h": 164,
+      "paragraphs": [
+        { "spaceAfterPt": 6, "runs": [ { "text": "Complexity", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 6, "runs": [ { "text": "Binary search", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "BFS for the min cut", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 456, "y": 152, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 472, "y": 168, "w": 336, "h": 48,
+      "paragraphs": [ { "runs": [ { "text": "Unit II", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 472, "y": 216, "w": 336, "h": 164,
+      "paragraphs": [
+        { "spaceAfterPt": 6, "runs": [ { "text": "Merge sort", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 6, "runs": [ { "text": "Randomized quicksort", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Meet in the middle", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 848, "y": 152, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 864, "y": 168, "w": 336, "h": 48,
+      "paragraphs": [ { "runs": [ { "text": "Unit III", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 864, "y": 216, "w": 336, "h": 164,
+      "paragraphs": [
+        { "spaceAfterPt": 6, "runs": [ { "text": "Bounded-knapsack DP", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Extras basket", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 420, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 80, "y": 436, "w": 336, "h": 48,
+      "paragraphs": [ { "runs": [ { "text": "Unit IV", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 80, "y": 484, "w": 336, "h": 164,
+      "paragraphs": [
+        { "spaceAfterPt": 6, "runs": [ { "text": "Fractional greedy", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Branch and bound", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 456, "y": 420, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 472, "y": 436, "w": 336, "h": 48,
+      "paragraphs": [ { "runs": [ { "text": "Unit V", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 472, "y": 484, "w": 336, "h": 164,
+      "paragraphs": [
+        { "spaceAfterPt": 6, "runs": [ { "text": "Min-cost max-flow", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Min cut across grocery apps", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 848, "y": 420, "w": 368, "h": 244, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 864, "y": 436, "w": 336, "h": 48,
+      "paragraphs": [ { "runs": [ { "text": "Unit VI", "sizePt": 24, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 864, "y": 484, "w": 336, "h": 164,
+      "paragraphs": [
+        { "spaceAfterPt": 6, "runs": [ { "text": "Integer program with our own simplex", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Subset sum reduces to BasketBound (NP-hard)", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
+      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
+  ]
+}
