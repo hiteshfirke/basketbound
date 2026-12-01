@@ -1,0 +1,18 @@
+{
+ "title": "BasketBound: Constrained Basket Optimization",
+ "type": "cover",
+ "layout": "cover_split_color",
+ "background": "#F5F6F8",
+ "elements": [
+  {"type": "shape", "shape": "rect", "x": 0, "y": 0, "w": 512, "h": 720, "fill": "#087A33"},
+  {"type": "shape", "shape": "roundRect", "x": 196, "y": 204, "w": 120, "h": 100, "stroke": {"color": "#FFFFFF", "widthPt": 8}},
+  {"type": "shape", "shape": "trapezoid", "flipV": true, "x": 156, "y": 270, "w": 200, "h": 120, "fill": "#FFFFFF"},
+  {"type": "text", "x": 56, "y": 440, "w": 400, "h": 36, "paragraphs": [{"align": "center", "runs": [{"text": "DAA course project", "sizePt": 20, "bold": true, "color": "#FFFFFF", "font": "Inter"}]}]},
+  {"type": "text", "x": 576, "y": 120, "w": 640, "h": 280, "paragraphs": [{"align": "left", "runs": [{"text": "BasketBound: Constrained Basket Optimization", "sizePt": 54, "bold": true, "color": "#111827", "font": "Inter"}]}]},
+  {"type": "text", "x": 576, "y": 420, "w": 640, "h": 36, "paragraphs": [{"align": "left", "runs": [{"text": "Most nutrition from a monthly grocery budget", "sizePt": 18, "color": "#4B5563", "font": "Inter"}]}]},
+  {"type": "shape", "shape": "rect", "x": 576, "y": 480, "w": 96, "h": 4, "fill": "#087A33"},
+  {"type": "text", "x": 576, "y": 512, "w": 640, "h": 36, "paragraphs": [{"align": "left", "runs": [{"text": "Hitesh Firke", "sizePt": 20, "bold": true, "color": "#111827", "font": "Inter"}]}]},
+  {"type": "text", "x": 576, "y": 552, "w": 640, "h": 30, "paragraphs": [{"align": "left", "runs": [{"text": "Design and Analysis of Algorithms", "sizePt": 18, "color": "#4B5563", "font": "Inter"}]}]},
+  {"type": "text", "x": 576, "y": 586, "w": 640, "h": 30, "paragraphs": [{"align": "left", "runs": [{"text": "December 2026", "sizePt": 18, "color": "#4B5563", "font": "Inter"}]}]}
+ ]
+}

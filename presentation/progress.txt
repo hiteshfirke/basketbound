@@ -17,3 +17,8 @@ How to write one slide page (read before every story):
 - Verify: `python3 presentation/check_story.py presentation/prd.json` must print "ok". It runs `genoffice slides check` on every page and the figure check.
 
 ## Progress
+
+## 2026-12-01 - S01
+- Wrote pages/01.json (cover_split_color): green 512px block, white basket from roundRect handle + flipped trapezoid, title 54pt, subtitle, presenter, course, date.
+- Files: presentation/pages/01.json
+- Learnings: stroke-only shapes need no fill key; trapezoid flipV gives basket body; check_story.py passes. Use Write for JSON files (Bash rejects heredocs with quoted braces).

@@ -13,12 +13,12 @@
         "python3 presentation/check_story.py presentation/prd.json exits 0"
       ],
       "priority": 1,
-      "passes": false
+      "passes": true
     },
     {
       "id": "S02",
       "page": "02",
-      "title": "Slide 2: ₹2,000 a month: what should a household buy?",
+      "title": "Slide 2: \u20b92,000 a month: what should a household buy?",
       "description": "Write presentation/pages/02.json, the spec for slide 2, from outline entry 2 (presentation/outline.json pages[1]) and presentation/style.md. Read the patterns at the top of presentation/progress.txt first.",
       "acceptanceCriteria": [
         "presentation/pages/02.json exists and echoes the outline entry's title, type and layout",
