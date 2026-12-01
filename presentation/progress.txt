@@ -44,3 +44,8 @@ How to write one slide page (read before every story):
 - Wrote pages/05.json (three_column_cards): title, six white cards in 2 rows x 3 (Unit I to VI, green tag, topic lines), footer.
 - Files: presentation/pages/05.json, presentation/progress.txt
 - Learnings: 2 x 3 card grid fits as w 368 at x 64, 456, 848 and h 244 at y 152, 420 (ends 664, clear of footer).
+
+## 2026-12-01 - S06
+- Wrote pages/06.json (two_column_comparison): title, Greedy card (Unit IV, green-tint counter-example) and DP card (Unit III, green-tint Menlo recurrence), amber bottom strip (both ignore minimums), footer.
+- Files: presentation/pages/06.json, presentation/progress.txt
+- Learnings: two_column_comparison fits as cards w 564 at x 64, 652 (y 144, h 416) plus a full-width strip at y 584, h 72.
