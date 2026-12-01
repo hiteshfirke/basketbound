@@ -4,3 +4,4 @@ cpp/build/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 presentation/shots/
+.playwright-mcp/
