@@ -1,0 +1,61 @@
+{
+  "title": "Exact search: meet in the middle and branch and bound",
+  "type": "data",
+  "layout": "two_by_two_grid",
+  "background": "#F5F6F8",
+  "elements": [
+    { "type": "text", "x": 64, "y": 48, "w": 1152, "h": 72,
+      "paragraphs": [ { "runs": [ { "text": "Exact search: meet in the middle and branch and bound", "sizePt": 36, "bold": true, "color": "#111827", "font": "Inter" } ] } ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 144, "w": 564, "h": 248, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 88, "y": 164, "w": 516, "h": 80,
+      "paragraphs": [
+        { "runs": [ { "text": "Unit II · Idea", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
+        { "runs": [ { "text": "Meet in the middle", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] }
+      ] },
+    { "type": "text", "x": 88, "y": 256, "w": 516, "h": 128,
+      "paragraphs": [
+        { "spaceAfterPt": 8, "runs": [ { "text": "Split the foods into two halves", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "Quicksort one half’s combinations", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Binary-search partners for the other half", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 652, "y": 144, "w": 564, "h": 248, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 676, "y": 164, "w": 516, "h": 80,
+      "paragraphs": [
+        { "runs": [ { "text": "Unit IV · Idea", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] },
+        { "runs": [ { "text": "Branch and bound", "sizePt": 24, "bold": true, "color": "#111827", "font": "Inter" } ] }
+      ] },
+    { "type": "text", "x": 676, "y": 256, "w": 516, "h": 128,
+      "paragraphs": [
+        { "spaceAfterPt": 8, "runs": [ { "text": "Depth-first search over quantities", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "spaceAfterPt": 8, "runs": [ { "text": "Score bound: fractional knapsack", "sizePt": 18, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Feasibility bound: can minimums still be met?", "sizePt": 18, "color": "#111827", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 64, "y": 416, "w": 564, "h": 240, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 88, "y": 436, "w": 516, "h": 32,
+      "paragraphs": [ { "runs": [ { "text": "Meet in the middle · Cost", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 88, "y": 472, "w": 516, "h": 104,
+      "paragraphs": [ { "runs": [ { "text": "542 billion", "sizePt": 56, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 88, "y": 580, "w": 516, "h": 64,
+      "paragraphs": [
+        { "runs": [ { "text": "Combinations per half on 30 foods", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "So it is skipped above 200,000 per half", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] }
+      ] },
+
+    { "type": "shape", "shape": "roundRect", "x": 652, "y": 416, "w": 564, "h": 240, "fill": "#FFFFFF", "stroke": { "color": "#E5E7EB", "widthPt": 1 } },
+    { "type": "text", "x": 676, "y": 436, "w": 516, "h": 32,
+      "paragraphs": [ { "runs": [ { "text": "Branch and bound · Cost", "sizePt": 14, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 676, "y": 472, "w": 516, "h": 104,
+      "paragraphs": [ { "runs": [ { "text": "13.4 million", "sizePt": 56, "bold": true, "color": "#087A33", "font": "Inter" } ] } ] },
+    { "type": "text", "x": 676, "y": 580, "w": 516, "h": 64,
+      "paragraphs": [
+        { "runs": [ { "text": "Search nodes at a ₹2,000 budget", "sizePt": 16, "color": "#111827", "font": "Inter" } ] },
+        { "runs": [ { "text": "Because the score bound ignores the minimums", "sizePt": 16, "color": "#4B5563", "font": "Inter" } ] }
+      ] },
+
+    { "type": "text", "x": 64, "y": 680, "w": 600, "h": 24,
+      "paragraphs": [ { "runs": [ { "text": "BasketBound · DAA project", "sizePt": 12, "color": "#4B5563", "font": "Inter" } ] } ] }
+  ]
+}

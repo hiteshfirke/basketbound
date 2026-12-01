@@ -97,7 +97,7 @@
         "python3 presentation/check_story.py presentation/prd.json exits 0"
       ],
       "priority": 7,
-      "passes": false
+      "passes": true
     },
     {
       "id": "S08",

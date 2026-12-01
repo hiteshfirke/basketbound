@@ -17,6 +17,9 @@ How to write one slide page (read before every story):
 - Verify: `python3 presentation/check_story.py presentation/prd.json` must print "ok". It runs `genoffice slides check` on every page and the figure check.
 - kpi_cards_row, four cards: w 270 at x 64, 358, 652, 946. A 238 px text box cannot hold a long hero value ("IFCT 2017") at 56 pt: split it into number + short label.
 
+- Rendering (seen on slides 1-6): Unicode subscript letters (xᵢ, nᵢₖ, cᵢ) render as BLANK. Write x_i, n_ik, c_i (plain ASCII with underscore) or words ("price of food i"). Σ, ≤, ≥, Θ, ·, ₹ render fine.
+- Titles: at 36-40 pt a title longer than about 45 characters wraps to 2 lines; give the title box h 110 and start content at y >= 170, or shorten nothing and size the box. Never let a title box overlap the content below it.
+
 ## Progress
 
 ## 2026-12-01 - S01
@@ -49,3 +52,8 @@ How to write one slide page (read before every story):
 - Wrote pages/06.json (two_column_comparison): title, Greedy card (Unit IV, green-tint counter-example) and DP card (Unit III, green-tint Menlo recurrence), amber bottom strip (both ignore minimums), footer.
 - Files: presentation/pages/06.json, presentation/progress.txt
 - Learnings: two_column_comparison fits as cards w 564 at x 64, 652 (y 144, h 416) plus a full-width strip at y 584, h 72.
+
+## 2026-12-01 - S07
+- Wrote pages/07.json (two_by_two_grid): title, columns Meet in the middle (Unit II) and Branch and bound (Unit IV), top row idea cards, bottom row cost cards (542 billion, 13.4 million in 56pt green), footer.
+- Files: presentation/pages/07.json, presentation/progress.txt
+- Learnings: two_by_two_grid fits as w 564 at x 64, 652, rows y 144 h 248 and y 416 h 240. A 516 px box holds a 56pt value of ~12 characters.
