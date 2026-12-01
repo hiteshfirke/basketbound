@@ -1,3 +1,5 @@
 cpp/build/
 .DS_Store
 .claude/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
