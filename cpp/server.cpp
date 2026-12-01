@@ -9,6 +9,7 @@
 //   GET  /api/benchmark  solver running times by catalogue size and budget (computed once)
 //   POST /api/subset-sum {numbers[], target} -> subset sum decided via the BasketBound reduction
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <fstream>
 #include <functional>
@@ -101,6 +102,21 @@ double bounded(const json& j, const char* field, double lo, double hi) {
     return v;
 }
 
+// Like bounded, but the value must be a whole number: 2000.5 is rejected, not truncated.
+int whole(const json& j, const char* field, int lo, int hi) {
+    double v = bounded(j, field, lo, hi);
+    if (v != std::floor(v)) throw std::invalid_argument(std::string(field) + " must be a whole number");
+    return static_cast<int>(v);
+}
+
+// Reads an optional true/false "enabled" flag from one entry of an items or platforms list.
+bool enabled(const json& entry, const char* list) {
+    if (!entry.is_object()) throw std::invalid_argument(std::string(list) + " entries must be objects");
+    if (!entry.contains("enabled")) return true;
+    if (!entry["enabled"].is_boolean()) throw std::invalid_argument(std::string(list) + " enabled must be true or false");
+    return entry["enabled"].get<bool>();
+}
+
 Nutrients six_numbers(const json& body, const char* field, double lo, double hi, double fallback) {
     Nutrients out;
     out.fill(fallback);
@@ -115,6 +131,27 @@ Nutrients six_numbers(const json& body, const char* field, double lo, double hi,
                                         " and " + std::to_string((long)hi));
     }
     return out;
+}
+
+// Runs one API handler: bad input becomes a 400 with its message, anything else a generic 500
+// (the details go to stderr, not to the browser).
+void respond(httplib::Response& res, const std::function<json()>& handler) {
+    auto fail = [&](int status, const std::string& message) {
+        res.status = status;
+        res.set_content(json{{"error", message}}.dump(), "application/json");
+    };
+    try {
+        res.set_content(handler().dump(), "application/json");
+    } catch (const json::parse_error&) {
+        fail(400, "request body must be valid JSON");
+    } catch (const json::type_error&) {
+        fail(400, "request fields have the wrong type");
+    } catch (const std::invalid_argument& e) {
+        fail(400, e.what());
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "internal error: %s\n", e.what());
+        fail(500, "internal error");
+    }
 }
 
 // Prices the optimal basket on each enabled app (ride-app style) and finds the cheapest split
@@ -174,7 +211,8 @@ json compare_apps(const Catalogue& cat, const std::vector<Item>& items, const st
 }
 
 json solve(const Catalogue& cat, const json& body) {
-    int budget = static_cast<int>(bounded(body, "budget", 1, 50000));
+    if (!body.is_object()) throw std::invalid_argument("request body must be a JSON object");
+    int budget = whole(body, "budget", 1, 50000);
     Nutrients pct = six_numbers(body, "min_pct", 0, 1000, 0);
     Nutrients weights = six_numbers(body, "weights", 0, 100, 1);
     Mins mins = monthly_minimums(pct);
@@ -189,9 +227,9 @@ json solve(const Catalogue& cat, const json& body) {
         Item it = cat.items[i];
         if (!overrides.empty()) {
             const json& o = overrides[i];
-            if (!o.value("enabled", true)) continue;
-            it.price = static_cast<int>(bounded(o, "price", 1, 100000));
-            it.max_qty = static_cast<int>(bounded(o, "max_qty", 0, 100));
+            if (!enabled(o, "items")) continue;
+            it.price = whole(o, "price", 1, 100000);
+            it.max_qty = whole(o, "max_qty", 0, 100);
         }
         if (it.max_qty == 0) continue;
         it.value = item_value(it.nutrients, weights);
@@ -203,9 +241,10 @@ json solve(const Catalogue& cat, const json& body) {
     // Which grocery apps to compare (all by default).
     std::vector<int> apps;  // indices into cat.apps.platforms
     const json app_edits = body.value("platforms", json::array());
-    if (!app_edits.is_array()) throw std::invalid_argument("platforms must be a list");
+    if (!app_edits.is_array() || app_edits.size() > cat.apps.platforms.size())
+        throw std::invalid_argument("platforms must list at most one entry per app");
     for (size_t p = 0; p < cat.apps.platforms.size(); ++p)
-        if (p >= app_edits.size() || app_edits[p].value("enabled", true)) apps.push_back(static_cast<int>(p));
+        if (p >= app_edits.size() || enabled(app_edits[p], "platforms")) apps.push_back(static_cast<int>(p));
 
     struct Run {
         const char* id;
@@ -305,25 +344,18 @@ int main(int argc, char** argv) {
         res.set_content(catalogue, "application/json");
     });
     svr.Post("/api/solve", [&](const httplib::Request& req, httplib::Response& res) {
-        try {
-            res.set_content(solve(cat, json::parse(req.body)).dump(), "application/json");
-        } catch (const json::exception&) {
-            res.status = 400;
-            res.set_content(json{{"error", "request body must be valid JSON"}}.dump(), "application/json");
-        } catch (const std::invalid_argument& e) {
-            res.status = 400;
-            res.set_content(json{{"error", e.what()}}.dump(), "application/json");
-        }
+        respond(res, [&] { return solve(cat, json::parse(req.body)); });
     });
 
     // Benchmarks take a few seconds, so run them once on first request and reuse the result.
     std::once_flag bench_once;
-    std::string bench;
+    json bench;
     // Unit VI: decide subset sum through the reduction to BasketBound.
     svr.Post("/api/subset-sum", [&](const httplib::Request& req, httplib::Response& res) {
-        try {
+        respond(res, [&] {
             json body = json::parse(req.body);
-            int target = static_cast<int>(bounded(body, "target", 0, 100000));
+            if (!body.is_object()) throw std::invalid_argument("request body must be a JSON object");
+            int target = whole(body, "target", 0, 100000);
             if (!body.contains("numbers") || !body["numbers"].is_array() || body["numbers"].empty() || body["numbers"].size() > 40)
                 throw std::invalid_argument("numbers must list 1 to 40 positive whole numbers");
             std::vector<int> numbers;
@@ -338,24 +370,19 @@ int main(int argc, char** argv) {
             json out = {{"found", subset.has_value()}, {"ms", ms}, {"subset", json::array()}};
             if (subset)
                 for (int i : *subset) out["subset"].push_back(numbers[i]);
-            res.set_content(out.dump(), "application/json");
-        } catch (const json::exception&) {
-            res.status = 400;
-            res.set_content(json{{"error", "request body must be valid JSON"}}.dump(), "application/json");
-        } catch (const std::invalid_argument& e) {
-            res.status = 400;
-            res.set_content(json{{"error", e.what()}}.dump(), "application/json");
-        }
+            return out;
+        });
     });
 
     svr.Get("/api/benchmark", [&](const httplib::Request&, httplib::Response& res) {
-        std::call_once(bench_once, [&] {
-            Benchmark b = run_benchmark(cat.items);
-            bench = json{{"sizes", b.sizes}, {"by_items", series_json(b.ms_by_items)}, {"budgets", b.budgets},
-                         {"by_budget", series_json(b.ms_by_budget)}, {"greedy_pct", b.greedy_pct}}
-                        .dump();
+        respond(res, [&] {
+            std::call_once(bench_once, [&] {
+                Benchmark b = run_benchmark(cat.items);
+                bench = json{{"sizes", b.sizes}, {"by_items", series_json(b.ms_by_items)}, {"budgets", b.budgets},
+                             {"by_budget", series_json(b.ms_by_budget)}, {"greedy_pct", b.greedy_pct}};
+            });
+            return bench;
         });
-        res.set_content(bench, "application/json");
     });
 
     std::printf("BasketBound running at http://localhost:%d\n", port);

@@ -20,6 +20,10 @@ $(BUILD):
 test: $(BUILD)/tests
 	./$(BUILD)/tests
 
+# Starts the server on a free port and checks every endpoint's JSON contract.
+api-test: $(BUILD)/server
+	python3 ../tests/api_smoke.py
+
 # Rebuild data/items.csv after editing data/prices.csv.
 data: $(BUILD)/build_items
 	./$(BUILD)/build_items $(DATA)
@@ -30,4 +34,4 @@ run: $(BUILD)/server
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all test data run clean
+.PHONY: all test api-test data run clean
