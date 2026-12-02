@@ -1,20 +1,24 @@
 {
- "title": "Real data, not toy numbers",
- "type": "data",
- "layout": "kpi_cards_row",
+ "title": "Our solution: plan, basket, where to buy",
+ "type": "content",
+ "layout": "three_column_cards",
  "background": "#F5F6F8",
  "elements": [
   {
    "type": "text",
    "x": 64,
-   "y": 48,
+   "y": 46,
    "w": 1152,
-   "h": 72,
+   "h": 64,
+   "valign": "top",
    "paragraphs": [
     {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Real data, not toy numbers",
+       "text": "Our solution: plan, basket, where to buy",
        "sizePt": 36,
        "bold": true,
        "color": "#111827",
@@ -28,9 +32,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 64,
-   "y": 152,
-   "w": 270,
-   "h": 408,
+   "y": 128,
+   "w": 368,
+   "h": 300,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -39,17 +43,20 @@
   },
   {
    "type": "text",
-   "x": 80,
-   "y": 184,
-   "w": 238,
-   "h": 136,
+   "x": 88,
+   "y": 150,
+   "w": 320,
+   "h": 80,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "30",
-       "sizePt": 72,
+       "text": "1",
+       "sizePt": 48,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -60,17 +67,20 @@
   },
   {
    "type": "text",
-   "x": 80,
-   "y": 328,
-   "w": 238,
-   "h": 48,
+   "x": 88,
+   "y": 236,
+   "w": 320,
+   "h": 40,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "foods",
-       "sizePt": 24,
+       "text": "Plan",
+       "sizePt": 22,
        "bold": true,
        "color": "#111827",
        "font": "Inter"
@@ -81,17 +91,21 @@
   },
   {
    "type": "text",
-   "x": 80,
-   "y": 384,
-   "w": 238,
-   "h": 160,
+   "x": 88,
+   "y": 284,
+   "w": 320,
+   "h": 130,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "DoCA all-India average prices 21 Oct 2026 + JioMart Mumbai 400001",
+       "text": "Pick a monthly budget, a nutrition priority (balanced, protein, iron and calcium, or vitamins) and the foods you eat",
        "sizePt": 16,
+       "bold": false,
        "color": "#4B5563",
        "font": "Inter"
       }
@@ -102,10 +116,10 @@
   {
    "type": "shape",
    "shape": "roundRect",
-   "x": 358,
-   "y": 152,
-   "w": 270,
-   "h": 408,
+   "x": 456,
+   "y": 128,
+   "w": 368,
+   "h": 300,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -114,29 +128,20 @@
   },
   {
    "type": "text",
-   "x": 374,
-   "y": 176,
-   "w": 238,
-   "h": 200,
+   "x": 480,
+   "y": 150,
+   "w": 320,
+   "h": 80,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "IFCT",
-       "sizePt": 24,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "runs": [
-      {
-       "text": "2017",
-       "sizePt": 64,
+       "text": "2",
+       "sizePt": 48,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -147,17 +152,45 @@
   },
   {
    "type": "text",
-   "x": 374,
-   "y": 384,
-   "w": 238,
-   "h": 160,
+   "x": 480,
+   "y": 236,
+   "w": 320,
+   "h": 40,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "National Institute of Nutrition composition tables, scaled to each pack",
+       "text": "Basket",
+       "sizePt": 22,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 480,
+   "y": 284,
+   "w": 320,
+   "h": 130,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "An exact integer program chooses how many packs of each food: the most nutrition, every target met, within budget",
        "sizePt": 16,
+       "bold": false,
        "color": "#4B5563",
        "font": "Inter"
       }
@@ -168,10 +201,10 @@
   {
    "type": "shape",
    "shape": "roundRect",
-   "x": 652,
-   "y": 152,
-   "w": 270,
-   "h": 408,
+   "x": 848,
+   "y": 128,
+   "w": 368,
+   "h": 300,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -180,17 +213,20 @@
   },
   {
    "type": "text",
-   "x": 668,
-   "y": 184,
-   "w": 238,
-   "h": 136,
+   "x": 872,
+   "y": 150,
+   "w": 320,
+   "h": 80,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "86",
-       "sizePt": 72,
+       "text": "3",
+       "sizePt": 48,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -201,17 +237,20 @@
   },
   {
    "type": "text",
-   "x": 668,
-   "y": 328,
-   "w": 238,
-   "h": 48,
+   "x": 872,
+   "y": 236,
+   "w": 320,
+   "h": 40,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "of 90",
-       "sizePt": 24,
+       "text": "Where to buy",
+       "sizePt": 22,
        "bold": true,
        "color": "#111827",
        "font": "Inter"
@@ -222,126 +261,21 @@
   },
   {
    "type": "text",
-   "x": 668,
-   "y": 384,
-   "w": 238,
-   "h": 160,
+   "x": 872,
+   "y": 284,
+   "w": 320,
+   "h": 130,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Blinkit, Zepto and Instamart prices read from the apps, 24 Oct 2026",
+       "text": "The basket priced on Blinkit, Zepto and Instamart with delivery fees, and the cheapest way to split the order",
        "sizePt": 16,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 946,
-   "y": 152,
-   "w": 270,
-   "h": 408,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 962,
-   "y": 184,
-   "w": 238,
-   "h": 136,
-   "paragraphs": [
-    {
-     "align": "center",
-     "runs": [
-      {
-       "text": "6",
-       "sizePt": 72,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 962,
-   "y": 328,
-   "w": 238,
-   "h": 48,
-   "paragraphs": [
-    {
-     "align": "center",
-     "runs": [
-      {
-       "text": "targets",
-       "sizePt": 24,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 962,
-   "y": 384,
-   "w": 238,
-   "h": 168,
-   "paragraphs": [
-    {
-     "align": "center",
-     "spaceAfterPt": 6,
-     "runs": [
-      {
-       "text": "ICMR-NIN 2020 RDA × 30 days:",
-       "sizePt": 16,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "runs": [
-      {
-       "text": "protein 1,620 g",
-       "sizePt": 16,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "runs": [
-      {
-       "text": "calcium 30,000 mg",
-       "sizePt": 16,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "runs": [
-      {
-       "text": "vitamin C 2,400 mg",
-       "sizePt": 16,
+       "bold": false,
        "color": "#4B5563",
        "font": "Inter"
       }
@@ -353,19 +287,60 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 64,
-   "y": 584,
+   "y": 456,
    "w": 1152,
-   "h": 64,
+   "h": 140,
    "fill": "#E7F5EC",
-   "valign": "middle",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 476,
+   "w": 1104,
+   "h": 116,
+   "valign": "top",
    "paragraphs": [
     {
-     "align": "center",
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Every price and nutrient is traceable to its source file.",
-       "sizePt": 18,
+       "text": "Result: ",
+       "sizePt": 16,
        "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      },
+      {
+       "text": "₹1,991 of ₹2,000 buys a basket that meets all 6 targets, in about 50 ms; the best split costs ₹2,240 delivered",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Real data: ",
+       "sizePt": 16,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      },
+      {
+       "text": "30 foods priced from DoCA and JioMart, IFCT 2017 nutrients, ICMR-NIN 2020 targets, 86 of 90 app prices read from the apps",
+       "sizePt": 16,
+       "bold": false,
        "color": "#111827",
        "font": "Inter"
       }
@@ -379,12 +354,17 @@
    "y": 680,
    "w": 600,
    "h": 24,
+   "valign": "top",
    "paragraphs": [
     {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
      "runs": [
       {
        "text": "BasketBound · DAA project",
        "sizePt": 12,
+       "bold": false,
        "color": "#4B5563",
        "font": "Inter"
       }
@@ -424,7 +404,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "02 · THE DATA",
+       "text": "02 · OUR SOLUTION",
        "sizePt": 12,
        "bold": true,
        "color": "#087A33",

@@ -20,7 +20,7 @@ LINKS = {"github.com/hiteshfirke/basketbound": "https://github.com/hiteshfirke/b
 NOTES = [
     "Introduce the team and the question: with a fixed monthly grocery budget, which foods and how many packs give the most nutrition while meeting every nutrient target?",
     "₹1,991 is the best basket at ₹2,000: 54 packs that meet all six targets. The formula on the right is the integer program every exact method solves. It is a bounded knapsack with covering constraints, which makes it NP-hard.",
-    "All data is real and traceable: government and JioMart prices, IFCT 2017 nutrients, and 86 of 90 prices read from Blinkit, Zepto and Instamart. Targets are ICMR-NIN 2020 RDA times 30 days.",
+    "Our solution in three steps. Plan: the shopper sets a budget, a priority and the foods they eat. Basket: an exact integer program picks the packs, with every target met. Where to buy: the basket is priced on three apps and split the cheapest way. It all runs on real, traceable data.",
     "Four algorithms from the syllabus. Greedy and DP are fast but ignore the minimums. Meet in the middle and branch and bound respect them, but one runs out of memory on 30 foods and the other needs 13.4 million nodes.",
     "The exact reference: our own simplex inside branch and bound proves the optimum in 1,951 nodes. Then NP-hardness: subset sum reduces to BasketBound in linear time, and the demo in the app shows it live.",
     "Every exact method agrees on ₹1,991. Greedy and DP look better than 100% only because they break calcium and vitamin A. Branch and bound gets there too, but with millions of nodes against 1,951.",

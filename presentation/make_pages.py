@@ -2,7 +2,7 @@
 
     python3 presentation/make_pages.py
 
-Slide 3 is the story loop's "Real data" page; the rest are written here with shared helpers
+Pages are written here with shared helpers
 so section labels, titles, cards, footers and the progress bar line up across the deck. The
 bar sits in the same place on every slide, so morph transitions (polish.py) animate it.
 """
@@ -118,10 +118,20 @@ def problem():
     ])
 
 
-def data():
-    spec = json.loads(loop_page("04"))
-    spec["elements"] += chrome(3, "02 · The data")
-    (PAGES / "03.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+def solution():
+    steps = [("1", "Plan", "Pick a monthly budget, a nutrition priority (balanced, protein, iron and calcium, or vitamins) and the foods you eat"),
+             ("2", "Basket", "An exact integer program chooses how many packs of each food: the most nutrition, every target met, within budget"),
+             ("3", "Where to buy", "The basket priced on Blinkit, Zepto and Instamart with delivery fees, and the cheapest way to split the order")]
+    els = [title("Our solution: plan, basket, where to buy")]
+    for i, (num, name, body) in enumerate(steps):
+        x = 64 + i * 392
+        els += [card(x, 128, 368, 300), text(x + 24, 150, 320, 80, [run(num, 48, True, GREEN)]),
+                text(x + 24, 236, 320, 40, [run(name, 22, True)]), text(x + 24, 284, 320, 130, [run(body, 16, color=GREY)])]
+    els += [card(64, 456, 1152, 140, TINT),
+            text(88, 476, 1104, 116, [[run("Result: ", 16, True, GREEN), run("₹1,991 of ₹2,000 buys a basket that meets all 6 targets, in about 50 ms; the best split costs ₹2,240 delivered", 16)],
+                                      [run("Real data: ", 16, True, GREEN), run("30 foods priced from DoCA and JioMart, IFCT 2017 nutrients, ICMR-NIN 2020 targets, 86 of 90 app prices read from the apps", 16)]]),
+            FOOTER, *chrome(3, "02 · Our solution")]
+    page(3, "Our solution: plan, basket, where to buy", "content", "three_column_cards", els)
 
 
 def algorithms():
@@ -257,7 +267,7 @@ def thank_you():
 if __name__ == "__main__":
     cover()
     problem()
-    data()
+    solution()
     algorithms()
     integer_program()
     results()

@@ -17,10 +17,10 @@
       "image_queries": []
     },
     {
-      "title": "Real data, not toy numbers",
-      "type": "data",
-      "layout": "kpi_cards_row",
-      "brief": "Four KPI cards: 30 foods (DoCA + JioMart Mumbai 400001), IFCT 2017, 86 of 90 app prices from Blinkit/Zepto/Instamart, 6 targets from ICMR-NIN 2020 RDA × 30 days.",
+      "title": "Our solution: plan, basket, where to buy",
+      "type": "content",
+      "layout": "three_column_cards",
+      "brief": "Three step cards: Plan (budget, priority, foods), Basket (exact integer program, every target met), Where to buy (three apps, cheapest split). Tint strip: result ₹1,991 of ₹2,000, about 50 ms, split ₹2,240; real data sources.",
       "image_queries": []
     },
     {
