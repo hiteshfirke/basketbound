@@ -1,27 +1,27 @@
 {
- "title": "All six DAA units, tested end to end",
- "type": "content",
- "layout": "three_column_cards",
- "background": "#F5F6F8",
+ "title": "Thank you. Questions?",
+ "type": "closing",
+ "layout": "closing_thank_you",
+ "background": "#087A33",
  "elements": [
   {
    "type": "text",
    "x": 64,
-   "y": 46,
+   "y": 136,
    "w": 1152,
-   "h": 64,
+   "h": 122,
    "valign": "top",
    "paragraphs": [
     {
-     "align": "left",
+     "align": "center",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "All six DAA units, tested end to end",
-       "sizePt": 36,
+       "text": "Thank you",
+       "sizePt": 66,
        "bold": true,
-       "color": "#111827",
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
@@ -29,426 +29,23 @@
    ]
   },
   {
-   "type": "shape",
-   "shape": "roundRect",
+   "type": "text",
    "x": 64,
-   "y": 128,
-   "w": 368,
-   "h": 156,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 144,
-   "w": 328,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Unit I",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 180,
-   "w": 328,
-   "h": 96,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Complexity · binary search · BFS for the min cut",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 456,
-   "y": 128,
-   "w": 368,
-   "h": 156,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 476,
-   "y": 144,
-   "w": 328,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Unit II",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 476,
-   "y": 180,
-   "w": 328,
-   "h": 96,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Merge sort · randomized quicksort · meet in the middle · app subsets",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 848,
-   "y": 128,
-   "w": 368,
-   "h": 156,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 868,
-   "y": 144,
-   "w": 328,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Unit III",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 868,
-   "y": 180,
-   "w": 328,
-   "h": 96,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Bounded-knapsack DP · the extras basket",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 64,
-   "y": 300,
-   "w": 368,
-   "h": 156,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 316,
-   "w": 328,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Unit IV",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 352,
-   "w": 328,
-   "h": 96,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Fractional greedy · branch and bound",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 456,
-   "y": 300,
-   "w": 368,
-   "h": 156,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 476,
-   "y": 316,
-   "w": 328,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Unit V",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 476,
-   "y": 352,
-   "w": 328,
-   "h": 96,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Min-cost max-flow and min cut across grocery apps",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 848,
-   "y": 300,
-   "w": 368,
-   "h": 156,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 868,
-   "y": 316,
-   "w": 328,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Unit VI",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 868,
-   "y": 352,
-   "w": 328,
-   "h": 96,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Own simplex + integer programs · subset sum reduces to BasketBound (NP-hard)",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 64,
-   "y": 484,
-   "w": 368,
-   "h": 156,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 500,
-   "w": 328,
-   "h": 70,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "21",
-       "sizePt": 40,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 574,
-   "w": 328,
+   "y": 266,
+   "w": 1152,
    "h": 56,
    "valign": "top",
    "paragraphs": [
     {
-     "align": "left",
+     "align": "center",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "test groups; exact solvers vs brute force",
-       "sizePt": 15,
+       "text": "Questions?",
+       "sizePt": 30,
        "bold": false,
-       "color": "#111827",
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
@@ -457,120 +54,31 @@
   },
   {
    "type": "shape",
-   "shape": "roundRect",
-   "x": 456,
-   "y": 484,
-   "w": 368,
-   "h": 156,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
+   "shape": "rect",
+   "x": 592,
+   "y": 340,
+   "w": 96,
+   "h": 4,
+   "fill": "#FFFFFF"
   },
   {
    "type": "text",
-   "x": 476,
-   "y": 500,
-   "w": 328,
-   "h": 70,
+   "x": 64,
+   "y": 372,
+   "w": 1152,
+   "h": 40,
    "valign": "top",
    "paragraphs": [
     {
-     "align": "left",
+     "align": "center",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "13",
-       "sizePt": 40,
+       "text": "github.com/hiteshfirke/basketbound",
+       "sizePt": 20,
        "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 476,
-   "y": 574,
-   "w": 328,
-   "h": 56,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "bad-input checks on the web API",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 848,
-   "y": 484,
-   "w": 368,
-   "h": 156,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 868,
-   "y": 500,
-   "w": 328,
-   "h": 70,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "50 ms",
-       "sizePt": 40,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 868,
-   "y": 574,
-   "w": 328,
-   "h": 56,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "per basket in the web app (integer program)",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#111827",
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
@@ -580,21 +88,59 @@
   {
    "type": "text",
    "x": 64,
-   "y": 680,
-   "w": 600,
-   "h": 24,
+   "y": 416,
+   "w": 1152,
+   "h": 36,
    "valign": "top",
    "paragraphs": [
     {
-     "align": "left",
+     "align": "center",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "BasketBound · DAA project",
-       "sizePt": 12,
+       "text": "Live demo: make run, then open localhost:8080",
+       "sizePt": 18,
        "bold": false,
-       "color": "#4B5563",
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 64,
+   "y": 470,
+   "w": 1152,
+   "h": 80,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "20 – Hitesh Firke · 68 – Laxmikant Kadam · 73 – Aayush Kore · 75 – Rajat Kumar · Division E",
+       "sizePt": 18,
+       "bold": false,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Guide: Prof. Vijayendra Gaikwad · Vishwakarma Institute of Technology",
+       "sizePt": 18,
+       "bold": false,
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
@@ -608,64 +154,16 @@
    "y": 714,
    "w": 1280,
    "h": 6,
-   "fill": "#E5E7EB"
+   "fill": "#087A33"
   },
   {
    "type": "shape",
    "shape": "rect",
    "x": 0,
    "y": 714,
-   "w": 1152,
+   "w": 1280,
    "h": 6,
-   "fill": "#087A33"
-  },
-  {
-   "type": "text",
-   "x": 64,
-   "y": 18,
-   "w": 600,
-   "h": 24,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "08 · SYLLABUS AND QUALITY",
-       "sizePt": 12,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 1096,
-   "y": 680,
-   "w": 120,
-   "h": 24,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "right",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "9 / 10",
-       "sizePt": 12,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
+   "fill": "#FFFFFF"
   }
  ]
 }

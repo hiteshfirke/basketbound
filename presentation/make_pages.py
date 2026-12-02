@@ -45,7 +45,7 @@ def title(t):
 
 
 FOOTER = text(64, 680, 600, 24, [run("BasketBound · DAA project", 12, color=GREY)])
-TOTAL = 10
+TOTAL = 9
 
 
 def chrome(n, section, dark=False):
@@ -65,7 +65,7 @@ def page(n, title_, type_, layout, elements, background=PAGE):
 
 
 # Pixel sizes of the 2x screenshots (Playwright, page zoomed to 200%), for their aspect ratios.
-SHOTS = {"hi-compare.png": (2144, 1310), "hi-subset.png": (1053, 768), "hi-nutrition.png": (845, 1692), "hi-split.png": (1232, 876)}
+SHOTS = {"hi-compare.png": (2144, 1310), "hi-nutrition.png": (845, 1692), "hi-split.png": (1232, 876)}
 
 
 def screenshot(name, x, y, w):
@@ -218,33 +218,6 @@ def algorithms():
     page(4, "Four algorithms, one basket problem", "data", "two_by_two_grid", els)
 
 
-def integer_program():
-    x, y = 64, 128
-    steps = ["LP relaxation", "Branch on a fractional x_i", "Bound and prune", "Proven optimum"]
-    flow = [shape("chevron", x + 24 + i * 138, y + 92, 144, 64, GREEN if i == 3 else TINT, label=s, color=WHITE if i == 3 else INK, bold=i == 3)
-            for i, s in enumerate(steps)]
-    x2, y2 = 64, 384
-    boxes = [(["Subset sum", "3, 34, 4, 12, 5, 2", "target 9"], TINT, INK), (["BasketBound", "price = score", "budget = 9"], TINT, INK),
-             (["Best score = 9", "4 + 5 = 9: yes"], GREEN, WHITE)]
-    reduction = []
-    for i, (label, fill, color) in enumerate(boxes):
-        reduction.append(shape("rect", x2 + 24 + i * 196, y2 + 84, 160, 96, fill, GREEN, label=label, color=color, bold=True))
-        if i < 2:
-            reduction.append(arrow(x2 + 190 + i * 196, y2 + 120, 28, 24))
-    page(5, "The exact reference and why it is hard", "content", "left_text_right_image", [
-        title("The exact reference and why it is hard"),
-        card(x, y, 600, 236), text(x + 24, y + 14, 552, 64, [[run("Unit VI · Integer program", 14, True, GREEN)], [run("Own simplex + branch and bound", 22, True)]]),
-        *flow,
-        text(x + 24, y + 194, 552, 30, [run("Optimum at ₹2,000 proven in 1,951 nodes", 16, True, GREEN)]),
-        card(x2, y2, 600, 236), text(x2 + 24, y2 + 14, 552, 64, [[run("Unit VI · NP-hardness", 14, True, GREEN)], [run("Subset sum reduces to BasketBound", 22, True)]]),
-        *reduction,
-        text(x2 + 24, y2 + 194, 552, 30, [run("Built in O(n), so BasketBound is NP-hard", 16, True, GREEN)]),
-        *screenshot("hi-subset.png", 716, 152, 488),
-        text(704, 540, 512, 30, [run("The same reduction, live in the Algorithm lab", 15, color=GREY)]),
-        FOOTER, *chrome(5, "04 · Exact answer + NP-hardness"),
-    ])
-
-
 def results():
     rows = [("Greedy", 107.2, AMBER), ("DP", 107.8, AMBER), ("Branch and bound", 100, GREEN), ("Integer program", 100, GREEN)]
     els = [title("Results: one optimum, and who gets close"),
@@ -263,13 +236,13 @@ def results():
     els += [text(824, 488, 368, 24, [run("amber: breaks a nutrient minimum", 14, color=GREY)]),
             text(824, 524, 368, 50, [[run("Nodes searched: ", 14, True), run("branch and bound 13,434,600, integer program 1,951", 14)]]),
             text(824, 584, 368, 50, [run("Binding: calcium 100%, vitamin A 101% · at ₹5,000 greedy is within 0.002%", 14, color=GREY)]),
-            FOOTER, *chrome(6, "05 · Results")]
-    page(6, "Results: one optimum, and who gets close", "data", "chart_with_insight", els)
+            FOOTER, *chrome(5, "04 · Results")]
+    page(5, "Results: one optimum, and who gets close", "data", "chart_with_insight", els)
 
 
 def two_baskets():
     px = 752 / 2000  # bar width per rupee
-    page(7, "Essentials first, then extras", "content", "hero_big_number", [
+    page(6, "Essentials first, then extras", "content", "hero_big_number", [
         title("Essentials first, then extras"),
         text(64, 128, 780, 132, [run("₹1,415", 72, True, GREEN)]),
         text(64, 262, 780, 32, [run("the least money that reaches every nutrient target: Basket 1", 18, color=GREY)]),
@@ -287,7 +260,7 @@ def two_baskets():
         text(280, 534, 300, 22, [run("no: one basket (₹1,415 to ₹1,420)", 14, color=GREY)], "center"),
         text(88, 574, 752, 50, [run("Trade-off: one optimised basket gives 8.3% more nutrition at ₹2,000 and 0.8% more at ₹5,000", 15)]),
         *screenshot("hi-nutrition.png", 944, 136, 256),
-        FOOTER, *chrome(7, "06 · Our extension"),
+        FOOTER, *chrome(6, "05 · Our extension"),
     ])
 
 
@@ -315,8 +288,8 @@ def where_to_buy():
         if i < 2:
             els.append(arrow(430 + i * 384, 484, 36, 24))
     els += [text(88, 566, 1104, 60, [run("Delivery included (free above ₹99) · prices from October 2026, Mumbai · no single app has every food, so a single-app total is a smaller order", 14, color=GREY)]),
-            FOOTER, *chrome(8, "07 · Where to buy")]
-    page(8, "Where to buy: Blinkit, Zepto, Instamart", "data", "kpi_cards_row", els)
+            FOOTER, *chrome(7, "06 · Where to buy")]
+    page(7, "Where to buy: Blinkit, Zepto, Instamart", "data", "kpi_cards_row", els)
 
 
 def syllabus_and_tests():
@@ -331,13 +304,13 @@ def syllabus_and_tests():
     for i, (num, label) in enumerate(stats):
         x = 64 + i * 392
         els += [card(x, 484, 368, 156, TINT), text(x + 20, 500, 328, 70, [run(num, 40, True, GREEN)]), text(x + 20, 574, 328, 56, [run(label, 15)])]
-    els += [FOOTER, *chrome(9, "08 · Syllabus and quality")]
-    page(9, "All six DAA units, tested end to end", "content", "three_column_cards", els)
+    els += [FOOTER, *chrome(8, "07 · Syllabus and quality")]
+    page(8, "All six DAA units, tested end to end", "content", "three_column_cards", els)
 
 
 def thank_you():
     # One text box per line, so polish.py can put a link on the GitHub and demo lines alone.
-    page(10, "Thank you. Questions?", "closing", "closing_thank_you", [
+    page(9, "Thank you. Questions?", "closing", "closing_thank_you", [
         text(64, 136, 1152, 122, [run("Thank you", 66, True, WHITE)], "center"),
         text(64, 266, 1152, 56, [run("Questions?", 30, color=WHITE)], "center"),
         {"type": "shape", "shape": "rect", "x": 592, "y": 340, "w": 96, "h": 4, "fill": WHITE},
@@ -345,7 +318,7 @@ def thank_you():
         text(64, 416, 1152, 36, [run("Live demo: make run, then open localhost:8080", 18, color=WHITE)], "center"),
         text(64, 470, 1152, 80, [[run("20 – Hitesh Firke · 68 – Laxmikant Kadam · 73 – Aayush Kore · 75 – Rajat Kumar · Division E", 18, color=WHITE)],
                                  [run("Guide: Prof. Vijayendra Gaikwad · Vishwakarma Institute of Technology", 18, color=WHITE)]], "center"),
-        *chrome(10, None, dark=True),
+        *chrome(9, None, dark=True),
     ], background=GREEN)
 
 
@@ -354,10 +327,9 @@ if __name__ == "__main__":
     problem()
     solution()
     algorithms()
-    integer_program()
     results()
     two_baskets()
     where_to_buy()
     syllabus_and_tests()
     thank_you()
-    print("wrote pages 01-10")
+    print("wrote pages 01-09")

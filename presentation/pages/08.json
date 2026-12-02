@@ -1,7 +1,7 @@
 {
- "title": "Where to buy: Blinkit, Zepto, Instamart",
- "type": "data",
- "layout": "kpi_cards_row",
+ "title": "All six DAA units, tested end to end",
+ "type": "content",
+ "layout": "three_column_cards",
  "background": "#F5F6F8",
  "elements": [
   {
@@ -18,7 +18,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Where to buy: Blinkit, Zepto, Instamart",
+       "text": "All six DAA units, tested end to end",
        "sizePt": 36,
        "bold": true,
        "color": "#111827",
@@ -33,8 +33,8 @@
    "shape": "roundRect",
    "x": 64,
    "y": 128,
-   "w": 264,
-   "h": 184,
+   "w": 368,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -45,7 +45,7 @@
    "type": "text",
    "x": 84,
    "y": 144,
-   "w": 224,
+   "w": 328,
    "h": 30,
    "valign": "top",
    "paragraphs": [
@@ -55,262 +55,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Blinkit",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 180,
-   "w": 224,
-   "h": 70,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "₹2,397",
-       "sizePt": 40,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 84,
-   "y": 254,
-   "w": 224,
-   "h": 50,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "short of amaranth leaves",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 352,
-   "y": 128,
-   "w": 264,
-   "h": 184,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 372,
-   "y": 144,
-   "w": 224,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Zepto",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 372,
-   "y": 180,
-   "w": 224,
-   "h": 70,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "₹2,115",
-       "sizePt": 40,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 372,
-   "y": 254,
-   "w": 224,
-   "h": 50,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "short of amla",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 640,
-   "y": 128,
-   "w": 264,
-   "h": 184,
-   "fill": "#FFFFFF",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 660,
-   "y": 144,
-   "w": 224,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Instamart",
-       "sizePt": 20,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 660,
-   "y": 180,
-   "w": 224,
-   "h": 70,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "₹1,982",
-       "sizePt": 40,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 660,
-   "y": 254,
-   "w": 224,
-   "h": 50,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "short of soya bean and amla",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "roundRect",
-   "x": 928,
-   "y": 128,
-   "w": 288,
-   "h": 184,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#E5E7EB",
-    "widthPt": 1
-   }
-  },
-  {
-   "type": "text",
-   "x": 948,
-   "y": 144,
-   "w": 248,
-   "h": 30,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "left",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "Best split",
+       "text": "Unit I",
        "sizePt": 20,
        "bold": true,
        "color": "#087A33",
@@ -322,10 +67,10 @@
   },
   {
    "type": "text",
-   "x": 948,
+   "x": 84,
    "y": 180,
-   "w": 248,
-   "h": 70,
+   "w": 328,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -334,8 +79,45 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "₹2,240",
-       "sizePt": 40,
+       "text": "Complexity · binary search · BFS for the min cut",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 456,
+   "y": 128,
+   "w": 368,
+   "h": 156,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 144,
+   "w": 328,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit II",
+       "sizePt": 20,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -346,10 +128,10 @@
   },
   {
    "type": "text",
-   "x": 948,
-   "y": 254,
-   "w": 248,
-   "h": 50,
+   "x": 476,
+   "y": 180,
+   "w": 328,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -358,8 +140,69 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "every pack, on all three apps",
-       "sizePt": 15,
+       "text": "Merge sort · randomized quicksort · meet in the middle · app subsets",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 848,
+   "y": 128,
+   "w": 368,
+   "h": 156,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 144,
+   "w": 328,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit III",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 180,
+   "w": 328,
+   "h": 96,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Bounded-knapsack DP · the extras basket",
+       "sizePt": 16,
        "bold": false,
        "color": "#111827",
        "font": "Inter"
@@ -372,9 +215,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 64,
-   "y": 336,
-   "w": 1152,
-   "h": 312,
+   "y": 300,
+   "w": 368,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -383,10 +226,10 @@
   },
   {
    "type": "text",
-   "x": 88,
-   "y": 352,
-   "w": 1104,
-   "h": 22,
+   "x": 84,
+   "y": 316,
+   "w": 328,
+   "h": 30,
    "valign": "top",
    "paragraphs": [
     {
@@ -395,227 +238,10 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "The best split: what each app delivers",
-       "sizePt": 14,
+       "text": "Unit IV",
+       "sizePt": 20,
        "bold": true,
        "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 88,
-   "y": 382,
-   "w": 657,
-   "h": 44,
-   "fill": "#087A33",
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Blinkit ₹1,333",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#FFFFFF",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 745,
-   "y": 382,
-   "w": 115,
-   "h": 44,
-   "fill": "#F59E0B",
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Zepto ₹234",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 860,
-   "y": 382,
-   "w": 332,
-   "h": 44,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Instamart ₹673",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 88,
-   "y": 446,
-   "w": 336,
-   "h": 100,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Every combination of apps",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Unit II",
-       "sizePt": 14,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rightArrow",
-   "x": 430,
-   "y": 484,
-   "w": 36,
-   "h": 24,
-   "fill": "#087A33"
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 472,
-   "y": 446,
-   "w": 336,
-   "h": 100,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Integer program, free-delivery flags",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Unit VI · ₹15 less than adding fees later",
-       "sizePt": 14,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rightArrow",
-   "x": 814,
-   "y": 484,
-   "w": 36,
-   "h": 24,
-   "fill": "#087A33"
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 856,
-   "y": 446,
-   "w": 336,
-   "h": 100,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Min cut of a min-cost max-flow",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Unit V · names what no app can supply",
-       "sizePt": 14,
-       "bold": false,
-       "color": "#111827",
        "font": "Inter"
       }
      ]
@@ -624,10 +250,10 @@
   },
   {
    "type": "text",
-   "x": 88,
-   "y": 566,
-   "w": 1104,
-   "h": 60,
+   "x": 84,
+   "y": 352,
+   "w": 328,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -636,10 +262,315 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Delivery included (free above ₹99) · prices from October 2026, Mumbai · no single app has every food, so a single-app total is a smaller order",
-       "sizePt": 14,
+       "text": "Fractional greedy · branch and bound",
+       "sizePt": 16,
        "bold": false,
-       "color": "#4B5563",
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 456,
+   "y": 300,
+   "w": 368,
+   "h": 156,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 316,
+   "w": 328,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit V",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 352,
+   "w": 328,
+   "h": 96,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Min-cost max-flow and min cut across grocery apps",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 848,
+   "y": 300,
+   "w": 368,
+   "h": 156,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 316,
+   "w": 328,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Unit VI",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 352,
+   "w": 328,
+   "h": 96,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Own simplex + integer programs · subset sum reduces to BasketBound (NP-hard)",
+       "sizePt": 16,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 64,
+   "y": 484,
+   "w": 368,
+   "h": 156,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 500,
+   "w": 328,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "21",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 574,
+   "w": 328,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "test groups; exact solvers vs brute force",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 456,
+   "y": 484,
+   "w": 368,
+   "h": 156,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 500,
+   "w": 328,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "13",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 574,
+   "w": 328,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "bad-input checks on the web API",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 848,
+   "y": 484,
+   "w": 368,
+   "h": 156,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 500,
+   "w": 328,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "50 ms",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 574,
+   "w": 328,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "per basket in the web app (integer program)",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
        "font": "Inter"
       }
      ]
@@ -684,7 +615,7 @@
    "shape": "rect",
    "x": 0,
    "y": 714,
-   "w": 1024,
+   "w": 1137,
    "h": 6,
    "fill": "#087A33"
   },
@@ -702,7 +633,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "07 · WHERE TO BUY",
+       "text": "07 · SYLLABUS AND QUALITY",
        "sizePt": 12,
        "bold": true,
        "color": "#087A33",
@@ -726,7 +657,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "8 / 10",
+       "text": "8 / 9",
        "sizePt": 12,
        "bold": false,
        "color": "#4B5563",

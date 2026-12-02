@@ -1,7 +1,7 @@
 {
- "title": "Essentials first, then extras",
- "type": "content",
- "layout": "hero_big_number",
+ "title": "Where to buy: Blinkit, Zepto, Instamart",
+ "type": "data",
+ "layout": "kpi_cards_row",
  "background": "#F5F6F8",
  "elements": [
   {
@@ -18,7 +18,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Essentials first, then extras",
+       "text": "Where to buy: Blinkit, Zepto, Instamart",
        "sizePt": 36,
        "bold": true,
        "color": "#111827",
@@ -29,11 +29,24 @@
    ]
   },
   {
-   "type": "text",
+   "type": "shape",
+   "shape": "roundRect",
    "x": 64,
    "y": 128,
-   "w": 780,
-   "h": 132,
+   "w": 264,
+   "h": 184,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 144,
+   "w": 224,
+   "h": 30,
    "valign": "top",
    "paragraphs": [
     {
@@ -42,10 +55,10 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "₹1,415",
-       "sizePt": 72,
+       "text": "Blinkit",
+       "sizePt": 20,
        "bold": true,
-       "color": "#087A33",
+       "color": "#111827",
        "font": "Inter"
       }
      ]
@@ -54,10 +67,10 @@
   },
   {
    "type": "text",
-   "x": 64,
-   "y": 262,
-   "w": 780,
-   "h": 32,
+   "x": 84,
+   "y": 180,
+   "w": 224,
+   "h": 70,
    "valign": "top",
    "paragraphs": [
     {
@@ -66,8 +79,32 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "the least money that reaches every nutrient target: Basket 1",
-       "sizePt": 18,
+       "text": "₹2,397",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 254,
+   "w": 224,
+   "h": 50,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "short of amaranth leaves",
+       "sizePt": 15,
        "bold": false,
        "color": "#4B5563",
        "font": "Inter"
@@ -79,10 +116,10 @@
   {
    "type": "shape",
    "shape": "roundRect",
-   "x": 64,
-   "y": 312,
-   "w": 800,
-   "h": 336,
+   "x": 352,
+   "y": 128,
+   "w": 264,
+   "h": 184,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -91,10 +128,10 @@
   },
   {
    "type": "text",
-   "x": 88,
-   "y": 328,
-   "w": 360,
-   "h": 22,
+   "x": 372,
+   "y": 144,
+   "w": 224,
+   "h": 30,
    "valign": "top",
    "paragraphs": [
     {
@@ -103,10 +140,10 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Budget ₹2,000",
-       "sizePt": 14,
+       "text": "Zepto",
+       "sizePt": 20,
        "bold": true,
-       "color": "#087A33",
+       "color": "#111827",
        "font": "Inter"
       }
      ]
@@ -115,146 +152,20 @@
   },
   {
    "type": "text",
-   "x": 480,
-   "y": 328,
-   "w": 360,
-   "h": 22,
+   "x": 372,
+   "y": 180,
+   "w": 224,
+   "h": 70,
    "valign": "top",
    "paragraphs": [
     {
-     "align": "right",
+     "align": "left",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "₹1,998 spent in total",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 88,
-   "y": 358,
-   "w": 532,
-   "h": 48,
-   "fill": "#087A33",
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Basket 1 · ₹1,415",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#FFFFFF",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 620,
-   "y": 358,
-   "w": 219,
-   "h": 48,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Basket 2 · ₹583",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 88,
-   "y": 432,
-   "w": 220,
-   "h": 96,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Cheapest basket that meets every target",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "integer program, Unit VI",
-       "sizePt": 14,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rightArrow",
-   "x": 314,
-   "y": 468,
-   "w": 32,
-   "h": 24,
-   "fill": "#087A33"
-  },
-  {
-   "type": "shape",
-   "shape": "diamond",
-   "x": 352,
-   "y": 432,
-   "w": 156,
-   "h": 96,
-   "fill": "#F59E0B",
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Money left?",
-       "sizePt": 14,
+       "text": "₹2,115",
+       "sizePt": 40,
        "bold": true,
        "color": "#111827",
        "font": "Inter"
@@ -265,107 +176,9 @@
   },
   {
    "type": "text",
-   "x": 512,
-   "y": 444,
-   "w": 40,
-   "h": 20,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "yes",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#087A33",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "shape",
-   "shape": "rightArrow",
-   "x": 514,
-   "y": 468,
-   "w": 32,
-   "h": 24,
-   "fill": "#087A33"
-  },
-  {
-   "type": "shape",
-   "shape": "rect",
-   "x": 552,
-   "y": 432,
-   "w": 288,
-   "h": 96,
-   "fill": "#E7F5EC",
-   "stroke": {
-    "color": "#087A33",
-    "widthPt": 1.5
-   },
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "Spend it on a second priority",
-       "sizePt": 14,
-       "bold": true,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "align": "center",
-     "lineSpacingPct": 100,
-     "runs": [
-      {
-       "text": "DP, Unit III",
-       "sizePt": 14,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 280,
-   "y": 534,
-   "w": 300,
-   "h": 22,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "align": "center",
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 4,
-     "runs": [
-      {
-       "text": "no: one basket (₹1,415 to ₹1,420)",
-       "sizePt": 14,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 88,
-   "y": 574,
-   "w": 752,
+   "x": 372,
+   "y": 254,
+   "w": 224,
    "h": 50,
    "valign": "top",
    "paragraphs": [
@@ -375,7 +188,177 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Trade-off: one optimised basket gives 8.3% more nutrition at ₹2,000 and 0.8% more at ₹5,000",
+       "text": "short of amla",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 640,
+   "y": 128,
+   "w": 264,
+   "h": 184,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 660,
+   "y": 144,
+   "w": 224,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Instamart",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 660,
+   "y": 180,
+   "w": 224,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹1,982",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 660,
+   "y": 254,
+   "w": 224,
+   "h": 50,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "short of soya bean and amla",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 928,
+   "y": 128,
+   "w": 288,
+   "h": 184,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 948,
+   "y": 144,
+   "w": 248,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Best split",
+       "sizePt": 20,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 948,
+   "y": 180,
+   "w": 248,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹2,240",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 948,
+   "y": 254,
+   "w": 248,
+   "h": 50,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "every pack, on all three apps",
        "sizePt": 15,
        "bold": false,
        "color": "#111827",
@@ -388,10 +371,10 @@
   {
    "type": "shape",
    "shape": "roundRect",
-   "x": 932,
-   "y": 124,
-   "w": 280,
-   "h": 536,
+   "x": 64,
+   "y": 336,
+   "w": 1152,
+   "h": 312,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -399,12 +382,269 @@
    }
   },
   {
-   "type": "image",
-   "url": "../assets/hi-nutrition.png",
-   "x": 944,
-   "y": 136,
-   "w": 256,
-   "h": 512
+   "type": "text",
+   "x": 88,
+   "y": 352,
+   "w": 1104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "The best split: what each app delivers",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 88,
+   "y": 382,
+   "w": 657,
+   "h": 44,
+   "fill": "#087A33",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Blinkit ₹1,333",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 745,
+   "y": 382,
+   "w": 115,
+   "h": 44,
+   "fill": "#F59E0B",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Zepto ₹234",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 860,
+   "y": 382,
+   "w": 332,
+   "h": 44,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Instamart ₹673",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 88,
+   "y": 446,
+   "w": 336,
+   "h": 100,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Every combination of apps",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Unit II",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rightArrow",
+   "x": 430,
+   "y": 484,
+   "w": 36,
+   "h": 24,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 472,
+   "y": 446,
+   "w": 336,
+   "h": 100,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Integer program, free-delivery flags",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Unit VI · ₹15 less than adding fees later",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rightArrow",
+   "x": 814,
+   "y": 484,
+   "w": 36,
+   "h": 24,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 856,
+   "y": 446,
+   "w": 336,
+   "h": 100,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Min cut of a min-cost max-flow",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    },
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Unit V · names what no app can supply",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 566,
+   "w": 1104,
+   "h": 60,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Delivery included (free above ₹99) · prices from October 2026, Mumbai · no single app has every food, so a single-app total is a smaller order",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "text",
@@ -444,7 +684,7 @@
    "shape": "rect",
    "x": 0,
    "y": 714,
-   "w": 896,
+   "w": 995,
    "h": 6,
    "fill": "#087A33"
   },
@@ -462,7 +702,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "06 · OUR EXTENSION",
+       "text": "06 · WHERE TO BUY",
        "sizePt": 12,
        "bold": true,
        "color": "#087A33",
@@ -486,7 +726,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "7 / 10",
+       "text": "7 / 9",
        "sizePt": 12,
        "bold": false,
        "color": "#4B5563",

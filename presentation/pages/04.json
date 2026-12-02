@@ -996,7 +996,7 @@
    "shape": "rect",
    "x": 0,
    "y": 714,
-   "w": 512,
+   "w": 568,
    "h": 6,
    "fill": "#087A33"
   },
@@ -1038,7 +1038,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "4 / 10",
+       "text": "4 / 9",
        "sizePt": 12,
        "bold": false,
        "color": "#4B5563",
