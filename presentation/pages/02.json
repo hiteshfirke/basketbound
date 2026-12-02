@@ -55,7 +55,7 @@
   {
    "type": "text",
    "x": 64,
-   "y": 270,
+   "y": 268,
    "w": 560,
    "h": 60,
    "valign": "top",
@@ -77,63 +77,58 @@
    ]
   },
   {
-   "type": "text",
+   "type": "shape",
+   "shape": "roundRect",
    "x": 64,
-   "y": 346,
+   "y": 342,
    "w": 560,
-   "h": 290,
+   "h": 298,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 358,
+   "w": 512,
+   "h": 24,
    "valign": "top",
    "paragraphs": [
     {
-     "bullet": true,
+     "align": "left",
      "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Households buy by habit, not by nutrition per rupee",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
+       "text": "Each monthly target at ₹2,000 (line = 100%)",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 394,
+   "w": 104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
     {
-     "bullet": true,
+     "align": "left",
      "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "30 Indian foods; 6 nutrients: protein, fibre, iron, calcium, vitamin A, vitamin C",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
-     "runs": [
-      {
-       "text": "Monthly targets = ICMR-NIN 2020 RDA × 30 days",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
-     "runs": [
-      {
-       "text": "A bounded knapsack with covering constraints: NP-hard",
-       "sizePt": 16,
+       "text": "Fibre",
+       "sizePt": 14,
        "bold": false,
        "color": "#111827",
        "font": "Inter"
@@ -141,6 +136,387 @@
      ]
     }
    ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 397,
+   "w": 340,
+   "h": 16,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 397,
+   "w": 313,
+   "h": 16,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 394,
+   "w": 64,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "322%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 433,
+   "w": 104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Vitamin C",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 436,
+   "w": 340,
+   "h": 16,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 436,
+   "w": 302,
+   "h": 16,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 433,
+   "w": 64,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "311%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 472,
+   "w": 104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Iron",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 475,
+   "w": 340,
+   "h": 16,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 475,
+   "w": 193,
+   "h": 16,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 472,
+   "w": 64,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "199%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 511,
+   "w": 104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Protein",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 514,
+   "w": 340,
+   "h": 16,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 514,
+   "w": 154,
+   "h": 16,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 511,
+   "w": 64,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "159%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 550,
+   "w": 104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Vitamin A",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 553,
+   "w": 340,
+   "h": 16,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 553,
+   "w": 98,
+   "h": 16,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 550,
+   "w": 64,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "101%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 589,
+   "w": 104,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Calcium",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 592,
+   "w": 340,
+   "h": 16,
+   "fill": "#E5E7EB"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 196,
+   "y": 592,
+   "w": 97,
+   "h": 16,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 589,
+   "w": 64,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "100%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 292,
+   "y": 388,
+   "w": 2,
+   "h": 240,
+   "fill": "#111827"
   },
   {
    "type": "shape",

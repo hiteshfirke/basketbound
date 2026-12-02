@@ -34,7 +34,7 @@
    "x": 64,
    "y": 128,
    "w": 368,
-   "h": 176,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -44,7 +44,7 @@
   {
    "type": "text",
    "x": 84,
-   "y": 146,
+   "y": 144,
    "w": 328,
    "h": 30,
    "valign": "top",
@@ -68,9 +68,9 @@
   {
    "type": "text",
    "x": 84,
-   "y": 184,
+   "y": 180,
    "w": 328,
-   "h": 110,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -95,7 +95,7 @@
    "x": 456,
    "y": 128,
    "w": 368,
-   "h": 176,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -105,7 +105,7 @@
   {
    "type": "text",
    "x": 476,
-   "y": 146,
+   "y": 144,
    "w": 328,
    "h": 30,
    "valign": "top",
@@ -129,9 +129,9 @@
   {
    "type": "text",
    "x": 476,
-   "y": 184,
+   "y": 180,
    "w": 328,
-   "h": 110,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -156,7 +156,7 @@
    "x": 848,
    "y": 128,
    "w": 368,
-   "h": 176,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -166,7 +166,7 @@
   {
    "type": "text",
    "x": 868,
-   "y": 146,
+   "y": 144,
    "w": 328,
    "h": 30,
    "valign": "top",
@@ -190,9 +190,9 @@
   {
    "type": "text",
    "x": 868,
-   "y": 184,
+   "y": 180,
    "w": 328,
-   "h": 110,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -215,9 +215,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 64,
-   "y": 324,
+   "y": 300,
    "w": 368,
-   "h": 176,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -227,7 +227,7 @@
   {
    "type": "text",
    "x": 84,
-   "y": 342,
+   "y": 316,
    "w": 328,
    "h": 30,
    "valign": "top",
@@ -251,9 +251,9 @@
   {
    "type": "text",
    "x": 84,
-   "y": 380,
+   "y": 352,
    "w": 328,
-   "h": 110,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -276,9 +276,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 456,
-   "y": 324,
+   "y": 300,
    "w": 368,
-   "h": 176,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -288,7 +288,7 @@
   {
    "type": "text",
    "x": 476,
-   "y": 342,
+   "y": 316,
    "w": 328,
    "h": 30,
    "valign": "top",
@@ -312,9 +312,9 @@
   {
    "type": "text",
    "x": 476,
-   "y": 380,
+   "y": 352,
    "w": 328,
-   "h": 110,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -337,9 +337,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 848,
-   "y": 324,
+   "y": 300,
    "w": 368,
-   "h": 176,
+   "h": 156,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -349,7 +349,7 @@
   {
    "type": "text",
    "x": 868,
-   "y": 342,
+   "y": 316,
    "w": 328,
    "h": 30,
    "valign": "top",
@@ -373,9 +373,9 @@
   {
    "type": "text",
    "x": 868,
-   "y": 380,
+   "y": 352,
    "w": 328,
-   "h": 110,
+   "h": 96,
    "valign": "top",
    "paragraphs": [
     {
@@ -398,9 +398,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 64,
-   "y": 532,
-   "w": 1152,
-   "h": 116,
+   "y": 484,
+   "w": 368,
+   "h": 156,
    "fill": "#E7F5EC",
    "stroke": {
     "color": "#E5E7EB",
@@ -409,10 +409,10 @@
   },
   {
    "type": "text",
-   "x": 88,
-   "y": 548,
-   "w": 1104,
-   "h": 90,
+   "x": 84,
+   "y": 500,
+   "w": 328,
+   "h": 70,
    "valign": "top",
    "paragraphs": [
     {
@@ -421,36 +421,154 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Tested: ",
-       "sizePt": 16,
+       "text": "21",
+       "sizePt": 40,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
-      },
-      {
-       "text": "21 automated test groups against brute force · 13 bad-input API checks · a cross-file data check",
-       "sizePt": 16,
-       "bold": false,
-       "color": "#111827",
-       "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 84,
+   "y": 574,
+   "w": 328,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
     {
      "align": "left",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Web app: ",
-       "sizePt": 16,
+       "text": "test groups; exact solvers vs brute force",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 456,
+   "y": 484,
+   "w": 368,
+   "h": 156,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 500,
+   "w": 328,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "13",
+       "sizePt": 40,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
-      },
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 476,
+   "y": 574,
+   "w": 328,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
       {
-       "text": "Plan → Basket → Where to buy for shoppers, an Algorithm lab for the DAA side; about 50 ms per basket",
-       "sizePt": 16,
+       "text": "bad-input checks on the web API",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "roundRect",
+   "x": 848,
+   "y": 484,
+   "w": 368,
+   "h": 156,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 500,
+   "w": 328,
+   "h": 70,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "50 ms",
+       "sizePt": 40,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 868,
+   "y": 574,
+   "w": 328,
+   "h": 56,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "per basket in the web app (integer program)",
+       "sizePt": 15,
        "bold": false,
        "color": "#111827",
        "font": "Inter"

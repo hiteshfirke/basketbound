@@ -31,8 +31,8 @@
   {
    "type": "text",
    "x": 64,
-   "y": 132,
-   "w": 640,
+   "y": 128,
+   "w": 780,
    "h": 132,
    "valign": "top",
    "paragraphs": [
@@ -55,9 +55,9 @@
   {
    "type": "text",
    "x": 64,
-   "y": 270,
-   "w": 640,
-   "h": 60,
+   "y": 262,
+   "w": 780,
+   "h": 32,
    "valign": "top",
    "paragraphs": [
     {
@@ -77,63 +77,306 @@
    ]
   },
   {
-   "type": "text",
+   "type": "shape",
+   "shape": "roundRect",
    "x": 64,
-   "y": 340,
-   "w": 780,
-   "h": 300,
+   "y": 312,
+   "w": 800,
+   "h": 336,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1
+   }
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 328,
+   "w": 360,
+   "h": 22,
    "valign": "top",
    "paragraphs": [
     {
-     "bullet": true,
+     "align": "left",
      "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Basket 1: a min-cost covering integer program (Unit VI)",
-       "sizePt": 16,
-       "bold": false,
+       "text": "Budget ₹2,000",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 480,
+   "y": 328,
+   "w": 360,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "₹1,998 spent in total",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 88,
+   "y": 358,
+   "w": 532,
+   "h": 48,
+   "fill": "#087A33",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Basket 1 · ₹1,415",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 620,
+   "y": 358,
+   "w": 219,
+   "h": 48,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Basket 2 · ₹583",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 88,
+   "y": 432,
+   "w": 220,
+   "h": 96,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Cheapest basket that meets every target",
+       "sizePt": 14,
+       "bold": true,
        "color": "#111827",
        "font": "Inter"
       }
      ]
     },
     {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
+     "align": "center",
+     "lineSpacingPct": 100,
      "runs": [
       {
-       "text": "Basket 2: the ₹585 left, spent on a second priority by the DP (Unit III): ₹583 spent, ₹1,998 in total",
-       "sizePt": 16,
+       "text": "integer program, Unit VI",
+       "sizePt": 14,
        "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rightArrow",
+   "x": 314,
+   "y": 468,
+   "w": 32,
+   "h": 24,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "diamond",
+   "x": 352,
+   "y": 432,
+   "w": 156,
+   "h": 96,
+   "fill": "#F59E0B",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Money left?",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 512,
+   "y": 444,
+   "w": 40,
+   "h": 20,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "yes",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rightArrow",
+   "x": 514,
+   "y": 468,
+   "w": 32,
+   "h": 24,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 552,
+   "y": 432,
+   "w": 288,
+   "h": 96,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Spend it on a second priority",
+       "sizePt": 14,
+       "bold": true,
        "color": "#111827",
        "font": "Inter"
       }
      ]
     },
     {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
+     "align": "center",
+     "lineSpacingPct": 100,
      "runs": [
       {
-       "text": "Shown only when money is left: from ₹1,415 to ₹1,420 nothing more fits, so there is one basket",
-       "sizePt": 16,
+       "text": "DP, Unit III",
+       "sizePt": 14,
        "bold": false,
        "color": "#111827",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 280,
+   "y": 534,
+   "w": 300,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
     {
-     "bullet": true,
+     "align": "center",
      "lineSpacingPct": 110,
-     "spaceAfterPt": 8,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Honest trade-off: the single optimised basket gives 8.3% more nutrition at ₹2,000 and 0.8% more at ₹5,000",
-       "sizePt": 16,
+       "text": "no: one basket (₹1,415 to ₹1,420)",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 574,
+   "w": 752,
+   "h": 50,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Trade-off: one optimised basket gives 8.3% more nutrition at ₹2,000 and 0.8% more at ₹5,000",
+       "sizePt": 15,
        "bold": false,
        "color": "#111827",
        "font": "Inter"

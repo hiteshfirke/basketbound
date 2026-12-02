@@ -21,12 +21,12 @@ NOTES = [
     "Introduce the team and the question: with a fixed monthly grocery budget, which foods and how many packs give the most nutrition while meeting every nutrient target?",
     "₹1,991 is the best basket at ₹2,000: 54 packs that meet all six targets. The formula on the right is the integer program every exact method solves. It is a bounded knapsack with covering constraints, which makes it NP-hard.",
     "Our solution in three steps. Plan: the shopper sets a budget, a priority and the foods they eat. Basket: an exact integer program picks the packs, with every target met. Where to buy: the basket is priced on three apps and split the cheapest way. It all runs on real, traceable data.",
-    "Four algorithms from the syllabus. Greedy and DP are fast but ignore the minimums. Meet in the middle and branch and bound respect them, but one runs out of memory on 30 foods and the other needs 13.4 million nodes.",
+    "Four algorithms from the syllabus. Greedy and DP are fast but ignore the minimums. Meet in the middle and branch and bound respect them, but one refuses 30 foods (542 billion combinations per half) and the other needs 13.4 million nodes.",
     "The exact reference: our own simplex inside branch and bound proves the optimum in 1,951 nodes. Then NP-hardness: subset sum reduces to BasketBound in linear time, and the demo in the app shows it live.",
     "Every exact method agrees on ₹1,991. Greedy and DP look better than 100% only because they break calcium and vitamin A. Branch and bound gets there too, but with millions of nodes against 1,951.",
     "Our extension: first the cheapest basket that reaches every target, ₹1,415, then the money left goes on a second priority. We show the trade-off honestly: the single optimised basket gives 8.3% more nutrition.",
     "Where to buy: no single app sells everything in the amounts needed, so a single-app total is a smaller order. The best split buys every pack for ₹2,240, using an integer program over app combinations with free-delivery flags.",
-    "All six DAA units do real work in the project, and the work is tested: 21 test groups against brute force, API checks for bad input, and a data check. The web app answers in about 50 milliseconds.",
+    "All six DAA units do real work in the project, and the work is tested: 21 test groups, with every exact solver checked against brute force, API checks for bad input, and a data check. The web app answers in about 50 milliseconds.",
     "Thank you. The code is on GitHub, and the live demo runs with make run. We are happy to take questions.",
 ]
 

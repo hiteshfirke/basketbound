@@ -24,6 +24,7 @@ Every number on a slide must appear here, spelled the same way (check_facts.py c
 | 869, 178 | branch-and-bound nodes at ₹3,000, ₹5,000 | §10 |
 | 542 | billion combinations per half (meet in the middle, 30 items) | §5.4 |
 | 200,000 | integer-program node limit; meet in the middle per-half limit | §5.4, §5.7 |
+| 0.002% | greedy below the optimum at ₹5,000 (99.998%) | /api/solve at ₹5,000 |
 | 1.11% | greedy never further below the optimum without minimums | §10 |
 | 98.9% | greedy's worst share of the optimum (₹1,000) | §10 chart |
 | 0.06, 0.57 | DP ms at ₹1,000 and ₹10,000 in the benchmark run shown on the slide | assets/perf-budget.jpg |
@@ -38,6 +39,7 @@ Every number on a slide must appear here, spelled the same way (check_facts.py c
 | 0.8% | single optimum's extra nutrition at ₹5,000 | §5.10 |
 | ₹2,240 | best split across the three apps at ₹2,000 | §10 |
 | ₹2,115, ₹1,982, ₹2,397 | Zepto, Instamart, Blinkit totals at ₹2,000 (each short of some items) | §10 |
+| ₹1,333, ₹234, ₹673 | best split at ₹2,000: Blinkit, Zepto, Instamart shares (sum ₹2,240) | web app Where to buy (assets/hi-split.png) |
 | ₹15 | saving of the exact fee-aware split over the old method | §5.9 |
 | ₹99 | free-delivery amount on all three apps | §4 |
 | ₹25, ₹30 | delivery fees below ₹99 | §4 |

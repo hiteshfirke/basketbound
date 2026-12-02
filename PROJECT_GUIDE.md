@@ -617,7 +617,7 @@ The apps cost more than the reference prices the basket was chosen with (mostly 
 
 **What the results show:**
 
-- Greedy and DP look better than the optimum at low budgets only because they ignore the minimums; once the budget is large enough for the minimums to be slack (₹5,000), every algorithm agrees.
+- Greedy and DP look better than the optimum at low budgets only because they ignore the minimums; once the budget is large enough for the minimums to be slack (₹5,000), every algorithm that runs meets them: DP and branch and bound match the optimum and greedy is within 0.002% (meet in the middle still refuses 30 items).
 - Both exact search methods find the same basket, but their bounds differ enormously: the LP bound (which includes the minimums) needs 1,951 nodes where the fractional-knapsack bound needs 13.4 million.
 - On the Performance step, DP's time grows in step with the budget (about 0.1 ms at ₹1,000 to 0.7 ms at ₹10,000), showing its pseudo-polynomial bound, while greedy stays near 0.003 ms. Without minimums greedy is never more than 1.11% below the optimum.
 

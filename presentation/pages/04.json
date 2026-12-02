@@ -34,7 +34,7 @@
    "x": 64,
    "y": 128,
    "w": 560,
-   "h": 236,
+   "h": 228,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -44,9 +44,9 @@
   {
    "type": "text",
    "x": 88,
-   "y": 144,
+   "y": 142,
    "w": 512,
-   "h": 26,
+   "h": 64,
    "valign": "top",
    "paragraphs": [
     {
@@ -62,17 +62,7 @@
        "font": "Inter"
       }
      ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 88,
-   "y": 174,
-   "w": 512,
-   "h": 40,
-   "valign": "top",
-   "paragraphs": [
+    },
     {
      "align": "left",
      "lineSpacingPct": 110,
@@ -92,47 +82,67 @@
   {
    "type": "text",
    "x": 88,
-   "y": 218,
-   "w": 512,
-   "h": 100,
+   "y": 226,
+   "w": 96,
+   "h": 22,
    "valign": "top",
    "paragraphs": [
     {
-     "bullet": true,
+     "align": "left",
      "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Ranks foods by score per rupee (merge sort)",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
+       "text": "Greedy: 7",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 192,
+   "y": 220,
+   "w": 236,
+   "h": 32,
+   "fill": "#087A33",
+   "paragraphs": [
     {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
+     "align": "center",
+     "lineSpacingPct": 100,
      "runs": [
       {
-       "text": "Fractional version is optimal (exchange argument)",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
+       "text": "₹6 · score 7",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 432,
+   "y": 220,
+   "w": 156,
+   "h": 32,
+   "fill": "#E5E7EB",
+   "paragraphs": [
     {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
+     "align": "center",
+     "lineSpacingPct": 100,
      "runs": [
       {
-       "text": "Θ(n log n), but not optimal in whole packs",
-       "sizePt": 15,
+       "text": "unused",
+       "sizePt": 14,
        "bold": false,
        "color": "#4B5563",
        "font": "Inter"
@@ -144,9 +154,9 @@
   {
    "type": "text",
    "x": 88,
-   "y": 324,
-   "w": 512,
-   "h": 34,
+   "y": 270,
+   "w": 96,
+   "h": 22,
    "valign": "top",
    "paragraphs": [
     {
@@ -155,8 +165,88 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "₹6, ₹5, ₹5 at ₹10: greedy 7, best 10",
-       "sizePt": 18,
+       "text": "Best: 10",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 192,
+   "y": 264,
+   "w": 196,
+   "h": 32,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "₹5 · score 5",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 392,
+   "y": 264,
+   "w": 196,
+   "h": 32,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "₹5 · score 5",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 88,
+   "y": 314,
+   "w": 512,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Budget ₹10: greedy 7, best 10 · Θ(n log n)",
+       "sizePt": 16,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -171,7 +261,7 @@
    "x": 656,
    "y": 128,
    "w": 560,
-   "h": 236,
+   "h": 228,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -181,9 +271,9 @@
   {
    "type": "text",
    "x": 680,
-   "y": 144,
+   "y": 142,
    "w": 512,
-   "h": 26,
+   "h": 64,
    "valign": "top",
    "paragraphs": [
     {
@@ -199,17 +289,7 @@
        "font": "Inter"
       }
      ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 680,
-   "y": 174,
-   "w": 512,
-   "h": 40,
-   "valign": "top",
-   "paragraphs": [
+    },
     {
      "align": "left",
      "lineSpacingPct": 110,
@@ -229,61 +309,9 @@
   {
    "type": "text",
    "x": 680,
-   "y": 218,
+   "y": 214,
    "w": 512,
-   "h": 100,
-   "valign": "top",
-   "paragraphs": [
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
-     "runs": [
-      {
-       "text": "Best score for every budget up to B",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
-     "runs": [
-      {
-       "text": "Limits split into 1, 2, 4 … pack bundles",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
-     "runs": [
-      {
-       "text": "best[b] = max(best[b], best[b − c] + v)",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 680,
-   "y": 324,
-   "w": 512,
-   "h": 34,
+   "h": 22,
    "valign": "top",
    "paragraphs": [
     {
@@ -292,8 +320,212 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Θ(B·m): pseudo-polynomial",
-       "sizePt": 18,
+       "text": "best[b] = max(best[b], best[b − c] + v)",
+       "sizePt": 15,
+       "bold": false,
+       "color": "#111827",
+       "font": "Courier New"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 680,
+   "y": 264,
+   "w": 80,
+   "h": 36,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "₹0",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 766,
+   "y": 264,
+   "w": 80,
+   "h": 36,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "…",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 852,
+   "y": 264,
+   "w": 80,
+   "h": 36,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "b − c",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 938,
+   "y": 264,
+   "w": 80,
+   "h": 36,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "…",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 1024,
+   "y": 264,
+   "w": 80,
+   "h": 36,
+   "fill": "#087A33",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "b",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#FFFFFF",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 1110,
+   "y": 264,
+   "w": 80,
+   "h": 36,
+   "fill": "#FFFFFF",
+   "stroke": {
+    "color": "#E5E7EB",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "B",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "lineArrow",
+   "x": 892,
+   "y": 252,
+   "w": 172,
+   "h": 1,
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "text",
+   "x": 680,
+   "y": 314,
+   "w": 512,
+   "h": 30,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Θ(B · N), N = pack bundles: pseudo-polynomial",
+       "sizePt": 16,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -306,9 +538,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 64,
-   "y": 384,
+   "y": 372,
    "w": 560,
-   "h": 236,
+   "h": 228,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -318,9 +550,9 @@
   {
    "type": "text",
    "x": 88,
-   "y": 400,
+   "y": 386,
    "w": 512,
-   "h": 26,
+   "h": 64,
    "valign": "top",
    "paragraphs": [
     {
@@ -336,17 +568,7 @@
        "font": "Inter"
       }
      ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 88,
-   "y": 430,
-   "w": 512,
-   "h": 40,
-   "valign": "top",
-   "paragraphs": [
+    },
     {
      "align": "left",
      "lineSpacingPct": 110,
@@ -364,51 +586,110 @@
    ]
   },
   {
-   "type": "text",
+   "type": "shape",
+   "shape": "rect",
    "x": 88,
-   "y": 474,
-   "w": 512,
-   "h": 100,
-   "valign": "top",
+   "y": 462,
+   "w": 204,
+   "h": 36,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
    "paragraphs": [
     {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
+     "align": "center",
+     "lineSpacingPct": 100,
      "runs": [
       {
-       "text": "List every basket of each half of the foods",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
+       "text": "Half A: all baskets",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 88,
+   "y": 510,
+   "w": 204,
+   "h": 36,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   },
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Half B: sorted by cost",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rightArrow",
+   "x": 300,
+   "y": 468,
+   "w": 32,
+   "h": 24,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "rightArrow",
+   "x": 300,
+   "y": 516,
+   "w": 32,
+   "h": 24,
+   "fill": "#087A33"
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 340,
+   "y": 462,
+   "w": 260,
+   "h": 84,
+   "fill": "#087A33",
+   "paragraphs": [
+    {
+     "align": "center",
+     "lineSpacingPct": 100,
+     "runs": [
+      {
+       "text": "Binary-search each",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
     },
     {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
+     "align": "center",
+     "lineSpacingPct": 100,
      "runs": [
       {
-       "text": "Randomized quicksort one half by cost",
-       "sizePt": 15,
+       "text": "basket's best partner",
+       "sizePt": 14,
        "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
-     "runs": [
-      {
-       "text": "Binary-search the best partner",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
+       "color": "#FFFFFF",
        "font": "Inter"
       }
      ]
@@ -418,9 +699,9 @@
   {
    "type": "text",
    "x": 88,
-   "y": 580,
+   "y": 558,
    "w": 512,
-   "h": 34,
+   "h": 30,
    "valign": "top",
    "paragraphs": [
     {
@@ -430,7 +711,7 @@
      "runs": [
       {
        "text": "542 billion per half: skipped on 30 foods",
-       "sizePt": 18,
+       "sizePt": 16,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -443,9 +724,9 @@
    "type": "shape",
    "shape": "roundRect",
    "x": 656,
-   "y": 384,
+   "y": 372,
    "w": 560,
-   "h": 236,
+   "h": 228,
    "fill": "#FFFFFF",
    "stroke": {
     "color": "#E5E7EB",
@@ -455,9 +736,9 @@
   {
    "type": "text",
    "x": 680,
-   "y": 400,
+   "y": 386,
    "w": 512,
-   "h": 26,
+   "h": 64,
    "valign": "top",
    "paragraphs": [
     {
@@ -473,17 +754,7 @@
        "font": "Inter"
       }
      ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "x": 680,
-   "y": 430,
-   "w": 512,
-   "h": 40,
-   "valign": "top",
-   "paragraphs": [
+    },
     {
      "align": "left",
      "lineSpacingPct": 110,
@@ -501,49 +772,136 @@
    ]
   },
   {
+   "type": "shape",
+   "shape": "line",
+   "x": 816,
+   "y": 480,
+   "w": 120,
+   "h": 10,
+   "stroke": {
+    "color": "#4B5563",
+    "widthPt": 1.5
+   },
+   "flipH": true
+  },
+  {
+   "type": "shape",
+   "shape": "line",
+   "x": 936,
+   "y": 480,
+   "w": 120,
+   "h": 10,
+   "stroke": {
+    "color": "#4B5563",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "shape",
+   "shape": "line",
+   "x": 996,
+   "y": 514,
+   "w": 60,
+   "h": 10,
+   "stroke": {
+    "color": "#4B5563",
+    "widthPt": 1.5
+   },
+   "flipH": true
+  },
+  {
+   "type": "shape",
+   "shape": "line",
+   "x": 1056,
+   "y": 514,
+   "w": 60,
+   "h": 10,
+   "stroke": {
+    "color": "#4B5563",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "shape",
+   "shape": "ellipse",
+   "x": 924,
+   "y": 456,
+   "w": 24,
+   "h": 24,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "shape",
+   "shape": "ellipse",
+   "x": 804,
+   "y": 490,
+   "w": 24,
+   "h": 24,
+   "fill": "#E5E7EB",
+   "stroke": {
+    "color": "#4B5563",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "shape",
+   "shape": "ellipse",
+   "x": 1044,
+   "y": 490,
+   "w": 24,
+   "h": 24,
+   "fill": "#E7F5EC",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "shape",
+   "shape": "ellipse",
+   "x": 984,
+   "y": 524,
+   "w": 24,
+   "h": 24,
+   "fill": "#E5E7EB",
+   "stroke": {
+    "color": "#4B5563",
+    "widthPt": 1.5
+   }
+  },
+  {
+   "type": "shape",
+   "shape": "ellipse",
+   "x": 1104,
+   "y": 524,
+   "w": 24,
+   "h": 24,
+   "fill": "#087A33",
+   "stroke": {
+    "color": "#087A33",
+    "widthPt": 1.5
+   }
+  },
+  {
    "type": "text",
    "x": 680,
-   "y": 474,
-   "w": 512,
-   "h": 100,
+   "y": 520,
+   "w": 220,
+   "h": 22,
    "valign": "top",
    "paragraphs": [
     {
-     "bullet": true,
+     "align": "left",
      "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
+     "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Depth-first over the quantity of each food",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
-     "runs": [
-      {
-       "text": "Cut by a fractional-knapsack score bound",
-       "sizePt": 15,
-       "bold": false,
-       "color": "#4B5563",
-       "font": "Inter"
-      }
-     ]
-    },
-    {
-     "bullet": true,
-     "lineSpacingPct": 110,
-     "spaceAfterPt": 3,
-     "runs": [
-      {
-       "text": "and by a nutrient-feasibility bound",
-       "sizePt": 15,
+       "text": "grey: cut by a bound",
+       "sizePt": 14,
        "bold": false,
        "color": "#4B5563",
        "font": "Inter"
@@ -555,9 +913,9 @@
   {
    "type": "text",
    "x": 680,
-   "y": 580,
+   "y": 558,
    "w": 512,
-   "h": 34,
+   "h": 30,
    "valign": "top",
    "paragraphs": [
     {
@@ -567,7 +925,7 @@
      "runs": [
       {
        "text": "13.4 million nodes at ₹2,000",
-       "sizePt": 18,
+       "sizePt": 16,
        "bold": true,
        "color": "#087A33",
        "font": "Inter"
@@ -579,7 +937,7 @@
   {
    "type": "text",
    "x": 64,
-   "y": 644,
+   "y": 614,
    "w": 1152,
    "h": 26,
    "valign": "top",

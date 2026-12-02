@@ -63,7 +63,7 @@
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Five algorithms on the same ₹2,000 problem, in the Algorithm lab",
+       "text": "Four algorithms plus the integer program, on the same ₹2,000 problem",
        "sizePt": 15,
        "bold": false,
        "color": "#4B5563",
@@ -89,7 +89,7 @@
   {
    "type": "text",
    "x": 824,
-   "y": 148,
+   "y": 144,
    "w": 368,
    "h": 26,
    "valign": "top",
@@ -113,9 +113,9 @@
   {
    "type": "text",
    "x": 824,
-   "y": 176,
+   "y": 174,
    "w": 368,
-   "h": 104,
+   "h": 100,
    "valign": "top",
    "paragraphs": [
     {
@@ -137,9 +137,9 @@
   {
    "type": "text",
    "x": 824,
-   "y": 284,
+   "y": 278,
    "w": 368,
-   "h": 32,
+   "h": 28,
    "valign": "top",
    "paragraphs": [
     {
@@ -161,63 +161,328 @@
   {
    "type": "text",
    "x": 824,
-   "y": 330,
+   "y": 320,
    "w": 368,
-   "h": 300,
+   "h": 22,
    "valign": "top",
    "paragraphs": [
     {
-     "bullet": true,
+     "align": "left",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Binding: calcium 100%, vitamin A 101%",
-       "sizePt": 15,
+       "text": "Score against the optimum",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#087A33",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 350,
+   "w": 176,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Greedy",
+       "sizePt": 14,
        "bold": false,
        "color": "#111827",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 1004,
+   "y": 352,
+   "w": 118,
+   "h": 18,
+   "fill": "#F59E0B"
+  },
+  {
+   "type": "text",
+   "x": 1124,
+   "y": 350,
+   "w": 72,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
     {
-     "bullet": true,
+     "align": "right",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Greedy 107.2%, DP 107.8%: higher only by breaking minimums",
-       "sizePt": 15,
+       "text": "107.2%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 384,
+   "w": 176,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "DP",
+       "sizePt": 14,
        "bold": false,
        "color": "#111827",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 1004,
+   "y": 386,
+   "w": 119,
+   "h": 18,
+   "fill": "#F59E0B"
+  },
+  {
+   "type": "text",
+   "x": 1124,
+   "y": 384,
+   "w": 72,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
     {
-     "bullet": true,
+     "align": "right",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "Branch and bound matches, after 13,434,600 nodes vs 1,951",
-       "sizePt": 15,
+       "text": "107.8%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 418,
+   "w": 176,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Branch and bound",
+       "sizePt": 14,
        "bold": false,
        "color": "#111827",
        "font": "Inter"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 1004,
+   "y": 420,
+   "w": 110,
+   "h": 18,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 1124,
+   "y": 418,
+   "w": 72,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
     {
-     "bullet": true,
+     "align": "right",
      "lineSpacingPct": 110,
      "spaceAfterPt": 4,
      "runs": [
       {
-       "text": "At ₹5,000 every algorithm agrees",
-       "sizePt": 15,
+       "text": "100%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 452,
+   "w": 176,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Integer program",
+       "sizePt": 14,
        "bold": false,
        "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "shape": "rect",
+   "x": 1004,
+   "y": 454,
+   "w": 110,
+   "h": 18,
+   "fill": "#087A33"
+  },
+  {
+   "type": "text",
+   "x": 1124,
+   "y": 452,
+   "w": 72,
+   "h": 22,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "right",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "100%",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 488,
+   "w": 368,
+   "h": 24,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "amber: breaks a nutrient minimum",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#4B5563",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 524,
+   "w": 368,
+   "h": 50,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Nodes searched: ",
+       "sizePt": 14,
+       "bold": true,
+       "color": "#111827",
+       "font": "Inter"
+      },
+      {
+       "text": "branch and bound 13,434,600, integer program 1,951",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#111827",
+       "font": "Inter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 824,
+   "y": 584,
+   "w": 368,
+   "h": 50,
+   "valign": "top",
+   "paragraphs": [
+    {
+     "align": "left",
+     "lineSpacingPct": 110,
+     "spaceAfterPt": 4,
+     "runs": [
+      {
+       "text": "Binding: calcium 100%, vitamin A 101% · at ₹5,000 greedy is within 0.002%",
+       "sizePt": 14,
+       "bold": false,
+       "color": "#4B5563",
        "font": "Inter"
       }
      ]
