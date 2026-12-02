@@ -532,6 +532,7 @@ The flow borrows patterns from apps people already know: Eat This Much (a few qu
    - **Best split** tab: the exact cheapest way to buy the basket across the apps, delivery included, with a per-app breakdown and a shopping list you can tick off and copy. It compares against the cheapest single app only when one app has everything.
    - **Single app** tab: the ride-style cards for each app.
    - Turning an app off re-prices the comparison; the basket itself does not change.
+   - In the essentials + extras view, a switch picks **Both baskets** (one combined order, the default), **Basket 1** or **Basket 2** (each priced as its own order). In Both mode, every line of the shopping list is tagged with the basket it belongs to.
    - "Compare every price" opens the full price table.
 
 **Changing an input after a build** marks the results out of date:

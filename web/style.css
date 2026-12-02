@@ -352,3 +352,9 @@ details.card > summary.plain, details.more > summary { cursor: pointer; font-wei
   .facts { grid-template-columns: 1fr; }
   .tools input[type=search] { min-width: 0; width: 100%; }
 }
+
+/* Where to buy: which basket to price (essentials + extras view) */
+.badge.x { background: #dcfce7; color: var(--green-dark); border: 1px dashed #86efac; }
+.basket-switch { flex-wrap: wrap; }
+.basket-switch button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.basket-switch small { font-weight: 500; color: var(--ink-2); font-size: 12px; }

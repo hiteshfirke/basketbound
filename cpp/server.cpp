@@ -291,6 +291,11 @@ json solve(const Catalogue& cat, const json& body) {
                             {"nutrients", nutrients_json(t.nutrients)}, {"mins_met", meets(t.nutrients, mins)}};
             };
             json e = part(*essentials), x = part(extras), c = part(combined);
+            // Each basket priced on its own too, for shoppers who order them separately.
+            e["platforms"] = compare_apps(cat, items, catalogue_index, *essentials, apps);
+            bool any_extras = false;
+            for (int q : extras) any_extras |= q > 0;
+            if (any_extras) x["platforms"] = compare_apps(cat, items, catalogue_index, extras, apps);
             two = {{"status", "ok"}, {"essentials", e}, {"extras", x}, {"combined", c},
                    {"extras_budget", budget - spent}, {"leftover", budget - c["cost"].get<int>()},
                    {"platforms", compare_apps(cat, items, catalogue_index, combined, apps)}};

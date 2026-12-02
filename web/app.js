@@ -2,7 +2,7 @@
 // plus the Algorithm lab (compare algorithms, performance, syllabus map). Routes live in the URL hash.
 const state = {
   catalogue: null, result: null, body: null, running: false, stale: false, error: null, goAfter: null,
-  bench: null, basketFrom: "ip", selected: "ip", goal: "balanced", appsOn: [], whereTab: "best", openNutrient: null,
+  bench: null, basketFrom: "ip", selected: "ip", goal: "balanced", appsOn: [], whereTab: "best", whereBasket: "both", openNutrient: null,
   view: "one", extrasGoal: "balanced",  // basket view: one optimised basket, or essentials + extras
 };
 const STORAGE_KEY = "basketbound:inputs:v2";  // v2: apps replaced stores; "goal" added later, optional
@@ -604,7 +604,12 @@ function buildTwoView(data) {
 // Which basket Where to buy prices: the one shown on the Basket screen.
 function activePricing(data) {
   const two = data.two_baskets;
-  if (state.view === "two" && two && two.status === "ok") return { p: two.platforms, label: "your essentials + extras basket" };
+  if (state.view === "two" && two && two.status === "ok") {
+    // Basket 1 or 2 on its own (a separate order), or both together (one order, so fewer delivery fees).
+    if (state.whereBasket === "e") return { p: two.essentials.platforms, label: "Basket 1 (essentials) on its own", which: "e" };
+    if (state.whereBasket === "x" && two.extras.platforms) return { p: two.extras.platforms, label: "Basket 2 (extras) on its own", which: "x" };
+    return { p: two.platforms, label: "both baskets together, as one order", which: "both" };
+  }
   return data.basket ? { p: data.platforms, label: "your optimised basket" } : null;
 }
 
@@ -914,7 +919,22 @@ function renderWhere() {
   const toggles = `<div class="app-toggles" role="group" aria-label="Compare these apps"><span class="hint">Compare these apps:</span>${state.catalogue.platforms
     .map((x, i) => `<label><input type="checkbox" data-app="${i}" ${state.appsOn[i] !== false ? "checked" : ""}> ${esc(x.name)}</label>`)
     .join("")}<span class="hint">Your basket stays the same; only the prices change.</span></div>`;
-  const intro = `<p class="lead">Pricing ${pricing.label}. Prices collected from Blinkit, Zepto and Instamart for Mumbai in October 2026. Your budget covered items at reference prices; app prices differ, and delivery is added when an order is under the app's free-delivery amount.</p>`;
+  const two = state.view === "two" && pricing.which ? state.result.two_baskets : null;
+  const pick = (id, text, sub) =>
+    `<button type="button" role="tab" aria-selected="${pricing.which === id}" data-where-basket="${id}">${text}<small>${sub}</small></button>`;
+  const basketSwitch = two
+    ? `<div class="tabs basket-switch" role="tablist" aria-label="Which basket to price">${pick("both", "Both baskets", `${rupees(two.combined.cost)} reference`)}${pick("e", "Basket 1 · essentials", `${rupees(two.essentials.cost)} reference`)}${
+        two.extras.platforms ? pick("x", "Basket 2 · extras", `${rupees(two.extras.cost)} reference`) : ""
+      }</div>`
+    : "";
+  // In "both" mode, say which basket each food's packs belong to.
+  const basketTag = (item) => {
+    if (!two || pricing.which !== "both") return "";
+    const e = two.essentials.qty[item] || 0, x = two.extras.qty[item] || 0;
+    if (e && x) return ` <span class="badge off">B1 ${e} + B2 ${x}</span>`;
+    return x ? ` <span class="badge x">Basket 2</span>` : ` <span class="badge ok">Basket 1</span>`;
+  };
+  const intro = `${basketSwitch}<p class="lead">Pricing ${pricing.label}. Prices collected from Blinkit, Zepto and Instamart for Mumbai in October 2026. Your budget covered items at reference prices; app prices differ, and delivery is added when an order is under the app's free-delivery amount.</p>`;
 
   if (p.error) {
     el.innerHTML = staleBannerHTML() + intro + toggles + `<div class="card"><p>${esc(p.error)}</p></div>`;
@@ -964,7 +984,7 @@ function renderWhere() {
           return `<h3><span>${esc(name)}</span><span class="hint">${rupees(split.subtotal[name] || 0)}</span></h3><ul>${items
             .map(([item, units]) => {
               const it = state.catalogue.items.find((x) => x.name === item);
-              return `<li><label><input type="checkbox"><span>${units} × ${esc(item)} <span class="pack-sm">${esc(it ? it.unit : "")}</span></span></label></li>`;
+              return `<li><label><input type="checkbox"><span>${units} × ${esc(item)} <span class="pack-sm">${esc(it ? it.unit : "")}</span>${basketTag(item)}</span></label></li>`;
             })
             .join("")}</ul>`;
         })
@@ -1404,6 +1424,11 @@ async function init() {
       state.openNutrient = state.openNutrient === d.nutrient ? null : d.nutrient;
       renderBasket();
       document.querySelector(`[data-nutrient="${d.nutrient}"]`).focus();
+    }
+    if (d.whereBasket) {
+      state.whereBasket = d.whereBasket;
+      renderWhere();
+      document.querySelector(`[data-where-basket="${d.whereBasket}"]`).focus();
     }
     if (d.whereTab) {
       state.whereTab = d.whereTab;
