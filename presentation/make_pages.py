@@ -82,7 +82,7 @@ def cover():
         {"type": "shape", "shape": "rect", "x": 576, "y": 354, "w": 96, "h": 4, "fill": GREEN},
         text(576, 378, 640, 120, [[run("Team · Division E", 17, True, GREEN)],
                                   [run("20 – Hitesh Firke   ·   68 – Laxmikant Kadam", 17)],
-                                  [run("73 – Ayush Kore   ·   75 – Rajat Kumar", 17)]]),
+                                  [run("73 – Aayush Kore   ·   75 – Rajat Kumar", 17)]]),
         text(576, 512, 640, 100, [[run("Guide: ", 17, color=GREY), run("Prof. Vijayendra Gaikwad", 17, True)],
                                   [run("Vishwakarma Institute of Technology", 17, True)],
                                   [run("Design and Analysis of Algorithms · December 2026", 15, color=GREY)]]),
@@ -258,7 +258,7 @@ def thank_you():
         {"type": "shape", "shape": "rect", "x": 592, "y": 340, "w": 96, "h": 4, "fill": WHITE},
         text(64, 372, 1152, 40, [run("github.com/hiteshfirke/basketbound", 20, True, WHITE)], "center"),
         text(64, 416, 1152, 36, [run("Live demo: make run, then open localhost:8080", 18, color=WHITE)], "center"),
-        text(64, 470, 1152, 80, [[run("Hitesh Firke · Laxmikant Kadam · Ayush Kore · Rajat Kumar · Division E", 18, color=WHITE)],
+        text(64, 470, 1152, 80, [[run("Hitesh Firke · Laxmikant Kadam · Aayush Kore · Rajat Kumar · Division E", 18, color=WHITE)],
                                  [run("Guide: Prof. Vijayendra Gaikwad · Vishwakarma Institute of Technology", 18, color=WHITE)]], "center"),
         *chrome(10, None, dark=True),
     ], background=GREEN)

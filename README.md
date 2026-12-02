@@ -2,7 +2,7 @@
 
 Constrained basket optimisation for the DAA course project: choose how many units of each grocery item to buy in a month so that nutrition is as high as possible within a budget, per-item limits and minimum daily allowances. All algorithms are written in C++; the web app is plain HTML, CSS and JavaScript.
 
-**Team (Division E):** 20 – Hitesh Firke, 68 – Laxmikant Kadam, 73 – Ayush Kore, 75 – Rajat Kumar. **Guide:** Prof. Vijayendra Gaikwad. Vishwakarma Institute of Technology.
+**Team (Division E):** 20 – Hitesh Firke, 68 – Laxmikant Kadam, 73 – Aayush Kore, 75 – Rajat Kumar. **Guide:** Prof. Vijayendra Gaikwad. Vishwakarma Institute of Technology.
 
 For a full explanation of the problem, data, every algorithm, the API, the web app, tests and results, read [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 
